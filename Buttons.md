@@ -30,7 +30,7 @@ The initial textures are basic pixel art pngs of a button and a pushed button. F
 
 Initially buttons were going to be created as two frame animations, but after testing the implementations it was found that simply changing the texture was easier as it could be toggled within the ButtonComponent class, so they are instead individual images created as their own entities.
 
-_- to implement: changing orientation easily do can be placed on different walls (will have to change collision direction logic)_
+_- (TO IMPLEMENT): changing orientation easily do can be placed on different walls (will have to change collision direction logic)_
 
 ## Expected Behaviour
 Players will encounter buttons throughout the level that are connected to other puzzle components (doors, platforms and keys). When the player collides with the button from the direction of the press part the button gets visually pushed in. 
@@ -38,7 +38,7 @@ Players will encounter buttons throughout the level that are connected to other 
 - For blue buttons a platform will move helping the player to progress further in the puzzle
 - For white buttons they will all need to be pressed in order to reveal a key. These buttons are timed _(TO IMPLEMENT)_ and will un-press after a certain amount of time, so the player must reach all buttons before time runs out to complete the puzzle and progress
 
-_video of working?_
+_(TODO): video of working?_
 
 ## Example Usages
 ### Spawn a button
@@ -71,7 +71,7 @@ button.getEvents().addListener("buttonToggled", (Boolean isPressed) -> {
 where entity is the desired entity to change (i.e. platform).
 
 ## UML Diagram
-_- class diagram_
+_- (TODO): class diagram_
 
 
 
