@@ -1,9 +1,6 @@
 # Table of Contents
 [Home](./)
 
-## Puzzles
-[Buttons](Buttons)
-
 ## Game Engine
 [Getting Started](Getting-Started)
 
