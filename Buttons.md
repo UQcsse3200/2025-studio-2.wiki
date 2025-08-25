@@ -43,11 +43,11 @@ _(TODO): video of working?_
 ## Example Usages
 ### Spawn a button
 To spawn a button in a level:
-- createButton(false indicates to initially not be pushed, true if you want it to be created pushed. "platform" indicates the type to be a platform controlling button. Can be door, platform or standard)
 ```java
 Entity button = ButtonFactory.createButton(false, "platform");
 spawnEntityAt(button, new GridPoint2(25,15), true,  true);
 ```
+- createButton(false indicates to initially not be pushed, true if you want it to be created pushed. "platform" indicates the type to be a platform controlling button. Can be "door", "platform" or "standard" (standard will be chosen if you write anything else))
 
 ### Listening for Button Events
 To implement the button so you can use its press to trigger other events:
