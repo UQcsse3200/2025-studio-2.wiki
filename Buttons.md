@@ -42,12 +42,33 @@ _video of working?_
 
 ## Example Usages
 ### Spawn a button
+To spawn a button in a level:
+- createButton(false indicates to initially not be pushed, true if you want it to be created pushed. "platform" indicates the type to be a platform controlling button. Can be door, platform or standard)
+```java
+Entity button = ButtonFactory.createButton(false, "platform");
+spawnEntityAt(button, new GridPoint2(25,15), true,  true);
+```
 
-`Entity button = ButtonFactory.createButton(false, "platform");` 
-`spawnEntityAt(button, new GridPoint2(25,15), true,  true);`
+### Listening for Button Events
+To implement the button so you can use its press to trigger other events:
+- add an event listener in the desired class to change (i.e. in moving platforms) as follows:
+```java
+entity.getEvents().addListener("MovePlatform", this::onStart);
+entity.getEvents().addListener("StopPlatform", this::onStop);
+```
+where onStart and onStop are methods.
 
-- technical implementation
-- how someone can add listener to trigger events when buttons pressed
+- Then implement the listener as follows:
+```java
+button.getEvents().addListener("buttonToggled", (Boolean isPressed) -> {
+    if (isPressed) {
+        entity.getEvents().trigger("MovePlatform");
+    } else {
+        entity.getEvents().trigger("StopPlatform");
+    }
+});
+```
+where entity is the desired entity to change (i.e. platform).
 
 ## UML Diagram
 _- class diagram_
