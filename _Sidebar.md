@@ -2,7 +2,7 @@
 [Home](./)
 
 ## Puzzles
-[Buttons](./)
+[Buttons](Buttons)
 
 ## Game Engine
 [Getting Started](Getting-Started)
