@@ -19,7 +19,7 @@ void interact() {
   }
 ```
 
-This method is located under components/player/PlayerActions.java
+This method is located under components/player/PlayerActions.java and will be the method to be updated when new features are added.
 
 The key press is coded as such, where we are adding a new possible key stroke to a pre-existing set and then calling an event and triggering an action.
 ```
