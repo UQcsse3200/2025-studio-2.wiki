@@ -4,11 +4,11 @@ The button is an entity that the player can physically interact with by collidin
 Each button has:
 - Visual texture based on its type (red for door, blue for platform, and white for standard)
 - Pushed/not pushed state
-- Cooldown to prevent spamming of pushing when close
 - Collision detection for detecting the player colliding on push
+- Listener for key press interact event 'E'
 - A buttonToggled event that is triggered when the state is changed
 
-ButtonComponent contains the logic for the buttons and the button is created with ButtonFactory. ButtonColliderComponent detects collision between the player and a button.
+ButtonComponent contains the logic for the buttons and the button is created with ButtonFactory. ButtonColliderComponent detects collision between the player and a button and listens for a key press.
 
 ## Design
 The initial textures are basic pixel art pngs of a button and a pushed button. Future implementation will include higher quality art that fits with the game style, the initial ones are simply for testing.
@@ -33,7 +33,7 @@ Initially buttons were going to be created as two frame animations, but after te
 _- (TO IMPLEMENT): changing orientation easily do can be placed on different walls (will have to change collision direction logic)_
 
 ## Expected Behaviour
-Players will encounter buttons throughout the level that are connected to other puzzle components (doors, platforms and keys). When the player collides with the button from the direction of the press part the button gets visually pushed in. 
+Players will encounter buttons throughout the level that are connected to other puzzle components (doors, platforms and keys). When the player collides with the button from the direction of the press part and presses the button 'E' the button gets visually pushed in. 
 - For red buttons a door will be opened that lets the player progress further in the puzzle or to the next puzzle
 - For blue buttons a platform will move helping the player to progress further in the puzzle
 - For white buttons they will all need to be pressed in order to reveal a key. These buttons are timed _(TO IMPLEMENT)_ and will un-press after a certain amount of time, so the player must reach all buttons before time runs out to complete the puzzle and progress
