@@ -1,5 +1,5 @@
 # Overview
-The button is an entity that the player can physically interact with by colliding into it to 'push down' the button and likewise collide again to 'un-press' it. It is used in the puzzles to control other entities such as opening and closing doors, lifting and lowering platforms, and revealing keys.
+The button is an entity that the player can physically interact with by colliding into it and pressing 'E' to 'push down' the button and likewise collide and press 'E' again to 'un-press' it. It is used in the puzzles to control other entities such as opening and closing doors, lifting and lowering platforms, and revealing keys.
 
 Each button has:
 - Visual texture based on its type (red for door, blue for platform, and white for standard)
