@@ -12,3 +12,5 @@ void interact() {
     interactSound.play();
   }
 ```
+
+This method is located under components/player/PlayerActions.java
