@@ -3,6 +3,7 @@ The player needs a method to directly interact with some components of the world
 
 ## Implementation
 So far the interact key is coded to play a small chime sound effect to let the user know an interact attempt has been made. The sound effect has to first be loaded in an array of possible sounds:
+
 `
 private static final String[] forestSounds = {"sounds/Impact4.ogg", "sounds/chimesound.mp3"};
 `
