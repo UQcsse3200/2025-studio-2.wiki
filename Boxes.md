@@ -1,5 +1,3 @@
-# Boxes
-
 ## Box Types
 Boxes are static or moveable objects that can be found in various locations on the game map. They may be used in puzzles or for other tasks.
 
