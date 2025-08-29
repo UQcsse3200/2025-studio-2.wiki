@@ -9,7 +9,7 @@ Image | Box Type   | Box Colour | Purpose                                       
 ![red_box](https://github.com/user-attachments/assets/5f2e9871-b23f-4aff-b7f5-8949e78859c7)| Explodable | Red        | Careful!  These are known to explode  (not yet implemented)                             |
 
 ## Implementation Details
-All box entities are created in the `BoxFactory` class and rendered using a placeholder Pixmap texture.  
+All box entities are created in the `BoxFactory` class and rendered using a 2d pixel image in .pgn format.  
 
 **Static Box**  
 Physics body type:  StaticBody  
