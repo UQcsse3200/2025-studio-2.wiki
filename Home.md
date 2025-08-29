@@ -22,7 +22,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [Animations](Animations): Adding animations to entities.
 * Audio
   * [Playing Audio](Playing-Audio): Playing audio
-  * [Audio Settings](Audio Settings): Audio-related settings
+  * [Audio Settings](Audio-Settings): Audio-related settings
 * [AI](AI): Adding AI to entities.
 * [Physics](Physics): The physics Engine.
 * Game Screens and Areas
