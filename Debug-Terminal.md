@@ -20,6 +20,7 @@
 | **`getGlobal`** | Function | `(name)` | Retrieves a variable from the global scope, bypassing any local variables with the same name. |
 | **`exists`** | Function | `(variableName)` | Returns `true` if a variable with the given name exists in the current scope. |
 | **`getParentVar`**| Function | `(key)` | Retrieves a variable from the direct parent function's scope. Does not work for the global scope. |
+| **`isClass`** | Function | `(obj)` | Returns `true` if the provided object is a Java `Class` type. |
 
 ### Conditional Logic & Control Flow
 
@@ -76,6 +77,31 @@
 | **`env`** | Function | `()` | Returns the `Environment` object, allowing you to see all current global and local variables. |
 | **`help`** | Constant | `String` | A pre-formatted string containing a summary of all commands. Use with `print(help);`. |
 ---
+
+## Pitfalls
+
+These would ideally be at last, but here so you don't miss them.
+
+1. There is a reason why `exists` exists. If a variable is set to null, the identifier is considered deleted.
+  Eg: `a = () {} (); print(a);` will cause an error, use `if(exists("a"), () { print(getParentVar("a")); });` instead.
+2. `return()` is just a value not a keyword. This means you can have an instance of return without actually returning anything. Infact, this is how returnN function is implemented.
+  ```java
+  () {
+    "Does Not return";
+    () {} (x = return(123));
+
+    "This will print `ReturnValue(123)`";
+    print(x);
+
+    "This will cause the function to return 123";
+    x;
+  } ();
+  ```
+3. This language doesn't really have any keywords, so you can just reassign any of these functions or so called 'constants'. But it is highy advised against.
+4. The recommended way to pass variables through function scopes is to use `setGlobal(".age", age);` to set a variable `age` and then `getGlobal(".age")` in the sub-function to get it. This will likely be faster then getParent.
+5. The language does NOT coerce types, so you can't use integers instead of floats (must use `5.0` and not `5`).
+6. No mathematical operators like `+`, `-`, `*`, `/` are provided.
+7. `a = b().c;` pattern does not work. Use `a = b(); a = a.c;` instead.
 
 ## Intro
 
