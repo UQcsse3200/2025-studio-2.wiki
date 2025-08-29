@@ -20,7 +20,9 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Using the Input System](Using-the-Input-System)
 * [UI](UI): Rendering UI elements on the game screen.
 * [Animations](Animations): Adding animations to entities.
-* [Audio](Audio-System): Playing audio.
+* Audio
+  * [Playing Audio](Playing-Audio): Playing audio
+  * [Audio Settings](Audio Settings): Audio-related settings
 * [AI](AI): Adding AI to entities.
 * [Physics](Physics): The physics Engine.
 * Game Screens and Areas
