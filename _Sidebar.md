@@ -30,6 +30,7 @@
 
   * [Input Handling Overview](Input-Handling-Overview)
   * [Using the Input System](Using-the-Input-System)
+  * [Handling user keybinds](Keymap)
 </details>
 
 [UI](UI)
