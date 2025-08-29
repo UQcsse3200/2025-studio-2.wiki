@@ -36,7 +36,12 @@
 
 [Animations](Animations)
 
-[Audio](Audio)
+<details>
+  <summary>Audio</summary>
+  
+  * [Playing Audio](Playing-Audio)
+  * [Audio Settings](Audio-Settings)
+</details>
 
 [AI](AI)
 
