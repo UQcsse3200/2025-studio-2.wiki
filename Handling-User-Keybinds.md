@@ -10,6 +10,8 @@ Methods and members in `Keymap` are static. You do not (and should not) instanti
 
 Mappings can be defined anywhere in the program by calling `Keymap.registerAction()`. Ideally, you should do this inside of `Keymap.setKeyMapDefaults()`. `Keymap.registerAction()` requires two parameters, the name of the action (`String`) and the key code for the action (`int`).
 
+If there is ever an error setting the action, the method returns `false`.
+
 ### Example
 This is an example from `Keymap`:
 ``` Java
@@ -26,6 +28,25 @@ public static void setKeyMapDefaults() {
   registerAction("TerminalModifier", Input.Keys.CONTROL_LEFT);
   registerAction("TerminalModifierAlt", Input.Keys.CONTROL_RIGHT);
   registerAction("TerminalToggle", Input.Keys.GRAVE);
+}
+```
+
+## Updating mappings
+
+### General
+
+User's will be able to change their keybindings via the settings menu. For this reason, the class exposes a method for updating the key codes tied to an existing action named `Keymap.setActionKeyCode()`. Specify the action being updated as the parameter (`String`), as well as the new key code. (`int`) and key map will update.
+
+Be aware multiple actions cannot share the same key. If there is ever error updating an action the method returns `false`.
+
+``` Java
+// Presume the keymap already contains an action named "PlayerWalk", 
+// which is bound to `Input.Keys.W`
+
+if (Keymap.setActionKeyCode("PlayerWalk", Input.Keys.UP)) {
+ // Code that runs if map was updated successfully
+} else {
+ // Handling for bad key code/action
 }
 ```
 
