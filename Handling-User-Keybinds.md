@@ -35,7 +35,7 @@ public static void setKeyMapDefaults() {
 
 ### General
 
-User's will be able to change their keybindings via the settings menu. For this reason, the class exposes a method for updating the key codes tied to an existing action named `Keymap.setActionKeyCode()`. Specify the action being updated as the parameter (`String`), as well as the new key code. (`int`) and key map will update.
+User's will be able to change their keybindings via the settings menu. For this reason, the class exposes a method for updating the key codes tied to an existing action named `Keymap.setActionKeyCode()`. Specify the action being updated as the parameter (`String`), as well as the new key code (`int`) and key map will update.
 
 Be aware multiple actions cannot share the same key. If there is ever error updating an action the method returns `false`.
 
