@@ -18,7 +18,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * Input Handling
   * [Input Handling Overview](Input-Handling-Overview)
   * [Using the Input System](Using-the-Input-System)
-  * [Handling User Keybinds](Keymap)
+  * [Handling User Keybinds](Handling-User-Keybinds)
 * [UI](UI): Rendering UI elements on the game screen.
 * [Animations](Animations): Adding animations to entities.
 * Audio
