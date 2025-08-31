@@ -20,6 +20,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Using the Input System](Using-the-Input-System)
   * [Handling User Keybinds](Handling-User-Keybinds)
 * [UI](UI): Rendering UI elements on the game screen.
+  * [Tooltip System](Tooltip System)
 * [Animations](Animations): Adding animations to entities.
 * Audio
   * [Playing Audio](Playing-Audio): Playing audio
