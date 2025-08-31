@@ -12,7 +12,7 @@ The tooltip system consists of:
 
 ## Quick Start
 
-### 1. Add Tooltip Display to Your UI
+### 1. Add the Tooltip Display to the UI
 
 In the game area's UI creation method, add the tooltip display:
 
