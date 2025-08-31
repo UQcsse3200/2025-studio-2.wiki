@@ -79,13 +79,13 @@ entity.addComponent(new TooltipSystem.TooltipComponent(
 
 // Success tooltip
 entity.addComponent(new TooltipSystem.TooltipComponent(
-    "Level completed!", 
+    "Item found!", 
     TooltipSystem.TooltipStyle.SUCCESS
 ));
 
 // Warning tooltip
 entity.addComponent(new TooltipSystem.TooltipComponent(
-    "Danger: Explosive barrel", 
+    "Danger: Enemy ahead!", 
     TooltipSystem.TooltipStyle.WARNING
 ));
 ```
