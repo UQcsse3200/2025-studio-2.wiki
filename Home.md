@@ -45,6 +45,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Inventory](Inventory)
 
 * Action Scope
+  * [Movement](https://github.com/UQcsse3200/2025-studio-2/wiki/Movement)
   * [Interact](https://github.com/UQcsse3200/2025-studio-2/wiki/Player-Interaction)
 
 ## Lighting
