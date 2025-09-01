@@ -57,4 +57,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [[Cone Detector | Cone-Detector-Component]]
 
 ## Enemies
-* [[Enemy Factory | EnemyFactory]]
+* Entities
+  * [[Enemy Factory | EnemyFactory]]
+* Components and Tasks
+  * [[Patrols | Enemy Patrol System]]
