@@ -1,1 +1,93 @@
 # Overview
+The aim of advanced movement is to increase the user's array of possible input thus enhancing gameplay experience by streamlining the movement experience especially for a puzzle platformer.
+
+## Double Jump
+Double jump is an additional vertical boost to the regular jump that allows the player to achieve a higher height by jumping (pressing 'space') again middair. The addition of an extra jump requires the detection of when the player lands on the ground to indicate when the player can jump again. This was implemented by creating a collision box but only for the player's foot so when the player lands the `isJumping` and `isDoubleJump` flags are reset. The player can only jump when these flags are false.
+
+```
+void onCollisionStart(Fixture selfFixture, Fixture otherFixture) {
+
+    if ("foot".equals(selfFixture.getUserData())) {
+      onLand();
+    }
+  }
+
+void onLand() {
+    Body body = physicsComponent.getBody();
+    isJumping = false;
+    isDoubleJump = false;
+
+  }
+```
+## Dash
+The dash is a horizontal movement boost that allows the player to cover a short distance very quickly. It is activated by pressing the "LEFT SHIFT" while moving horizontally (and not crouching) by which the player is propelled forwards in the direction they were travelling in. Dashing is implemented with a horizontal impulse like so:
+```
+void dash(Vector2 direction) {
+
+    if (crouching) {
+      return;
+    }
+
+    this.walkDirection = direction;
+    moving = true;
+
+    Body body = physicsComponent.getBody();
+
+    direction.scl(DASH_SPEED_MULTIPLIER);
+    body.applyLinearImpulse(direction, body.getWorldCenter(), true);
+    direction.scl((float) 1 / DASH_SPEED_MULTIPLIER);
+  }
+```
+
+## Sprint
+Sprinting is a toggleable speed boost to the player's walking speed activated by pressing 'V'. It can be activated both when the player is stationary or moving but cannot be activated during crouching. It works by multiplying the player's base walk speed by a factor of tree.
+```
+private static final Vector2 ADRENALINE_SPEED = WALK_SPEED.cpy().scl(3);
+```
+It's toggleable nature is implemented by switching between the two states of a boolean flag `adrenaline`.
+```
+void toggleAdrenaline(Vector2 direction) {
+    if (crouching) {
+      return;
+    }
+    this.walkDirection = direction;
+    adrenaline = !adrenaline;
+  }
+```
+This flag will be discussed alongside the crouching flag further below with regards to how the player's movement speed is updated.
+
+## Crouch
+Crouching is a toggleable state that the player can switch between by pressing 'LEFT CONTROL'. The crouching state slows the player but reduces their collision hitbox size (this part is not implemented yet) so that they can fit into otherwise too tight gaps. It can be activated at anytime whether the player is stationary or moving and works by reducing the player's base walk speed by 70%. Crouching disables sprinting and dashing.
+```
+private static final Vector2 CROUCH_SPEED = WALK_SPEED.cpy().scl(0.3F);
+```
+The crouch state is tracked by the `crouching` flag and speed is updated accordingly.
+```
+void crouch() {
+    if (crouching) {
+      crouching = false;
+      updateSpeed();
+    } else {
+      crouching = true;
+      updateSpeed();
+    }
+  }
+```
+
+## Updating Player Speed
+The updateSpeed method under the PlayerActions class is called when player's currentmovement speed needs to be changed. Changes occur based on tracking flags such as `adrenaline` and `crouching` which are updated by their respective methods.
+```
+private void updateSpeed() {
+    Body body = physicsComponent.getBody();
+    Vector2 velocity = body.getLinearVelocity();
+    Vector2 desiredVelocity;
+
+    if (adrenaline) {
+      desiredVelocity = walkDirection.cpy().scl(ADRENALINE_SPEED);
+    } else if (crouching) {
+      desiredVelocity = walkDirection.cpy().scl(CROUCH_SPEED);
+    } else {
+      desiredVelocity = walkDirection.cpy().scl(WALK_SPEED);
+    }
+  }
+```
