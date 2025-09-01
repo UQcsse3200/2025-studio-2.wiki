@@ -16,24 +16,31 @@ Image | Box Type   | Box Colour | Purpose                                       
 
 ## Implementation Details
 All box entities are created in the `BoxFactory` class and rendered using a 2d pixel image in .pgn format.  
+All boxes are scaled to half a world unit.
 
 **Static Box**  
-Physics body type:  StaticBody  
-Collider layer:  OBSTACLE    
-Scale:  Half a world unit  
+* Physics body type:  StaticBody  
+* Collider layer:  OBSTACLE    
+* Cannot be moved by the player.  
+* Player can hide behind box from the security light.  
 
 **Moveable Box**  
-Physics body type: DynamicBody  
-Collider layer:  OBSTACLE, with density, friction and restitution configured in preparation for gravity / falling mechanics  
+* Physics body type: DynamicBody  
+* Collider layer:  OBSTACLE, with density, friction and restitution configured in preparation for gravity / falling mechanics  
+* Player can push box automatically with their body (no interaction other than collision required).  
+* Player can lift or drop the box by interacting with it (pressing 'E').
+* Once lifted, the box is carried by the player until dropped by the player.
+* Can be used by the player as moveable puzzle pieces or to access hard-to-reach areas. 
 
 **Autonomous Box**   
-Physics body type: KinematicBody  
-Collider layer: OBSTACLE  
-Scale:  Half a world unit  
-Movement: Moves automatically along a predefined horizontal path.  Not affected by gravity or collisions.    
+* Physics body type: KinematicBody  
+* Collider layer: OBSTACLE  
+* Movement: Moves automatically along a predefined path, reversing direction upon reaching either boundary.  
+* Not affected by gravity or collision with the player or other objects.    
+* Can be used in the game as moveable obstacles that the player has to avoid or navigate around.
 
 **Explodable Boxes** 
-(To be implemented)
+(To be implemented in future sprints)
 
 ## How to Spawn Boxes During Development
 Boxes can be manually set to spawn at various coordinates at the start of the game, via the `ForestGameArea.spawnBoxes()` method.  
