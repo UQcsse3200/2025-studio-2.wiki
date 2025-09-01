@@ -91,3 +91,18 @@ private void updateSpeed() {
     }
   }
 ```
+
+## Acceleration and In-Air Control
+To emulate the true platformer feel, the player should not instantly snap to the set walking speed when a horizontal movement input is made. The player's velocity should gradually accelerate to the desired speed and when stopping, it should also slightly deccelerate creating that slight sliding effect in many platform games. Additionally, player's should have less horizontal control while in the air. This is also common in platformer games. In the air, the player's max horizontal acceleration is reduced by 80% meaning left/right input nudges the player a lot less than if they were on the ground.
+
+```
+    float inAirControl = isJumping ? 0.2f : 1f;
+
+    float deltaV = desiredVelocity.x - velocity.x;
+    float maxDeltaV = MAX_ACCELERATION * inAirControl * Gdx.graphics.getDeltaTime();
+    if (deltaV > maxDeltaV) deltaV = maxDeltaV;
+    if (deltaV < -maxDeltaV) deltaV = -maxDeltaV;
+
+    Vector2 impulse = new Vector2(deltaV * body.getMass(), 0);
+    body.applyLinearImpulse(impulse, body.getWorldCenter(), true);
+```
