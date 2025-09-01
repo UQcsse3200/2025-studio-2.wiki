@@ -55,3 +55,6 @@ You can use the navigation bar on the right to find the page you're looking for.
 * Components
   * [[Cone Light | Cone-Light-Component]]
   * [[Cone Detector | Cone-Detector-Component]]
+
+## Enemies
+* [[Enemy Factory | EnemyFactory]]
