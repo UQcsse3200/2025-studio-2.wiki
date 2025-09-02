@@ -45,15 +45,14 @@ All boxes are scaled to half a world unit.
 
 ## Class UML Diagram
 The relationships relating to the classes implemented or updated in Sprint 1 for Task Ticket #7 are:
-* `BoxFactory` has an 1 to many **association** with `Entity` because every factory method creates an entity. 
-* Each `Entity` has at least 1 or more `Component`s establishing the entity's behaviour (**composition**).
-* Both `MoveableBoxComponent` and `AutonomousBoxComponent` **inherit** from `Component`.  
-* `AutonomousBoxComponent` has a 1 to 1 **association** with `PhysicsComponent`.
-* `MoveableBoxComponent` has a 1 to 1 **association** with `PhysicsComponent` and a 1 to many **association** with `ColliderComponent`.
+* `BoxFactory` has an 1 to many **association** with `Entity` because every factory method can create many entities. 
+* An`Entity` has a `TextureRenderComponent`, `ColliderComponent`, and `PhysicsComponent` establishing the entity's behaviour (**composition**).
+* An `Entity` may also have a `MoveableBoxComponent` or `AutonomousBoxComponent` which **inherit** from `Component`.  
 * `ObjectContactListener` **inherits** from the interface `ContactListener` (_Astah is not allowing the insertion of a dotted line for inheritance_)
 * `ObjectContactListener` has a 1 to many **association** with `Entity` because it interacts with an entity's components.
 
-<img width="1251" height="758" alt="image" src="https://github.com/user-attachments/assets/f6cd9e60-adeb-49aa-a464-914f44fc0caa" />
+<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/d731c6e0-a76e-463f-9d96-618a0d45fe2d" />
+
 
 ## ObjectContactListener and Boxes
 
