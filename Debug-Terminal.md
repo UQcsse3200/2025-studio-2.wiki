@@ -281,12 +281,14 @@ Eg: create a command to instantly kill an entity by setting its health to 0.
           "Get the CombatStatsComponent from the target entity.";
           "Note the use of .class to get the class object.";
 
-          stats = entity.getComponent(.com.csse3200.game.components.CombatStatsComponent.class);
+          stats = entity.getComponent(.com.csse3200.game.components.CombatStatsComponent);
           ifElse(exists("stats"), () {
             stats = getParentVar("stats");
             stats.setHealth(0);
+            entity = getParentVar("entity");
             print("Entity ", entity.getId(), " has been killed!\n");
           }, () {
+            entity = getParentVar("entity");
             print("Entity ", entity.getId(), " has no health to set!\n");
           });
         });
