@@ -1,5 +1,5 @@
 # Introduction
-When writing an `InputComponent`, you may be tempted to check specific key codes in order to perform certain actions. However, in order to support user's being able to rebind keys to different actions, you should ideally be using the `Keymap` utility class. This stores a hash map of all actions (keys) to their corresponding key codes (values). It also provides several helpful methods for operating on the hash map.
+When writing an `InputComponent`, you may be tempted to check specific key codes in order to perform certain actions. However, in order to support user's being able to rebind keys to different actions, you should ideally be using the `Keymap` utility class. This stores a linked hash map of all actions (keys) to their corresponding key codes and a flag determining if they will be displayed in the settings menu (values). It also provides several helpful methods for operating on the linked hash map.
 
 # Usage
 Methods and members in `Keymap` are static. You do not (and should not) instantiate the class.
