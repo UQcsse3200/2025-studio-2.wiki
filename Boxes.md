@@ -42,6 +42,19 @@ All boxes are scaled to half a world unit.
 **Explodable Boxes** 
 (To be implemented in future sprints)
 
+## Class UML Diagram
+The relationships relating to the classes implemented or updated in Sprint 1 for Task Ticket #7 are:
+* `BoxFactory` has an 1 to many **association** with `Entity` because every factory method creates an entity. 
+* Each `Entity` has at least 1 or more `Component`s establishing the entity's behaviour (**composition**).
+* Both `MoveableBoxComponent` and `AutonomousBoxComponent` **inherit** from `Component`.  
+* `AutonomousBoxComponent` has a 1 to 1 **association** with `PhysicsComponent`.
+* `MoveableBoxComponent` has a 1 to 1 **association** with `PhysicsComponent` and a 1 to many **association** with `ColliderComponent`.
+* `ObjectContactListener` **inherits** from the interface `ContactListener` (_Astah is not allowing the insertion of a dotted line for inheritance_)
+* `ObjectContactListener` has a 1 to many **association** with `Entity` because it interacts with an entity's components.
+
+<img width="1251" height="758" alt="image" src="https://github.com/user-attachments/assets/f6cd9e60-adeb-49aa-a464-914f44fc0caa" />
+
+
 ## How to Spawn Boxes During Development
 Boxes can be manually set to spawn at various coordinates at the start of the game, via the `ForestGameArea.spawnBoxes()` method.  
 Boxes are spawned for demonstration purposes at the moment.  Their final placement in the game will change.  
