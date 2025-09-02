@@ -40,13 +40,17 @@ enemy.addComponent(new ConeDetectorComponent(player));
 ChaseTask is an AI task that makes the drone move toward the player once detected.
 It uses internal movement logic and configurable parameters to control:
 
-### viewDistance: how far the drone can see
+### viewDistance: 
+How far the drone can see
 
-### maxChaseDistance: maximum distance before chase ends
+### maxChaseDistance: 
+Maximum distance before chase ends
 
-### hoverHeight: vertical offset to maintain above the player
+### hoverHeight: 
+Vertical offset to maintain above the player
 
-### dropRange: trigger range for attack behaviours like bomb dropping
+### dropRange: 
+Trigger range for attack behaviours like bomb dropping
 
 Requires ConeDetectorComponent to be attached to the entity.
 
@@ -78,13 +82,15 @@ AITaskComponent ai = new AITaskComponent()
     .addTask(new ChaseTask(player, 10, 3f, 4f)); // Chase with distances
 enemy.addComponent(ai);
 ```
-
+```
+drone.getComponent(PhysicsMovementComponent.class).setMaxSpeed(1.4f); // Faster movement
+```
 Expected Full Behaviour
 
-Patrol → Enemy follows waypoints (PatrolTask)
+* Patrol → Enemy follows waypoints (PatrolTask)
 
-Chase → Player enters light cone, ChaseTask activates, speed increases
+* Chase → Player enters light cone, ChaseTask activates, speed increases
 
-Cooldown → After chase ends, enemy waits before patrolling again
+* Cooldown → After chase ends, enemy waits before patrolling again
 
-Return to Patrol → Enemy resumes patrol until next detection
+* Return to Patrol → Enemy resumes patrol until next detection
