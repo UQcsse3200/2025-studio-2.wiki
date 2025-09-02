@@ -70,11 +70,13 @@ Maintains position above or close to the player
 
 * When chase ends, chaseEnd is fired → cooldown starts → patrol resumes
 
-Example Usage
+### Example Usage
+'''
 AITaskComponent ai = new AITaskComponent()
     .addTask(new PatrolTask(route, 1.5f)) // Patrol route
     .addTask(new ChaseTask(player, 10, 3f, 4f)); // Chase with distances
 enemy.addComponent(ai);
+'''
 
 Expected Full Behaviour
 
