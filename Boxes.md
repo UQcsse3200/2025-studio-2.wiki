@@ -23,7 +23,6 @@ All boxes are scaled to half a world unit.
 * Collider layer:  OBSTACLE    
 * Cannot be moved by the player.  
 * Player can hide behind box from the security light.  
-* Does not 
 
 **Moveable Box**  
 * Physics body type: DynamicBody  
