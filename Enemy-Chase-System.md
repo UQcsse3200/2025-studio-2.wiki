@@ -32,7 +32,9 @@ Without it, ChaseTask cannot run
 Handles detection logic separately from movement
 
 ## Example Usage
+```
 enemy.addComponent(new ConeDetectorComponent(player));
+```
 
 # ChaseTask
 ## Design
