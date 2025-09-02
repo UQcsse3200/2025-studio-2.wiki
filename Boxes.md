@@ -54,6 +54,10 @@ The relationships relating to the classes implemented or updated in Sprint 1 for
 
 <img width="1251" height="758" alt="image" src="https://github.com/user-attachments/assets/f6cd9e60-adeb-49aa-a464-914f44fc0caa" />
 
+## ObjectContactListener and Boxes
+
+The `ObjectContactListener` class is responsible for detecting collisions between the player and in-game objects, including boxes.  
+When a player moves within range of a moveable (blue) box, the listener notifies the box via the `MoveableBoxComponent.setPlayerInRangeOfBox()` method. A player can only interact with the box (pressing 'E' to lift/drop) when they are within the required range for that interaction. 
 
 ## How to Spawn Boxes During Development
 Boxes can be manually set to spawn at various coordinates at the start of the game, via the `ForestGameArea.spawnBoxes()` method.  
