@@ -42,6 +42,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Doors](Doors)
 * Test Plans
   * [Buttons Test Plan](Buttons-Test-Plan)
+  * [Boxes Test Plan](Boxes-Test-Plan)
 
 ## Player:
 * Entities and Components
