@@ -6,7 +6,8 @@ It consists of two key parts:
 ###  ConeDetectorComponent: 
 Detects when the player is inside or outside the light cone
 
-## ChaseTask: makes the entity move toward the player while adjusting speed and position
+### ChaseTask: 
+Makes the entity move toward the player while adjusting speed and position
 
 Together they give enemies reusable chase behaviour that can be combined with other tasks like patrol and cooldown.
 
