@@ -3,7 +3,8 @@
 The chase system lets an enemy drone pursue the player once the player enters the light cone of detection.
 It consists of two key parts:
 
-## ConeDetectorComponent: detects when the player is inside or outside the light cone
+###  ConeDetectorComponent: 
+Detects when the player is inside or outside the light cone
 
 ## ChaseTask: makes the entity move toward the player while adjusting speed and position
 
