@@ -23,6 +23,7 @@ All boxes are scaled to half a world unit.
 * Collider layer:  OBSTACLE    
 * Cannot be moved by the player.  
 * Player can hide behind box from the security light.  
+* Does not 
 
 **Moveable Box**  
 * Physics body type: DynamicBody  
@@ -57,10 +58,10 @@ The relationships relating to the classes implemented or updated in Sprint 1 for
 ## ObjectContactListener and Boxes
 
 The `ObjectContactListener` class is responsible for detecting collisions between the player and in-game objects, including boxes.  
-When a player moves within range of a moveable (blue) box, the listener notifies the box via the `MoveableBoxComponent.setPlayerInRangeOfBox()` method. A player can only interact with the box (pressing 'E' to lift/drop) when they are within the required range for that interaction. 
+When a player moves within range of a moveable (blue) box, the listener notifies the box via the `MoveableBoxComponent.setPlayerInRangeOfBox()` method. A player can only interact with the box (pressing 'E' to lift/drop) when they are within the required range for that interaction.  
+_Code in ObjectContactListener has been updated from initial code (ButtonContactListener) written by Alice (Team 3)_
 
 ## How to Spawn Boxes During Development
 Boxes can be manually set to spawn at various coordinates at the start of the game, via the `ForestGameArea.spawnBoxes()` method.  
 Boxes are spawned for demonstration purposes at the moment.  Their final placement in the game will change.  
 The call to `spawnBoxes()` can be commented out to remove the boxes from the game screen during development. 
-
