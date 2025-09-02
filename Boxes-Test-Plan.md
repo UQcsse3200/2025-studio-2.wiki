@@ -32,6 +32,6 @@ The `BoxFactory` class contains no complex branching logic.  Coverage can be ach
 * The `PhysicsComponent` body type is `KinematicBody`.
 * The `ColliderComponent` is set to `PhysicsLayer.OBSTACLE`.
 * The entity has an `AutonomousBoxComponent`.
-* That the `AutonomousBoxComponent` is initialized with the given bounds (leftX, rightX) and speed.
+* The `AutonomousBoxComponent` is initialized with the leftX and rightX bounds and speed.
 * The scale is (0.5, 0.5).
 
