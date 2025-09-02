@@ -283,6 +283,7 @@ Eg: create a command to instantly kill an entity by setting its health to 0.
 
           stats = entity.getComponent(.com.csse3200.game.components.CombatStatsComponent.class);
           ifElse(exists("stats"), () {
+            stats = getParentVar("stats");
             stats.setHealth(0);
             print("Entity ", entity.getId(), " has been killed!\n");
           }, () {
