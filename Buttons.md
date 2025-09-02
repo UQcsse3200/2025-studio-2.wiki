@@ -87,7 +87,4 @@ button2.getEvents().addListener("buttonToggled", (Boolean isPushed) -> {
 ```
 
 ## Class UML Diagram
-
-
-
-
+<img width="1200" height="580" alt="sprint 1 UML" src="https://github.com/user-attachments/assets/5e2e88c8-995f-4494-bcc8-4cddf581fb74" />
