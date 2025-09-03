@@ -64,11 +64,8 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [[Cone Detector | Cone-Detector-Component]]
 * [[Light Factory | Light-Factory]]
 * Test Plans
-  * Cone Detector Test Plan
-  * Cone Light Test Plan
-  * Light Factory Test Plan
+  * Light Entities Test Plan
   * Lighting Engine Test Plan
-  * Lighting Service Test Plan
 
 ## Enemies
 * Entities
