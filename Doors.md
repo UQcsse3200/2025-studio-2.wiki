@@ -59,6 +59,10 @@ Entity player = PlayerFactory.createPlayer();
 door.getEvents().trigger("onCollisionStart", player);
 ```
 
+### Class UML Diagram
+
+<img width="800" alt="DoorComponentUML" src="https://github.com/user-attachments/assets/b91291b9-5f52-4cbf-b25c-3dfe678b4826" />
+
 ### Related Pages
 
 * [Keys](Keys)
