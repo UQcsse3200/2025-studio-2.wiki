@@ -42,9 +42,11 @@ Responsibilities:
 * Fires "`cooldownStart`" and "`cooldownEnd`" events for animations or effects.
 
 Usage Example:
-```CooldownTask cooldownTask = new CooldownTask(3f);
+```
+CooldownTask cooldownTask = new CooldownTask(3f);
 enemy.getEvents().addListener("chaseEnd", cooldownTask::activate);
-aiComponent.addTask(cooldownTask);```
+aiComponent.addTask(cooldownTask);
+```
 
 ### EnemyFactory Integration
 EnemyFactory creates AI-enabled enemies preconfigured with ChaseTask and CooldownTask.
