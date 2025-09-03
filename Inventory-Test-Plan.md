@@ -1,5 +1,3 @@
-# Overview
-
 The `InventoryComponent` needs to be tested to ensure counts, presence checks, stacking, usage, and removals behave as intended. JUnit assertions form the primary oracle. The plan below summarises what has been verified and what remains to be added.
 
 Since control flow in `InventoryComponent` is mostly linear with clear state transitions, representative paths cover construction, adding items (single and bulk), querying state, using items (single and bulk), removing items entirely, and verifying independence between different item IDs. The test plan for each method and behaviour is shown below.
