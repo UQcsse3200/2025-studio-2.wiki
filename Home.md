@@ -14,7 +14,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [Loading Resources](Loading-Resources): Batch loading game resources through the Resource Service.
 * [Logging](Logging): 
 * [Unit Testing](Unit-Testing)
-* [Debug Terminal](Debug-Terminal)
+* [Debug Terminal](https://github.com/UQcsse3200/2025-studio-2/wiki/Debug-Terminal)
 * Input Handling
   * [Input Handling Overview](Input-Handling-Overview)
   * [Using the Input System](Using-the-Input-System)
@@ -22,6 +22,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [UI](UI): Rendering UI elements on the game screen.
   * [Tooltip System](Tooltip-System)
   * [Settings Tab](Settings-Tab)
+  * [Map System](https://github.com/UQcsse3200/2025-studio-2/wiki/Map-System)
 * [Animations](Animations): Adding animations to entities.
 * Audio
   * [Playing Audio](Playing-Audio): Playing audio
