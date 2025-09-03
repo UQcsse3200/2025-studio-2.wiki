@@ -1,0 +1,79 @@
+## Overview
+
+`InventoryComponent` tracks a player’s items as a **multiset** (stacked counts per `itemId`).
+It supports adding, checking, counting, and consuming items, and is designed to be a lightweight dependency for systems like Keys and Doors.
+
+### Implementation
+
+**Structure**
+* **`InventoryComponent`**: map-backed multiset (`Map<String, Integer>`) of `itemId → count`.
+
+**Data Model**
+* **Item ID**: `String` identifier (e.g., `key:pink`).
+* **Counts**: non-negative integers; absent items imply count `0`.
+
+### Public API
+
+**Add**
+```java
+void addItem(String itemId);
+void addItems(String itemId, int amount); // throws IllegalArgumentException if amount < 0
+```
+
+**Query**
+```java
+boolean hasItem(String itemId);          // true iff count > 0
+int getItemCount(String itemId);         // 0 if absent
+int getTotalItemCount();                 // sum over all stacks
+```
+
+**Use or Remove**
+```java
+void removeItem(String itemId);          // remove all of that itemId
+void useItem(String itemId);             // consume 1 if present; else logs to stderr
+void useItems(String itemId, int amount);// consume up to 'amount' if available
+```
+
+### Expected Behaviour
+
+1. Items can be **added** one-by-one or in batches (stacking).
+2. `hasItem(id)` returns `true` iff current count > 0.
+3. **Consumption** reduces counts (never below 0). `useItems(id, amount)` consumes up to `amount`, and stops if depleted.
+4. **Removal** deletes an entire stack by `itemId`.
+
+
+### Example Usage
+
+```java
+Entity player = PlayerFactory.createPlayer();
+
+// Add a pink key
+inventory.addItem("key:pink");              // count: pink=1
+
+// Use one pink key
+inventory.useItem("key:pink");              // count: pink=0
+
+// Add 10 purple keys
+inventory.addItems("key:purple", 10);       // count: purple=10
+
+// Remove all pink keys (stack cleared)
+inventory.removeItem("key:pink");           // count: pink=0
+
+// Check if purple keys remain
+boolean hasPurple = inventory.hasItem("key:purple"); // true
+
+```
+
+## Extensibility
+
+* **Return statuses**: Consider returning `boolean` from `useItem`/`useItems` to signal success.
+* **Events/Hooks**: Consider events (e.g., `inventory:item:added`, `inventory:item:used`) for UI/SFX.
+* **Capacity rules**: Add max stack sizes or overall capacity limits if design requires.
+* **Persistence**: Add (de)serialization helpers to save/load the map for checkpoints.
+* **Typing**: Replace `String itemId` with a typed ID/enum or registry to avoid typos.
+
+## Related Pages
+
+* [Collectables](Collectables)
+* [Keys](Keys)
+* [Doors](Doors)
