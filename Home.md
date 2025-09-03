@@ -77,3 +77,4 @@ You can use the navigation bar on the right to find the page you're looking for.
 * Components and Tasks
   * [[Patrols | Enemy Patrol System]]
   * [[Chase | Enemy Chase System]]
+  * [[Activation | Enemy DroneActivation System]]
