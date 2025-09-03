@@ -1,18 +1,18 @@
-# Overview
+## Overview
 
 A **door** is a locked component that blocks player progression until it is opened with the correct **key**.
 
-Doors are paired with keys via a shared `target` string: the player must hold a matching key in their inventory to unlock the door on collision.
+Doors are paired with keys via a shared `target` string: the player must hold a matching key in their [`Inventory`](Inventory) to unlock the door on collision.
 
-See [`Keys`](Keys.md) for details on key collection, and [`Collectables`](Collectables.md) for the general pickup framework.
+See [`Keys`](Keys) for details on key collection, and [`Collectables`](Collectables) for the general pickup framework.
 
-## Implementation
+### Implementation
 
 **Structure**
 
-* `DoorComponent`: core logic for checking keys and handling the locked/unlocked state.
+* `DoorComponent`: core logic handling open/close states.
 * `ColliderComponent`: defines the door’s physical boundary in the world.
-* `TextureRenderComponent`: renders the closed (and optionally open) door sprite.
+* `TextureRenderComponent`: renders the closed and open door sprite.
 * `ObjectContactListener`: detects player interactions with the door collider and triggers validation.
 
 **Entity Composition**
@@ -24,32 +24,45 @@ entity.addComponent(new PhysicsComponent().setBodyType(BodyDef.BodyType.StaticBo
       .addComponent(new DoorComponent(target));
 ```
 
-## Expected Behaviour
+### Expected Behaviour
 
-1. A door is spawned into the world with a `target` string (e.g. `"gold-door"`).
+1. A door is spawned into the world with a `target` string (e.g. `"pink-key"`).
 2. The door blocks passage via its collider while locked.
-3. When the player collides with the door:
+3. When the player collides with the door, `DoorComponent` calls `tryUnlock` to check for a matching key. If found, the key is consumed, the door collider is disabled, and the texture swaps to an "open" sprite.  
 
-   * `DoorComponent` checks the player’s inventory for a matching key.
-   * If no key is found, the door remains locked.
-   * If a key is found, the door unlocks.
-4. On unlock, the door:
+### Design
 
-   * Removes or consumes the key (if single-use).
-   * Disables its collider and swaps its texture to an “open” sprite.
+Doors are represented as **32×32 pixel sprites**, using dark colours to align with the overall game aesthetic.  
+The current assets may be refined animations, or effects in future.
 
+### Extensibility  
 
-## Extensibility
+- **Visuals**: Change `TextureRenderComponent` for different door styles.  
+- **Key Binding**: Set the `target` string in `DoorComponent` to pair with a key.  
+- **Unlock Rules**: Override `tryUnlock` for single-use, reusable, or multi-key doors.  
+- **Effects**: Add animations, sounds, particles, or texture swaps on unlock.  
+- **Events**: Extend listeners (add `door:unlocked` / `door:attempt` / `door:failed`) to trigger more case specific responses.
+- **Advanced**: Extend `DoorComponent` for timed, puzzle, or conditional doors.  
 
-* **Visuals**: Different textures can represent door types (e.g. wooden, iron, sci-fi).
-* **Key Binding**: Doors bind to specific keys via the `target` string.
-* **Custom Behaviour**: Extend `DoorComponent` to add effects such as animations, fade-outs, or scripted sequences.
-* **Reuse Rules**: Configure whether a key is consumed on unlock or retained for multiple doors.
-* **Feedback**: Add particle effects, sound, or UI notifications on unlock or failed attempts.
-* Emit an unlock event for other systems to react to open door (e.g. play sound, trigger cutscene).
+### Example Usage
 
-## Related Pages
+**Spawn Door**
 
-* [Keys](Keys.md)
-* [Collectables](Collectables.md)
-* [Inventory](Inventory.md)
+```java
+Entity door = ObstacleFactory.createDoor("pink-key");
+spawnEntityAt(door, new GridPoint2(3,10), true, true);
+```
+
+**Trigger Collision Manually**
+
+```java
+Entity door =  ObstacleFactory.createDoor("pink-key");
+Entity player = PlayerFactory.createPlayer();
+door.getEvents().trigger("onCollisionStart", player);
+```
+
+### Related Pages
+
+* [Keys](Keys)
+* [Collectables](Collectable)
+* [Inventory](Inventory)
