@@ -35,7 +35,7 @@ These platforms add verticality and timing‑based challenges to levels, inspire
 ---
 
 ### **Testing**
-See Platform Test Plan(https://github.com/UQcsse3200/2025-studio-2/wiki/Platforms-Test-Plan) for detailed test coverage.  
+See [Platform Test Plan](https://github.com/UQcsse3200/2025-studio-2/wiki/Platforms-Test-Plan) for detailed test coverage.  
 Unit tests use **Mockito** to:
 - Mock `PhysicsComponent` and `Body` to avoid running a full physics simulation.
 - Verify `setLinearVelocity()` and `setTransform()` calls.
