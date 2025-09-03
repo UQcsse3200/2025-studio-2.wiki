@@ -114,4 +114,4 @@ platform.getEvents().trigger("activatePlatform");
   - Verify no movement while disabled; movement only after "activatePlatform".
   - Same transform/velocity checks as moving platforms.
 
-Link: [[Platforms Test Plan](https://copilot.microsoft.com/chats/Platforms-Test-Plan)](Platforms-Test-Plan)
+Link: [Platforms Test Plan](https://github.com/UQcsse3200/2025-studio-2/wiki/Platforms-Test-Plan)
