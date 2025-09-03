@@ -43,8 +43,15 @@ On success, the collectable is removed or hidden and emits an event. **Handling 
 Ensure the subtype exists in the factory before spawning. For example, creating a key:  
 
 ```java
-Entity key = CollectableFactory.createKey("gold-key");
+CollectableComponent key = CollectableFactory.createKey("gold-key");
 spawnEntityAt(key, new GridPoint2(25, 15), true, true);
+```
+
+To trigger pickup manually, the following applies:
+```java
+CollectableComponent key = CollectableFactory.createKey("gold-key"); // create the component
+Entity player = PlayerFactory.createPlayer();
+key.getEvents().trigger("onCollisionStart", player);
 ```
 
 ### Existing Implementations
