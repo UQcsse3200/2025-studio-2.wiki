@@ -54,7 +54,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Advanced Movement](https://github.com/UQcsse3200/2025-studio-2/wiki/Advanced-Movement)
 
 * Test Plans
-  * [Player Actions Test Plan]()
+  * [Player Actions Test Plan](https://github.com/UQcsse3200/2025-studio-2/wiki/Player-Actions-Test-Plan)
 
 ## Lighting
 * [[Lighting System | Lighting-System]]
