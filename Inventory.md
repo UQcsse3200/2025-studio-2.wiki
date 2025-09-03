@@ -67,6 +67,10 @@ boolean hasPurple = inventory.hasItem("key:purple"); // true
 * **Persistence**: Add (de)serialization helpers to save/load the map for checkpoints.
 * **Typing**: Replace `String itemId` with a typed ID/enum or registry to avoid typos.
 
+## Class UML Diagram
+
+<img width="800" alt="InventoryComponentUML" src="https://github.com/user-attachments/assets/4761667b-2273-418b-9e6e-e98afbe2ef2f" />
+
 ## Related Pages
 
 * [Collectables](Collectables)
