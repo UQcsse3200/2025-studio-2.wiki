@@ -33,6 +33,16 @@ Keys are currently represented as a 32×32 pixel sprite. The visual design uses 
 
 At this stage, the sprite is a rough placeholder: it conveys form and scale, but is expected to be iterated on for detail, polish, and consistency with future collectables.
 
+### Naming Convention  
+
+Keys should follow the `thing:descriptor` format for their `target` string.  
+For example:  
+
+- `key:pink` — unlocks the pink door  
+- `key:gold` — unlocks the gold door  
+
+This ensures consistency with the inventory system and avoids conflicts when binding keys to doors.
+
 ### Usage Example
 
 **Spawn Key**
@@ -40,7 +50,7 @@ At this stage, the sprite is a rough placeholder: it conveys form and scale, but
 Ensure the subtype exists in the factory before spawning.
 
 ```java
-Entity key = CollectableFactory.createKey("pink-key"); // "pink-key" is an example of target
+Entity key = CollectableFactory.createKey("key:pink"); // "key:pink" is an example of target
 spawnEntityAt(button, new GridPoint2(10,15), true,  true); // spawn in scene
 ```
 
@@ -48,7 +58,7 @@ spawnEntityAt(button, new GridPoint2(10,15), true,  true); // spawn in scene
 
 To trigger pickup manually, the following applies:
 ```java
-CollectableComponent key = CollectableFactory.createKey("gold-key"); // create the component
+CollectableComponent key = CollectableFactory.createKey("key:gold"); // create the component
 Entity player = PlayerFactory.createPlayer();
 key.getEvents().trigger("onCollisionStart", player);
 ```
