@@ -1,4 +1,4 @@
-# Enemy Chase Activation System
+
 The enemy activation system determine how AI-controlled enemies transition from idle or patrol behaviour to actively chasing a player based on external triggers, and then return to their original state. Unlike purely proximity-based systems, this system allows event-driven activation via a security light while maintaining distance and line-of-sight (LOS) logic for stopping the chase.
 
 ## Overview
