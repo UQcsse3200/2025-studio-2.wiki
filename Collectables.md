@@ -40,7 +40,6 @@ On success, the collectable is removed or hidden and emits an event. **Handling 
 
 ## Example Usage  
 
-
 Collectables should follow the `thing:descriptor` format for their `target` string. 
 Ensure the subtype exists in the factory before spawning. For example, creating a key:  
 
@@ -55,6 +54,11 @@ CollectableComponent key = CollectableFactory.createKey("key:silver"); // create
 Entity player = PlayerFactory.createPlayer();
 key.getEvents().trigger("onCollisionStart", player);
 ```
+
+## Class UML Diagram
+
+<img width="800" alt="CollectableComponentsUML" src="https://github.com/user-attachments/assets/b39c93f1-554e-4b42-9e05-35157d5ccdba" />
+
 
 ### Existing Implementations
 * [`Keys`](Keys)
