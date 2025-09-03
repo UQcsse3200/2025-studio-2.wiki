@@ -73,8 +73,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [[Light Entities Test Plan | Lighting-Entities-Test-Plan]]
 
 ## Enemies
-* Entities
-  * [[Enemy Factory | EnemyFactory]]
+* [[Drone Entities and Factory | Drone Entities and Factory]]
 * Components and Tasks
   * [[Patrols | Enemy Patrol System]]
   * [[Chase | Enemy Chase System]]
