@@ -42,3 +42,6 @@ public void render(float delta) {
 ```
 
 Any screen which is to have the lighting render must use this alternative render method.
+
+## Class Diagram
+<img width="3200" height="1000" alt="LightingSystem" src="https://github.com/user-attachments/assets/aaa34ae7-3c0d-4f5f-9cac-314eabf8656b" />
