@@ -1,10 +1,6 @@
 ## Overview
 
-A **door** is a locked component that blocks player progression until it is opened with the correct **key**.
-
-Doors are paired with keys via a shared `target` string: the player must hold a matching key in their [`Inventory`](Inventory) to unlock the door on collision.
-
-See [`Keys`](Keys) for details on key collection, and [`Collectables`](Collectables) for the general pickup framework.
+A **door** is a locked component that blocks player progression until it is opened with the correct **key**. Doors are paired with keys via a shared `target` string: the player must hold a matching key in their [`Inventory`](Inventory) to unlock the door on collision. See [`Keys`](Keys) for details on key collection, and [`Collectables`](Collectables) for the general pickup framework.
 
 ### Implementation
 
@@ -45,6 +41,8 @@ The current assets may be refined animations, or effects in future.
 - **Advanced**: Extend `DoorComponent` for timed, puzzle, or conditional doors.  
 
 ### Example Usage
+
+Doors are paired to keys via the `target` string, which follows the `thing:descriptor` format.
 
 **Spawn Door**
 
