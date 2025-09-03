@@ -28,13 +28,14 @@ enemy.addComponent(activation);
 ## Design
 
 `DroneFactory` is responsible for creating and configuring drone entities with all the necessary components.
+
 It defines:
 
-The base drone entity
+  * The base drone entity
 
-Attachment of core AI components (`DroneActivation`, `ChaseTask`, `PatrolTask`)
+  * Attachment of core AI components (`DroneActivation`, `ChaseTask`, `PatrolTask`)
 
-Movement settings such as speed, height, and physics properties
+  * Movement settings such as speed, height, and physics properties
 
 This centralises drone setup, ensuring consistency across levels.
 
