@@ -21,6 +21,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Handling User Keybinds](Handling-User-Keybinds)
 * [UI](UI): Rendering UI elements on the game screen.
   * [Tooltip System](Tooltip-System)
+  * [Settings Tab](Settings-Tab)
 * [Animations](Animations): Adding animations to entities.
 * Audio
   * [Playing Audio](Playing-Audio): Playing audio
