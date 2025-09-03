@@ -40,6 +40,8 @@ On success, the collectable is removed or hidden and emits an event. **Handling 
 
 ## Example Usage  
 
+
+Collectables should follow the `thing:descriptor` format for their `target` string. 
 Ensure the subtype exists in the factory before spawning. For example, creating a key:  
 
 ```java
