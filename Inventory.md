@@ -33,8 +33,8 @@ void useItems(String itemId, int amount);// consume up to 'amount' if available
 
 1. Items can be **added** one-by-one or in batches (stacking).
 2. `hasItem(id)` returns `true` iff current count > 0.
-3. **Consumption** reduces counts (never below 0). `useItems(id, amount)` consumes up to `amount`, and stops if depleted.
-4. **Removal** deletes an entire stack by `itemId`.
+3. Using items reduces counts (never below 0). `useItems(id, amount)` consumes up to `amount`, and stops if depleted.
+4. Removing an item deletes an entire stack by `itemId`.
 
 
 ### Example Usage
