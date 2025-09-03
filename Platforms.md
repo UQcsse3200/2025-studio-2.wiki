@@ -93,10 +93,3 @@ Covers unit testing for:
 ### **Notes**
 - Tests are isolated — no shared mocks between platform and other component tests.
 - Mockito verifications use `argThat()` for vector equality to avoid failures from floating‑point drift.
-
----
-
-## How this ties back to your code edits
-- **Component logic**: Everything in the “Technical Details” section comes directly from your `create()` and `update()` implementations in `MovingPlatformComponent` and `ButtonTriggeredPlatformComponent`.
-- **Testing approach**: The “Test Plan” mirrors the Mockito + spy setup you used to fix the reversal logic and avoid null physics bodies.
-- **Integration notes**: The event system and physics interactions you debugged in Sprint 1 are now explicitly documented for future devs.
