@@ -5,12 +5,7 @@ It supports adding, checking, counting, and consuming items, and is designed to 
 
 ### Implementation
 
-**Structure**
-* **`InventoryComponent`**: map-backed multiset (`Map<String, Integer>`) of `itemId → count`.
-
-**Data Model**
-* **Item ID**: `String` identifier (e.g., `key:pink`).
-* **Counts**: non-negative integers; absent items imply count `0`.
+`InventoryComponent` is a map-backed multiset (`Map<String, Integer>`) of `itemId → count`. An **itemId** is a `String` identifier that follows the `thing:descriptor` convention (e.g., `key:pink`, `potion:health`), and the **count** is a non-negative integer representing how many of that item are held. If an item is absent from the map, its count is treated as `0`.  
 
 ### Public API
 
