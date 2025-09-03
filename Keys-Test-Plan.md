@@ -18,10 +18,10 @@ Spawned two distinct key entities, both with ID `"pink-key"`, and created them. 
 
 Spawned a `"pink-key"` and created the entity. Triggered `collisionStart` with a non-player entity lacking an inventory. Observed via JUnit that the player’s total inventory count remains zero, confirming that non-player collisions do not trigger pickups.
 
-## Observation Notes
+### Observation Notes
 
 JUnit assertions verified ID integrity, pickup, stacking across distinct entities, and duplicate-pickup prevention on the same entity. Optional logs can be used to trace that the key collision path executes for the player only and is ignored for non-player entities. If the key entity disables or unregisters itself on pickup, this can also be confirmed by observation; the current tests focus on inventory correctness and per-entity duplicate guarding.
 
-## Pending / Future Tests
+### Pending / Future Tests
 
 If the key is expected to despawn or hide after pickup, add an observation that the key entity disables or unregisters following the first collision. If events are emitted on pickup (e.g., “key\:collected”), add tests with a mock listener to confirm a single emission per entity and none on repeated collisions. If keys can be configured with different IDs or categories, add tests covering other IDs and mixed pickups to confirm independence from unrelated inventory items.
