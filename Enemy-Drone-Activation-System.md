@@ -50,7 +50,7 @@ aiComponent.addTask(cooldownTask);```
 EnemyFactory creates AI-enabled enemies preconfigured with ChaseTask and CooldownTask.
 
 Usage Example:
-```Entity enemy = EnemyFactory.createDrone(player, spawnPosition, securityLight);```
+`Entity enemy = EnemyFactory.createDrone(player, spawnPosition, securityLight);`
 
 
 * `createDrone(...) `attaches `ChaseTask` and `CooldownTask`.
