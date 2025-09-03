@@ -59,4 +59,6 @@ key.getEvents().trigger("onCollisionStart", player);
 * **Target Binding**: `target` links a key to its corresponding lock. See [`Inventory`](Inventory) for clarification on usage.
 * **Custom Behaviour**: Extend `KeyComponent` for different textures, timed expiry, special effects, etc.
 
-### UML
+### Class UML Diagram
+
+<img width="800" alt="KeyComponentUML" src="https://github.com/user-attachments/assets/4aaf3b34-7ba9-4000-a2f7-8525b677c9c0" />
