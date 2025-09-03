@@ -55,4 +55,4 @@ key.getEvents().trigger("onCollisionStart", player);
 ```
 
 ### Existing Implementations
-* [`Keys`](Key.md)
+* [`Keys`](Key)
