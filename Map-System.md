@@ -111,4 +111,7 @@ if (minimapComp != null) {
 
     // Or change the icon entirely
     // minimapComp.setMarker("images/new_player_marker.png");
-}```
+}
+```
+## Class UML Diagram
+<img width="1206" height="703" alt="image" src="https://github.com/user-attachments/assets/15e65be5-4ece-4915-97cc-ef638b03c5b3" />
