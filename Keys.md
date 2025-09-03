@@ -9,7 +9,7 @@ See [`Collectables`](Collectables.md) for the general pickup framework.
 
 * `KeyComponent`: stores the `target` string and defines key-specific logic.
 * `CollectableFactory`: creates key entities with the correct components and texture.
-* `CollectableComponent` & `ObjectContactListener`: handle pickup flow (see [Collectables](Collectables.md)).
+* `CollectableComponent` & `ObjectContactListener`: handle pickup flow (see [`Collectables`](Collectables.md)).
 
 **Entity Composition**
 
@@ -23,37 +23,18 @@ entity.addComponent(new PhysicsComponent().setBodyType(BodyDef.BodyType.StaticBo
 ## Expected Behaviour
 
 1. A key is spawned by `CollectableFactory`.
-2. Standard pickup flow occurs (see [Collectables](Collectables.md)).
-3. On success, `KeyComponent.onCollect` adds the key (`target`) to the player’s inventory.
-4. **Usage**: When interacting with a locked component, the system checks for a matching key (`target`). If found, the lock is opened.
+2. Standard pickup flow occurs (see [`Collectables`](Collectables.md)).
+3. On success, `KeyComponent.onCollect` adds the key (`target`) to the player’s inventory. See [`Inventory`](Inventory.md).
 
 ## Usage Example
 
 **Spawn Key**
 
-```java
-Entity key = CollectableFactory.createKey("pink-key");
-spawnEntityAt(button, new GridPoint2(10,15), true,  true);
-```
+Ensure the subtype exists in the factory before spawning.
 
 ```java
-entity.getEvents().addListener("onCollisionStart");
-```
-
-
-```
-    public void beginContact(Contact contact) {
-        // First, trigger general collision events (for tooltips, collectables, etc.)
-        triggerEventOn(contact.getFixtureA(), "collisionStart", contact.getFixtureB());
-        triggerEventOn(contact.getFixtureB(), "collisionStart", contact.getFixtureA());
-
-        Entity a = getEntityFromFixture(contact.getFixtureA());
-        Entity b = getEntityFromFixture(contact.getFixtureB());
-
-        if (a == null || b == null) return;
-
-        a.getEvents().trigger("onCollisionStart", b);
-        b.getEvents().trigger("onCollisionStart", a);
+Entity key = CollectableFactory.createKey("pink-key"); // "pink-key" is an example of target
+spawnEntityAt(button, new GridPoint2(10,15), true,  true); // spawn in scene
 ```
 
 ## Extensibility
