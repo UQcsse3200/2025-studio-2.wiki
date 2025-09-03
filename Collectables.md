@@ -1,6 +1,6 @@
 ## Overview  
 
-A **collectable** is an abstract base class that defines the standard pickup contract. Specific behaviours such as keys are implemented by task-specific subclasses.  
+A **collectable** is an abstract base class that defines a standard pickup contract. Specific behaviours and collectable items are implemented by task-specific subclasses (e.g., `KeyComponent`).  
 
 Collisions with collectables are detected and parsed by `ObjectContactListener`, which passes the event to `CollectableComponent`. This component validates the collider, ensures it is the player, prevents duplicate pickups, and determines whether the collection is successful.  
 
@@ -28,11 +28,9 @@ On success, the collectable is removed or hidden and emits an event. **Handling 
 
 ## Extensibility  
 
-- **Idempotency**  
-  By default, collectables cannot be collected more than once. This safeguard prevents duplicate events and unintended state changes. It can be disabled with `setEnabled(true)` in `CollectableComponent`, but this should only be done for special cases (e.g., repeatable tokens).  
+- **Idempotency**: By default, collectables cannot be collected more than once. This safeguard prevents duplicate events and unintended state changes. It can be disabled with `setEnabled(true)` in `CollectableComponent`, but this should only be done for special cases (e.g., repeatable tokens).  
 
-- **Pickup Responses**  
-  The default behaviour of `CollectableComponent` disables the sprite and collider when collected. This can be varied to instead swap textures, trigger animations, play particle effects, or update visuals in another way.  
+- **Pickup Responses**: The default behaviour of `CollectableComponent` disables the sprite and collider when collected. This can be varied to instead swap textures, trigger animations, play particle effects, or update visuals in another way.  
 
 - **Custom Variables**: Subclasses can introduce additional data fields (e.g., value, duration, sfx). These should be exposed through factory methods so collectables can be created consistently without manual setup.
 
