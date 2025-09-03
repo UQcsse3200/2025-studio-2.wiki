@@ -1,7 +1,7 @@
 # DroneActivation
 ## Design
 
-The `DroneActivation` component manages when a drone switches between passive and active states.
+The `DroneActivation` component manages the transition between passive and active states of a drone.
 
 It provides:
 
@@ -15,7 +15,7 @@ It provides:
 
 By default, drones remain in Passive mode. 
 
-When the player enters detection range (or an environment trigger fires), the drone activates. On activation, the drone can be given new tasks (e.g chasing the player).
+When the player enters the detection range (or an environment trigger is fired), the drone activates. Upon activation, the drone can be assigned new tasks (e.g., chasing the player, firing a bomb).
 
 When the player leaves range, the drone enters Cooldown, then resumes patrol/idle behaviour.
 
@@ -71,7 +71,7 @@ It works in coordination with `DroneActivation` to act as an activation signal.
 
 * When a scripted change occurs (e.g., alarm turns red) → triggers activation
 
-* Other systems like DroneActivation check light state each update
+* Other systems, like DroneActivation, check the light state each update
 
 ### Example Usage
 ```
@@ -87,12 +87,12 @@ drone.addComponent(new DroneActivation(player, 10f, light));
 
 2. Activation → Triggered by either:
 
-* Player enters detection radius (`DroneActivation`)
+   * Player enters detection radius (`DroneActivation`)
 
-* `LightComponent` signals an environment change
+   * `LightComponent` signals an environment change
 
 3. Chase → Drone switches to pursuit logic (AI tasks)
 
-4. Cooldown → On losing the player, drone pauses before returning
+4. Cooldown → On losing the player, the drone pauses before returning
 
 5. Return to Patrol → Drone resumes original behaviour
