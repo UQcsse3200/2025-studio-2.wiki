@@ -1,7 +1,6 @@
 # Overview
 
-A **key** is a specialised type of **collectable component**. Unlike generic collectables, keys are stored in the player’s inventory and later used to unlock **locked components** such as doors.
-See [`Collectables`](Collectables.md) for the general pickup framework.
+A **key** is a specific type of **collectable component** that is picked up by the player and stored in their inventory. Keys are later used to open **locked components** such as doors. See [Collectables](Collectables.md) for the general pickup framework.
 
 ## Implementation
 
@@ -22,9 +21,9 @@ entity.addComponent(new PhysicsComponent().setBodyType(BodyDef.BodyType.StaticBo
 
 ## Expected Behaviour
 
-1. A key is spawned by `CollectableFactory`.
+1. Key is spawned using `CollectableFactory`.
 2. Standard pickup flow occurs (see [`Collectables`](Collectables.md)).
-3. On success, `KeyComponent.onCollect` adds the key (`target`) to the player’s inventory. See [`Inventory`](Inventory.md).
+3. On success, `KeyComponent.onCollect` is called and the key (`target`) is added to the player’s inventory. See [`Inventory`](Inventory.md).
 
 ## Usage Example
 
