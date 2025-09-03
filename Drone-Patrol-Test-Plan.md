@@ -44,3 +44,7 @@ Accumulates `deltaTime` then handles cooldown behaviour. `testTeleportAfterWait(
 
 ### stop
 Cancels the current cooldown and resets the time. This is verified with `stop_resetsTimer()` test that shows after `stop()`, a new `start()` begins from time 0 and does not finish prematurely.
+
+
+## Task Handover and Observation Checks
+End-to-end patrol, chase and cooldown relies on proximity, activation and the task scheduler. For now, successful handovers are verified by events (`patrolStart`, `cooldownStart`, `cooldownEnd`, `chaseStart`) which can be manually triggered in unit tests. In addition, animation changes via `DroneAnimationController` serve as visual cues that the tasks have changed. Further verification can be performed using `LoggerFactory.getLogger` to log task handover at INFO level so that it is visible with `./gradlew run`.
