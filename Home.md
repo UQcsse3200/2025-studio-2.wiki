@@ -65,7 +65,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [[Light Factory | Light-Factory]]
 * Test Plans
   * Light Entities Test Plan
-  * Lighting Engine Test Plan
+  * [[Lighting Engine Test Plan | Lighting-Engine-Test-Plan]]
 
 ## Enemies
 * Entities
