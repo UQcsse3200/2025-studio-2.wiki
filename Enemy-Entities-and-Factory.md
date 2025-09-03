@@ -23,9 +23,11 @@ Entity baseDrone = EnemyFactory.createDrone(target, spawnPos, securityLight);
 2. Activation: When a security light fires `"targetDetected"` the factory-wired listener calls `chaseTask.activate()` / `ChaseTask` proximity-based activation
 3. Chase: Drone pursues player until chase conditions fail (distance/line of sight). Fires `"chaseStart"` and `"chaseEnd"` events. 
 4. Cooldown: `CooldownTask` activates on `"chaseEnd"`. The drone waits briefly then returns to spawn position. Fires `"cooldownStart"` and `"cooldownEnd"` events.
-5. Loop: Drone idles after cooldown until reactivated. Player detection during cooldown pre-empts `ChaseTask` and pursuit is resumed. 
+5. Loop:
+    * Idle -> Chase -> Cooldown -> Idle
+    * Chase can pre-empt  cooldown if target is detected again during reset
 
-See [[Activation | Enemy Drone Activation System]] for more details.
+More details: [[Activation | Enemy Drone Activation System]]
 
 ## Patrolling Drone Variant
 The patrolling drone extends the base drone by adding waypoint-based movement. It reuses the same activation, chase and cooldown logic, but inserts a `PatrolTask` so the drone roams a pre-defined path when not chasing.
@@ -35,6 +37,11 @@ Entity patrolDrone = EnemyFactory.createPatrollingDrone(target, route, securityL
 ```
 ### Core Components and AI Tasks
 * `PatrolRouteComponent(route)`: Stores the ordered set of waypoints that drone traverses
+* `SpawnPositionComponent(route[0])`: Spawn position stored as first waypoint
+* `ChaseTask`: Pursue the target
+* `CooldownTask`: Return to spawn after chase ends
+* Inherits all baseline components (physics, collision, combat, rendering, AI container)
+
 * `PatrolTask(wait=1f)`: Moves between waypoints with short pauses
 * `ChaseTask`: Pursues the target when activated
 * `CooldownTask`: Returns the drone to last waypoint after chase ends
@@ -49,10 +56,59 @@ Entity patrolDrone = EnemyFactory.createPatrollingDrone(target, route, securityL
     * Patrol -> Activation -> Chase -> Cooldown -> Patrol
     * If player is detected again during cooldown, chase can pre-empt the reset
 
-See [[Activation | Enemy Drone Activation System]] and [[ Patrols | Enemy Patrol System ]] for more details.
+More details: [[Activation | Enemy Drone Activation System]], [[ Patrols | Enemy Patrol System ]]
+
+## Bomber Drone Variant
+The bomber drone is an attack-focused enemy that diverges from the base drone by using bombing AI tasks and custom animations. Instead of a simple chase, it hovers above the player and drops explosives before resetting.
+
+```
+Entity bomberDrone = EnemyFactory.createBomberDrone(target, spawnPos, securityLight);
+```
+
+### Core Components and Tasks
+* `SpawnPositionComponent(spawnPos)`: Store spawn position information for resets
+* `BombChaseTask`: Moves the drone into a hover offset above target
+* `BombDropTask`: Releases bomb above player
+* `CooldownTask`: Return to spawn after chase ends
+* `AnimationRenderComponent`: Has additional `"drop"` animation
+* Inherits all baseline components (physics, collision, combat, rendering, AI container)
+
+### Expected Behaviour
+1. Idle: Drone idles at spawn with `"float"` animation until activated
+2. Activation: Same as other variants: `"targetDetected"` from security light/proximity activates `"BombChaseTask"`
+3. Bomb Chase: Drone hovers into position above the player with `"angry_float"` animation
+4. Bomb Drop: When in range, `BombDropTask` triggers the `"drop"` animation and spawns explosives
+5. Cooldown/Reset: Activates on `"chaseEnd"`. Drone waits, then teleports back to spawn.
+6. Loop:
+    * Idle -> Bomb Chase -> Bomb Drop -> Cooldown -> Idle
+    * Chase can pre-empt cooldown if target is detected again during reset
+
+Explosives are created via `ProjectileFactory` and `ExplosionFactory`. 
+
+See also: [[Activation | Enemy Drone Activation System]], [[ Patrols | Enemy Patrol System ]], Bombing System (Projectiles + Explosion)
 
 ## Extensibility
 * Add a new enemy type by extending `EnemyConfigs` and implementing a new `EnemyFactory.createX()` method
 * Reuse `createBaseEnemy()` to get an enemy entity with core components
 * Attach new components and/or AI tasks via the `AITaskComponent`
 * Leverage the existing event system
+
+
+## Example Usages
+In Game Areas (e.g. `ForestGameArea.java`):
+```
+Vector2 p(int x, int y) return terrain.tileToWorldPosition(new GridPoint2(x, y));
+
+// Base drone
+Entity drone = EnemyFactory.createDrone(player, p(2, 11), securityLight);
+spawnEntityAt(drone, new GridPoint2(2, 11), true, true);
+
+// Patrolling drone
+Vector2[] route = {p(4, 11), p(6, 11), p(8, 11)};
+Entity patrolDrone = EnemyFactory.createDrone(player, route, securityLight);
+spawnEntityAt(patrolDrone, new GridPoint2(4, 11), false, false);
+
+//
+Entity bomberDrone = EnemyFactory.createBomberDrone(player, p(3, 11), securityLight);
+spawnEntityAt(bomberDrone, new GridPoint(3, 11), true, true);
+```
