@@ -1,49 +1,95 @@
-### **Scope**
-Covers unit testing for:
-- `MovingPlatformComponent`
-- `ButtonTriggeredPlatformComponent`
+#### Scope
+Unit tests for:
+- MovingPlatformComponent
+- ButtonTriggeredPlatformComponent
+- Static platforms (sanity checks only)
+
+#### Environment
+- JUnit 5
+- Mockito (inline where needed)
+- Physics mocked via PhysicsComponent and Body
+- Optional: Spy Entity for position control
+
+#### Test cases
+
+- **MovingPlatformComponent**
+  - **Initialisation:**
+    - Assert offset and speed stored from constructor.
+  - **Movement toward target:**
+    - Given position far from target → update() → verify setLinearVelocity(non-zero)
+  - **Reversal at endpoint:**
+    - Position at target → update() → verify setTransform(target, angle) and setLinearVelocity(0,0)
+  - **Direction toggling:**
+    - After reversal, next update moves toward the opposite endpoint.
+
+- **ButtonTriggeredPlatformComponent**
+  - **Disabled by default:**
+    - update() does nothing (no velocity changes).
+  - **Activation:**
+    - Trigger "activatePlatform" → update() → verify motion.
+  - **Endpoint snap:**
+    - Position at target → verify setTransform and zero velocity.
+  - **(Optional enhancement) Toggle direction on arrival:**
+    - If implemented, verify forward flips when snapping.
+
+- **Static platform checks**
+  - **Body type:** Created as StaticBody.
+  - **No movement:** No transform changes in update() (if present); or component has no update.
+
+#### Notes
+- Use argThat for vector/float comparisons to avoid precision flakes.
+- For moving platforms that read Entity.getPosition(), spy the Entity and override getPosition() where deterministic arrival is needed.
 
 ---
 
-### **Test Objectives**
-- Verify correct initialisation of movement parameters (`offset`, `speed`).
-- Confirm continuous movement toward target.
-- Confirm reversal logic when within `epsilon` distance of target.
-- For button‑triggered platforms, verify:
-  - Platform remains stationary when disabled.
-  - Platform moves only after receiving `"activatePlatform"` event.
+## How the files work together
+
+#### Factory wiring
+- **PlatformFactory** centralizes creation:
+  - **Static:** StaticBody + Collider(OBSTACLE) + Texture → scaleEntity()
+  - **Moving:** KinematicBody + Collider(OBSTACLE, friction 7f) + MovingPlatformComponent → scaleEntity()
+  - **Button-triggered:** KinematicBody + Collider(OBSTACLE) + ButtonTriggeredPlatformComponent → scaleEntity()
+- This guarantees consistent physics layers, body types, and rendering across levels.
+
+#### Component lifecycle
+- **create():**
+  - Acquire PhysicsComponent.
+  - Cache reference positions (origin/start/end).
+  - Register event listeners (button-triggered).
+- **update():**
+  - Compute target and direction.
+  - Apply velocity or snap transform based on epsilon.
+  - Flip state (moving platform flips forward; button platform can optionally flip).
+
+#### Physics choices
+- **StaticBody:** Immovable geometry; zero cost at runtime.
+- **KinematicBody:** Script-driven motion (you set velocity/transform); doesn’t respond to forces.
+- **Collider layer:** PhysicsLayer.OBSTACLE ensures player/world collision behaves as expected.
+- **Friction:** For moving platforms, a higher Collider friction (7f) helps “carry” entities.
+
+#### Rendering
+- TextureRenderComponent("images/platform.png") + scaleEntity() sizes the sprite to the collider/body so visuals match physics.
+
+#### Events
+- Button-triggered platform listens on its entity’s event bus for "activatePlatform".
+- Buttons elsewhere should trigger that event on the target platform entity (directly or via a mediator).
 
 ---
 
-### **Test Environment**
-- **Framework:** JUnit 5
-- **Mocking:** Mockito (including `mockito-inline` for final classes)
-- **Physics:** Box2D `Body` mocked to avoid real physics simulation
-- **Entity:** Spied to override `getPosition()` for deterministic tests
+## Optional improvements and gotchas
 
----
+- **Consistency of position source:**
+  - MovingPlatformComponent uses entity.getPosition() for start/end and current pos.
+  - ButtonTriggeredPlatformComponent uses physics.getBody().getPosition().
+  - If your engine doesn’t always sync entity and body positions every frame, consider standardising on physics.getBody().getPosition() in both for robustness.
 
-### **Key Test Cases**
-1. **Initialisation Test**  
-   - Create component with known offset and speed.
-   - Assert stored values match constructor arguments.
+- **Direction toggle in ButtonTriggeredPlatformComponent:**
+  - Currently, when snapping at endpoint you set active = false but don’t flip forward.
+  - If you want true back-and-forth motion while enabled, add:
+    - forward = !forward; after snapping.
 
-2. **Movement Toward Target**  
-   - Mock position far from target.
-   - Call `update()` and verify `setLinearVelocity()` called with non‑zero vector.
+- **Epsilon choice:**
+  - 0.05f works well for snapping; adjust if platforms appear to “jitter” at endpoints.
 
-3. **Reversal at Target**  
-   - Mock position exactly at target.
-   - Call `update()` and verify:
-     - `setTransform()` called with target position.
-     - `setLinearVelocity()` called with `(0,0)`.
-
-4. **Button Activation** *(ButtonTriggeredPlatformComponent only)*  
-   - Without activation: verify no movement.
-   - After triggering `"activatePlatform"`: verify movement occurs.
-
----
-
-### **Notes**
-- Tests are isolated — no shared mocks between platform and other component tests.
-- Mockito verifications use `argThat()` for vector equality to avoid failures from floating‑point drift.
+- **Friction and carrying:**
+  - You set friction to 7f for moving platforms. If players slide off, increase slightly; if they stick too much, reduce.
