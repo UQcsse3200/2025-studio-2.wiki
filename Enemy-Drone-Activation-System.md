@@ -1,64 +1,81 @@
-# Drone Activation
-The enemy activation system determines how AI-controlled enemies transition from idle or patrol behaviour to actively chasing a player based on external triggers, and then return to their original state. Unlike purely proximity-based systems, this system allows event-driven activation via a security light while maintaining distance and line-of-sight (LOS) logic for stopping the chase.
+# Enemy Chase Activation System
+The enemy activation system determine how AI-controlled enemies transition from idle or patrol behaviour to actively chasing a player based on external triggers, and then return to their original state. Unlike purely proximity-based systems, this system allows event-driven activation via a security light while maintaining distance and line-of-sight (LOS) logic for stopping the chase.
 
-## Key Components
+## Overview
 
+* Enemies are no longer purely proximity-driven; chase tasks are activated by signals from external entities.
+* Once activated, enemies maintain standard LOS and chase distance rules to decide whether to continue or stop chasing.
+* After a chase ends, enemies return to idle or patrol behaviour through a cooldown mechanism.
 
+## Key Features
+
+* Event-driven activation: Enemies subscribe to external `"targetDetected"` events from security lights.
+
+* Proximity-based cooldown: Ensures enemies return to idle/patrol after chasing, preventing premature resets.
+
+## Core Components
 ### ChaseTask
-`ChaseTask `is a priority-based AI task that moves an entity toward a target when activated. It calculates position relative to the target and handles movement using an internal `MovementTask`.
+`ChaseTask `is a priority-based AI task that governs enemy pursuit behaviour. Can be activated via events or proximity triggers
 
-Activation:
-* Triggered externally via an event, e.g., `securityLight.getEvents().addListener("targetDetected", entity -> chaseTask.activate())`
-* Can be activated only once the enemy is within a configurable trigger distance to the target.
+Responsibilities:
+* Move the enemy toward the target using MovementTask.
+* Enforce chase distance checks.
+* Trigger `"chaseStart"` and `"chaseEnd"` events.
 
-Deactivation:
-* Automatically stops when the target exceeds `maxChaseDistance `or LOS is lost.
-* Fires a `"chaseEnd"` event to trigger cooldown task.
+Key Methods:
+`activate()`: Enables event-driven chase.
+`getPriority()`: Returns current priority based on activation, LOS, and distance.
+`stop()`: Stops movement and triggers cooldown.
 
-Priority:
-* Returns negative priority if inactive or if the target is in a “bomb/drop zone” (specific for certain enemy types).
-* Returns active priority when chasing conditions are met.
-
-Example Usage:
-```
-ChaseTask chaseTask = new ChaseTask(target, 10, 5f, 10f);
+Usage Example:
+```ChaseTask chaseTask = new ChaseTask(target, 10, 5f, 10f);
+aiComponent.addTask(chaseTask);
 securityLight.getEvents().addListener("targetDetected", e -> chaseTask.activate());
-entity.getComponent(AITaskComponent.class).addTask(chaseTask);
-
 ```
 
+### CooldownTask
+Handles returning enemies to idle or patrol state after a cooldown period when a chase ends. Ensures enemies reset to a known state.
 
-## CooldownTask
+Responsibilities:
+* Waits for a configured cooldown duration.
+* Teleports the enemy back to the start of a patrol route (`PatrolRouteComponent`) or spawn position (`SpawnPositionComponent`).
+* Fires "`cooldownStart`" and "`cooldownEnd`" events for animations or effects.
 
-Design:
-`CooldownTask` resets an enemy to its initial state after a chase ends. It is responsible for temporarily stopping movement, waiting for a cooldown duration, and then teleporting the enemy to its patrol start or spawn position instead of beelining back.
+Usage Example:
+```CooldownTask cooldownTask = new CooldownTask(3f);
+enemy.getEvents().addListener("chaseEnd", cooldownTask::activate);
+aiComponent.addTask(cooldownTask);```
 
-Activation:
-* Triggered by `"chaseEnd"` events fired from `ChaseTask`.
-* Only active tasks have positive priority `(getPriority() = 2)`.
+### EnemyFactory Integration
+EnemyFactory creates AI-enabled enemies preconfigured with ChaseTask and CooldownTask.
 
-Behaviour:
+Usage Example:
+```Entity enemy = EnemyFactory.createDrone(player, spawnPosition, securityLight);```
 
-Stops entity movement and disables gravity -> Waits for the configured waitTime -> Teleports entity to patrol start `(PatrolRouteComponent)` or spawn position `(SpawnPositionComponent)`
 
-Restores physics and triggers `"cooldownEnd"`.
+* `createDrone(...) `attaches `ChaseTask` and `CooldownTask`.
+* Subscribes to `"targetDetected" `events from `securityLight`.
 
-Integration:
-* Works seamlessly with patrol, chase, and other AI tasks.
+## Behaviour Flow
+1. Enemy idle/patrols via tasks like `PatrolTask`.
+2. Security light detects player → emits `"targetDetected"`.
+3. `ChaseTask.activate()` is called → enemy begins chasing.
+4. Distance logic continuously evaluated → enemy stop chasing if player moves out of range.
 
-Example Usage:
-```
-CooldownTask cooldownTask = new CooldownTask(3f);
-entity.getEvents().addListener("chaseEnd", cooldownTask::activate);
-aiComponent.addTask(cooldownTask);
-```
-# AI Task Lifecycle
-## Design
+"chaseEnd" triggers CooldownTask → enemy returns to patrol.
 
-Idle/Patrol -> Security Light Trigger -> ChaseTask Activated -> Chase Ends (LOS/Distance) -> CooldownTask -> Idle/Patrol
+Flow Summary:
 
-* Enemies do not chase based on proximity- activation requires an event trigger.
-* The system maintains previous logic for distance/LOS checks to stop chasing.
-* Cooldown ensures the enemy reliably returns to spawn pos instead of backtracking manually.
-* Relies on external dependencies, e.g., LightFactory for security light events.
+`Idle/Patrol -> Event Activation -> Chase -> Distance/LOS Stop -> Cooldown -> Idle/Patrol`
 
+## Dependencies
+
+Security Light Factory / Puzzle System:
+* Chase activation depends on `"targetDetected"` events emitted by security light entities.
+* AI subscribes via `Entity.getEvents().addListener(...)`.
+
+## Notes
+
+* Current implementation combines event-driven activation with proximity enforcement for cooldown to prevent premature returns.
+
+* Allows multiple AI tasks (patrol, chase, cooldown) to coexist without tightly coupling behavior to a single trigger.
