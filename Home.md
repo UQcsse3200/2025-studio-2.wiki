@@ -45,6 +45,8 @@ You can use the navigation bar on the right to find the page you're looking for.
 * Test Plans
   * [Buttons Test Plan](Buttons-Test-Plan)
   * [Boxes Test Plan](Boxes-Test-Plan)
+  * [Doors Test Plan](Doors-Test-Plan)
+  * [Keys Test Plan](Keys-Test-Plan)
 
 ## Player:
 * Entities and Components
@@ -57,6 +59,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 * Test Plans
   * [Player Actions Test Plan](https://github.com/UQcsse3200/2025-studio-2/wiki/Player-Actions-Test-Plan)
+  * [Inventory Test Plan](Inventory-Test-Plan)
 
 ## Lighting
 * [[Lighting System | Lighting-System]]
