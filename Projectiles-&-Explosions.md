@@ -7,7 +7,7 @@ Bombs are the standard projectile created by bomb-type enemies (e.g. Bomber Dron
 ### Design
 Simple bomb animation
 
-![bomb](https://github.com/user-attachments/assets/e7dba6f0-9b2b-4749-9691-590704627f12) ![big_boy](https://github.com/user-attachments/assets/ecef1c9e-4560-45ea-81c3-479c81694add) ![red_dragon](https://github.com/user-attachments/assets/71278a8a-773b-49b2-a8d4-44a22932fee7)
+![bomb](https://github.com/user-attachments/assets/e7dba6f0-9b2b-4749-9691-590704627f12)                  ![big_boy](https://github.com/user-attachments/assets/ecef1c9e-4560-45ea-81c3-479c81694add)                 ![red_dragon](https://github.com/user-attachments/assets/71278a8a-773b-49b2-a8d4-44a22932fee7)
 
 
 ### Core Components
