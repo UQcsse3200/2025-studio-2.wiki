@@ -76,16 +76,13 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 ## Enemies
 * [[Enemy Entities | Enemy Entities and Factory]]
-* Key Tasks/Components
+* Enemy Movement Behaviour
     * [[Patrols | Enemy Patrol System]]
     * [[Chase | Enemy Chase System]]
     * [[Activation | Enemy Drone Activation System]]
-* Bomber AI & Bombing System
-    * [[Bomber AI | Bomber AI]]
-    * Projectiles
-    * BombComponent
-    * Explosions
-
+* Enemy Attack Behaviour
+    * [[Bomber AI | Bomber AI & Bombing System]]
+    * [[Projectiles & Explosions | Projectiles & Explosions]]
 * Test Plans
     * [[Drone Entities Test Plan | Drone Entities Test Plan]]
     * [[Drone Patrol Test Plan | Drone Patrol Test Plan]]
