@@ -30,7 +30,11 @@ Add this section for future implementations
 Explosions are short-lived VFX entities spawned when bombs detonate. They play an animation once then dispose automatically.
 
 ### Design
-(Assets)
+**Bomb Entity:**
+![bomb](https://github.com/user-attachments/assets/e7dba6f0-9b2b-4749-9691-590704627f12)
+
+**Explosion Effect:**
+![bombEffect](https://github.com/user-attachments/assets/6c781e03-de97-4a32-9977-b88646a3beb1)
 
 ### Core Components
 * `AnimationRenderComponent`: Loads `"bomb_effect"` animation
