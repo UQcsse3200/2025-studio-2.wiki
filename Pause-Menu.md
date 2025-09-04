@@ -51,3 +51,7 @@ Navigate the map.
 Exit or restart the game through bottom buttons.
 
 ### See also
+
+* [UI](UI): Rendering UI elements on the game screen.
+* [Tooltip System](Tooltip-System)
+* [Settings Tab](Settings-Tab)
