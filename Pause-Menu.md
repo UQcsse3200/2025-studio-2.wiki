@@ -40,7 +40,7 @@ pauseMenu.setTab(PauseMenuDisplay.Tab.SETTINGS);
 pauseMenu.setVisible(true);
 
 ### Bottom Buttons
-addBottomBUtton(String name, Runnable action);
+addBottomButton(String name, Runnable action);
 
 ### Usage
 Players can access the pause menu during gameplay to:
