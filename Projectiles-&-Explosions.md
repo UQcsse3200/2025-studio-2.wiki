@@ -62,4 +62,15 @@ Designs for explosion animations:
 Note: The explosion here is **visual only**. Damage and knockback are applied by the bomb's `BombComponent`.
 
 ## Usage Examples
-Spawn a bomb from AI (inside `BombDropTask`):
+Spawn a bomb inside `BombDropTask`:
+```
+Entity bomb = ProjectileFactory.createBomb(
+    owner.getEntity(), // Source
+    bombSpawnPos,      // Bomb spawn position
+    targetPos,         // Target land position
+    2.0f,    // Explosion delay
+    2.5f,    // Explosion radius
+    5        // Damage override default 1
+);
+ServiceLocator.getEntityService().register(bomb);
+```
