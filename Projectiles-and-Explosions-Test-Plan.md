@@ -9,3 +9,6 @@ Tests include `createBomb_shouldHaveCorrectComponents()`, `createBomb_shouldHave
 
 ## ExplosionFactory
 This class is responsible for spawning one-shot explosion VFX entities. The `createExplosion_shouldHaveRequiredComponents()` test asserts that the required components are attached the entity. The `createExplosion_shouldSetCorrectProperties()` test verifies that the position and scale are set correctly, and that the `"bomb_effect"` animation is available.
+
+## BombComponent
+Current coverage is basic but verifies that a `DisposalComponent` is attached when a `BombComponent` is created (`addDisposalComponentOnCreate()` test) and no premature detonation happens on the first update (`doesNotExplodeImmediately()`). Planned extensions to achieve greater test coverage include verifying that the bomb explodes after a delay, simulating collision with `PhysicsLayer.PLAYER` and asserting immediate detonation, and checking that the disposal scheduling takes place as expected. 
