@@ -108,7 +108,7 @@ Vector2[] route = {p(4, 11), p(6, 11), p(8, 11)};
 Entity patrolDrone = EnemyFactory.createDrone(player, route, securityLight);
 spawnEntityAt(patrolDrone, new GridPoint2(4, 11), false, false);
 
-//
+// Bomber drone
 Entity bomberDrone = EnemyFactory.createBomberDrone(player, p(3, 11), securityLight);
 spawnEntityAt(bomberDrone, new GridPoint(3, 11), true, true);
 ```
