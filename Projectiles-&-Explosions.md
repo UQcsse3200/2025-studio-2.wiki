@@ -74,3 +74,12 @@ Entity bomb = ProjectileFactory.createBomb(
 );
 ServiceLocator.getEntityService().register(bomb);
 ```
+
+Trigger a one-shot explosion VFX (no damage, just visuals)
+```
+Entity explosionVFX = ExplosionFactory.createExplosion(
+    position,    // Where explosion should occur
+    3f           /// Radius of explosion
+);
+ServiceLocator.getEntityService().register(explosionVFX);
+```
