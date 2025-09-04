@@ -15,19 +15,19 @@ The traps are rendered with 16x16 pixel-art pngs in the agreed-upon style of the
 More designs are planned for different trap types, and design refinement is still in progress. For future implementation, some trap types (eg Spike) may have rotated options available, as well, but this is subject to further consideration.
 
 ## Expected Behaviour
-Traps will be placed throughout game levels. Whenever a player collides with a trap, they will lose life and be knocked back to a previous safe position. The knockback behaviour has not yet been implemented.
+Traps will be placed throughout game levels. Whenever a player collides with a trap, they will lose life and be knocked back to a previous safe position.
 
 ## Example Usages
 ### Spawn a trap
 To spawn a spike trap:
 
 ```
-Entity spikes = TrapFactory.createSpikes(new GridPoint2(x, y));
+Entity spikes = TrapFactory.createSpikes(new GridPoint2(x, y), new Vector2(x, y));
 spawnEntityAt(spikes, new GridPoint2(x, y), true,  true);
 ```
 
 
-* createSpikes() parameter is the (x, y) co-ordinate at which the trap is being spawned, for use in knockback calculation.
+* createSpikes() parameters are the (x, y) grid point co-ordinate at which the trap is being spawned, and the (x, y) vector co-ordinate where the player should be sent upon being damaged.
 * Note that no other types of trap exist yet
 
 ## Class UML Diagram
