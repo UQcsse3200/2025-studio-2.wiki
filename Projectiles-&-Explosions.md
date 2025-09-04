@@ -3,10 +3,12 @@ Projectiles and explosions are spawned via dedicated factories and come pre-wire
 
 ### Key Interactions
 * `BombDropTask` decides when to attack and calls `ProjectileFactory.createBomb()`
-* Damage and knockback are applied by the `BombComponent` on the **bomb**, not the explosion
-* `ExplosionFactory.createExplosion()` creates a short-lived VFX entity that plays once and is disposed by `ExplosionAnimationController`
+* Damage and knockback are applied by the `BombComponent` on the **bomb** (not by the explosion VFX)
+* `ExplosionFactory.createExplosion()` creates a short-lived VFX entity
+* `ExplosionAnimationController` plays the animation once then disposes the VFX entity
 
 See [[Bomber AI | Bomber AI & Bombing System]] for when/why spawning happens.
+
 
 ## Bomb Projectiles
 Bombs are the standard projectile built in the `ProjectileFactory`. It spawns at a specified position, falls under gravity, and detonates after a short delay or on impact.
@@ -20,19 +22,19 @@ Designs for bomb animations:
 
 
 ### Core Components
-* `PhysicsComponent`: Enables gravity and velocity
-* `ColliderComponent`: Solid collision with terrain
-* `HitboxComponent`: For inflicting damage
+* `PhysicsComponent`: Enables gravity and velocity (`DynamicBody`)
+* `ColliderComponent`: Solid collision with terrain (`NPC Layer`)
+* `HitboxComponent`: For inflicting damage (`NPC Layer`)
 * `CombatStatsComponent`: Default 1 base attack
 * `BombComponent`: Handles countdown, landing, explosion, damage and knockback
 
 ### Expected Behaviour
-1. Spawn: Bomb appears at a given position
-2. Fall: Gravity pulls it down
+1. Spawn: Bomb appears at a given position (typically centre of bomber drone)
+2. Fall: Gravity pulls it down toward target
 3. Collision:
     * On collision with obstacle, lands and starts blinking
     * On collision with player, explodes immediately
-4. Explosion: Detonates after `explosionDelay` or on collision
+4. Explosion: Detonates after `explosionDelay` or on collision. Applies damage and knockback to `targetLayer` entities (usually `PLAYER`)
 5. Cleanup: Bomb disappears, disposes after explosion
 
 ## Linear Projectiles
@@ -49,10 +51,15 @@ Designs for explosion animations:
 ![bombEffectGreen](https://github.com/user-attachments/assets/1cd502fd-18d6-48d1-bc42-36f9aac3cd76)
 
 ### Core Components
-* `AnimationRenderComponent`: Loads `"bomb_effect"` animation
+* `AnimationRenderComponent`: Loads `"bomb_effect"` animation (play mode: `NORMAL`, one-shot)
 * `ExplosionAnimationController`: Starts an animation on `create()`, monitors completion, and disposes the entity when finished
 
 ### Expected Behaviour
-1. Spawn: Explosion entity created at bomb's detonation centre
+1. Spawn: Explosion entity created at the centre of the bomb's detonation
 2. Animation: Plays `"bomb_effect"` once
 3. Cleanup: Disposed of after animation finishes
+
+Note: The explosion here is **visual only**. Damage and knockback are applied by the bomb's `BombComponent`.
+
+## Usage Examples
+Spawn a bomb from AI (inside `BombDropTask`):
