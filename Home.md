@@ -75,10 +75,10 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 ## Enemies
 * [[Enemy Entities and Factory | Enemy Entities and Factory]]
-* Key Systems
   * [[Patrols | Enemy Patrol System]]
   * [[Chase | Enemy Chase System]]
   * [[Activation | Enemy Drone Activation System]]
+  * [[Bombs | Bomb System (Projectiles and Explosions) ]]
 * Test Plans
     * [[Drone Entities Test Plan | Drone Entities Test Plan]]
     * [[Drone Patrol Test Plan | Drone Patrol Test Plan]]
