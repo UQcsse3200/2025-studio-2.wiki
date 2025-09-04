@@ -106,3 +106,6 @@ To emulate the true platformer feel, the player should not instantly snap to the
     Vector2 impulse = new Vector2(deltaV * body.getMass(), 0);
     body.applyLinearImpulse(impulse, body.getWorldCenter(), true);
 ```
+
+## PlayerActions Class UML Diagram
+<img width="943" height="873" alt="image" src="https://github.com/user-attachments/assets/92150bed-afce-40ab-bea2-d5f0c0c67920" />
