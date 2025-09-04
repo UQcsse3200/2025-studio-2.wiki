@@ -9,10 +9,10 @@ Projectiles and explosions are spawned via dedicated factories and come pre-wire
 See [[Bomber AI | Bomber AI & Bombing System]] for when/why spawning happens.
 
 ## Bomb Projectiles
-Bombs are the standard projectile created by bomb-type enemies (e.g. Bomber Drone) with the `ProjectileFactory`. This entity spawns at a specified position, falls under gravity, and detonates after a short delay or on impact.
+Bombs are the standard projectile built in the `ProjectileFactory`. It spawns at a specified position, falls under gravity, and detonates after a short delay or on impact.
 
 ### Design
-Simple bomb animation
+Designs for bomb animations: 
 
 ![big_boy](https://github.com/user-attachments/assets/ecef1c9e-4560-45ea-81c3-479c81694add)
 ![red_dragon](https://github.com/user-attachments/assets/71278a8a-773b-49b2-a8d4-44a22932fee7)
@@ -42,7 +42,7 @@ Add this section for future implementations
 Explosions are short-lived VFX entities spawned when bombs detonate by the `ExplosionFactory`. They play an animation once then dispose automatically.
 
 ### Design
-Simple explosion animation effect
+Designs for explosion animations:
 
 ![bombEffect](https://github.com/user-attachments/assets/6c781e03-de97-4a32-9977-b88646a3beb1)
 ![elec_laser](https://github.com/user-attachments/assets/da60e563-ea74-4475-bcce-bb5bd12dab57)
