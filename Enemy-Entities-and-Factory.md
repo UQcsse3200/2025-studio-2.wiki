@@ -14,7 +14,7 @@ All enemies share a common baseline with physics, movement, collider, combat and
 **Scan:**
 ![scan](https://github.com/user-attachments/assets/5a75b5eb-bcff-419c-a68d-40ccb5d60286)
 
-**Chasing Scan:**
+**Patrol:**
 ![chase_scan](https://github.com/user-attachments/assets/39cd4cc5-76e6-4221-8c94-0566f426922d)
 
 **Death:**
