@@ -1,1 +1,35 @@
-Test
+# Overview
+
+## Player stats
+
+Both the player and all entities that can damage it contain a `CombatStatsComponent`, which stores the following:
+
+| Variable type | Variable name | Description |
+| ------------- | ------------- | ----------- |
+| `int`           | `health`        | The amount of health the entity has |
+| `int`           | `baseAttack`    | The amount of damage the entity deals |
+| `static final long` | `INVULN_FRAMES` | How many frames must pass before getting hit again |
+| `long` | `lastHitFrame` | Last frame the entity was hit|
+
+## Taking damage
+
+`CombatStatsComponent` also implements the method `hit()`, which is how the player takes damage. The player can only take damage if enough frames have passed since the player last got hit:
+
+```
+public void hit(CombatStatsComponent attacker) {
+    long currentFrame = Gdx.graphics.getFrameId();
+    if (currentFrame - lastHitFrame > INVULN_FRAMES) {
+      lastHitFrame = currentFrame;
+      int newHealth = getHealth() - attacker.getBaseAttack();
+      setHealth(newHealth);
+    }
+}
+```
+
+The player takes damage through other entities' `CombatStatsComponent` invoking this method. Traps in particular also have a separate call to the player entity in order to move the player to a safe spot, as otherwise the player might not be able to get out of a specific trap.
+
+Every time the player entity gets updated, `CombatStatsComponent` method `.isDead()` is called. If the player is indeed dead, then the [level reset](https://github.com/UQcsse3200/2025-studio-2/wiki/Level-Reset) is triggered.
+
+## Player UML diagram
+
+<img width="943" height="873" alt="image" src="https://github.com/user-attachments/assets/ddbd26c0-bcf3-491b-9828-193ae9754794" />
