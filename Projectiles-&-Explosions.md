@@ -9,7 +9,7 @@ Simple bomb animation
 
 ![big_boy](https://github.com/user-attachments/assets/ecef1c9e-4560-45ea-81c3-479c81694add)
 ![red_dragon](https://github.com/user-attachments/assets/71278a8a-773b-49b2-a8d4-44a22932fee7)
-![bomb](https://github.com/user-attachments/assets/e7dba6f0-9b2b-4749-9691-590704627f12)
+![missile](https://github.com/user-attachments/assets/770adfbf-0777-4c04-8a84-28dbc7316a03)
 
 
 ### Core Components
@@ -38,6 +38,8 @@ Explosions are short-lived VFX entities spawned when bombs detonate by the `Expl
 Simple explosion animation effect
 
 ![bombEffect](https://github.com/user-attachments/assets/6c781e03-de97-4a32-9977-b88646a3beb1)
+![elec_laser](https://github.com/user-attachments/assets/da60e563-ea74-4475-bcce-bb5bd12dab57)
+![bombEffectGreen](https://github.com/user-attachments/assets/1cd502fd-18d6-48d1-bc42-36f9aac3cd76)
 
 ### Core Components
 * `AnimationRenderComponent`: Loads `"bomb_effect"` animation
