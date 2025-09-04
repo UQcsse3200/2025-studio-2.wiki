@@ -75,11 +75,17 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [[Light Entities Test Plan | Lighting-Entities-Test-Plan]]
 
 ## Enemies
-* [[Enemy Entities and Factory | Enemy Entities and Factory]]
-  * [[Patrols | Enemy Patrol System]]
-  * [[Chase | Enemy Chase System]]
-  * [[Activation | Enemy Drone Activation System]]
-  * [[Bombs | Bomb System (Projectiles and Explosions) ]]
+* [[Enemy Entities | Enemy Entities and Factory]]
+* Key Tasks/Components
+    * [[Patrols | Enemy Patrol System]]
+    * [[Chase | Enemy Chase System]]
+    * [[Activation | Enemy Drone Activation System]]
+* Bomber AI & Bombing System
+    * [[Bomber AI | Bomber AI]]
+    * Projectiles
+    * BombComponent
+    * Explosions
+
 * Test Plans
     * [[Drone Entities Test Plan | Drone Entities Test Plan]]
     * [[Drone Patrol Test Plan | Drone Patrol Test Plan]]
