@@ -30,6 +30,8 @@ The player takes damage through other entities' `CombatStatsComponent` invoking 
 
 Every time the player entity gets updated, `CombatStatsComponent` method `.isDead()` is called. If the player is indeed dead, then the [level reset](https://github.com/UQcsse3200/2025-studio-2/wiki/Level-Reset) is triggered.
 
+Notably, both moving the player and resetting the level are done through the player entity once all of its components have been updated, as modifying other entities during the update causes a crash.
+
 ## Player UML diagram
 
 <img width="943" height="873" alt="image" src="https://github.com/user-attachments/assets/ddbd26c0-bcf3-491b-9828-193ae9754794" />
