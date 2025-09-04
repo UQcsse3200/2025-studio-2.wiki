@@ -5,7 +5,9 @@ Projectiles and explosions are spawned via dedicated factories. Returned entitie
 Bombs are the standard projectile created by bomb-type enemies (e.g. Bomber Drone). This entity spawns at a specified position, falls under gravity, and detonates after a short delay or on impact.
 
 ### Design
-(Assets)
+**Bomb Entity:**
+
+![bomb](https://github.com/user-attachments/assets/e7dba6f0-9b2b-4749-9691-590704627f12)
 
 ### Core Components
 * `PhysicsComponent`: Enables gravity and velocity
@@ -30,10 +32,8 @@ Add this section for future implementations
 Explosions are short-lived VFX entities spawned when bombs detonate. They play an animation once then dispose automatically.
 
 ### Design
-**Bomb Entity:**
-![bomb](https://github.com/user-attachments/assets/e7dba6f0-9b2b-4749-9691-590704627f12)
-
 **Explosion Effect:**
+
 ![bombEffect](https://github.com/user-attachments/assets/6c781e03-de97-4a32-9977-b88646a3beb1)
 
 ### Core Components
