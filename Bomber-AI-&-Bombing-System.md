@@ -69,14 +69,6 @@ Once the chasing process described above is complete and the Bomber drone has lo
 
 BombDropTask is a comprehensive behavioural chain developed based on target location determination, drone configuration transformation, bomb generation, and the implementation of explosive effects. The act of dropping serves as both a prerequisite and an essential condition for all subsequent attacks. Consequently, specific time resources are allocated to this task, where it assumes a critical role.
 
-@param target player or other entity to attack
-     * @param priority priority to task
-     * @param dropRange max horizontal distance to consider "below"
-     * @param minHeight min vertical different (drone above target) to allow bomb drops
-     * @param cooldown min time between consecutive drops in seconds
-
-
-
 The following configurable parameters will be used to control this task:
 
 **target:**            
@@ -94,6 +86,9 @@ min vertical difference (drone above target) to allow bomb drops
 **cooldown:**       
 min time between consecutive drops in seconds
 
+## **Dropping Animation**
+
+![dropBomb](https://github.com/user-attachments/assets/cbae120a-5b6e-4206-b441-7f49a19c4fe0)
 
 ## **Expected Behaviour**
 After completing the chasing task and locking onto the target, the BombDropTask takes priority over current actions and determines the target's precise location. If the target is only at the edge and has a high probability of being unreachable, the BombDropTask will not trigger the bomb-dropping action. 
