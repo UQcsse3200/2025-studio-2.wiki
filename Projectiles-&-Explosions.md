@@ -25,3 +25,18 @@ Bombs are the standard projectile created by bomb-type enemies (e.g. Bomber Dron
 
 ## Linear Projectiles
 Add this section for future implementations
+
+## Explosions
+Explosions are short-lived VFX entities spawned when bombs detonate. They play an animation once then dispose automatically.
+
+### Design
+(Assets)
+
+### Core Components
+* `AnimationRenderComponent`: Loads `"bomb_effect"` animation
+* `ExplosionAnimationController`: Starts an animation on `create()`, monitors completion, and disposes the entity when finished
+
+### Expected Behaviour
+1. Spawn: Explosion entity created at bomb's detonation centre
+2. Animation: Plays `"bomb_effect"` once
+3. Cleanup: Disposed of after animation finishes
