@@ -62,6 +62,15 @@
 
 [Settings](Settings)
 
+
+
+<details>
+  <summary>Platforms and Maps</summary>
+
+  * [Platforms](Platforms)
+  * [Platforms Test Plan](Platforms-Test-Plan)
+</details>
+
 ## Troubleshooting
 
 [MacOS Setup Guide](MacOS-Setup-Guide)
