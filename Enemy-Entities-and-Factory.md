@@ -4,7 +4,22 @@ The `EnemyFactory` defines a standard way to create AI-driven enemy NPCs in the 
 All enemies share a common baseline with physics, movement, collider, combat and AI Task components. Enemy variants are constructed via different `createX()` methods that add additional components, event listeners and AI tasks dictating in-game behaviour.
 
 ## Design
-[Design stuff here]
+
+** Idle: **
+![idle](https://github.com/user-attachments/assets/3f704bcb-68ca-436d-9c42-57eb4028b8f0)
+
+** Chase: **
+![chase](https://github.com/user-attachments/assets/80be5346-87de-4274-b86b-6f7a39f0bf8a)
+
+** Scan: **
+![scan](https://github.com/user-attachments/assets/5a75b5eb-bcff-419c-a68d-40ccb5d60286)
+
+** Chasing Scan: **
+![chase_scan](https://github.com/user-attachments/assets/39cd4cc5-76e6-4221-8c94-0566f426922d)
+
+** Death: **
+![death](https://github.com/user-attachments/assets/1db1af57-70ac-4900-99c3-732a86967fd0)
+
 
 ## Base Drone Variant
 The simplest enemy variant is a base drone which stays idle at its spawn position until activated by an external trigger (security light) or proximity. Once activated, it chases the target.
