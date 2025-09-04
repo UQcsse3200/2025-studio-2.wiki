@@ -49,3 +49,5 @@ Check and purchase upgrades.
 Adjust settings like audio and keybinds.
 Navigate the map.
 Exit or restart the game through bottom buttons.
+
+### See also
