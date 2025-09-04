@@ -53,4 +53,5 @@ private static final Vector2 GRAVITY = new Vector2(0f, -40f);
 ```
 
 ## Player Actions Class UML Diagram
-<img width="2846" height="2668" alt="PlayerActions Class UML Sprint 1" src="https://github.com/user-attachments/assets/001ce64a-6da9-4868-9a36-2e7deacb5ab6" />
+<img width="853" height="800" alt="PlayerActions_Class_UML_Sprint_1_1_optimized" src="https://github.com/user-attachments/assets/e888cde0-62d2-4c3b-bdfa-3868ba5ec1cc" />
+
