@@ -27,3 +27,6 @@ The key press is coded as such, where we are adding a new possible key stroke to
         entity.getEvents().trigger("interact");
         return true;
 ```
+
+## PlayerActions Class UML Diagram
+<img width="943" height="873" alt="image" src="https://github.com/user-attachments/assets/ea13882f-410e-461a-8fe4-904c24242941" />
