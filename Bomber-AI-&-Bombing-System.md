@@ -109,7 +109,7 @@ However, once the target enters a reasonable attack range, the Drop task will ra
  aiComponent.addTask(dropTask)`
 
 
-
+# **Expected Full Behaviour**
 
 Bomber Chase → Bomber finds the target and tries to get the best dropping position
 
