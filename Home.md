@@ -24,6 +24,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Tooltip System](Tooltip-System)
   * [Settings Tab](Settings-Tab)
   * [Map System](https://github.com/UQcsse3200/2025-studio-2/wiki/Map-System)
+  * [Pause Menu] (Pause-Menu)
 * [Animations](Animations): Adding animations to entities.
 * Audio
   * [Playing Audio](Playing-Audio): Playing audio
