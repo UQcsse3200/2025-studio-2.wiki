@@ -1,5 +1,5 @@
 ## Overview
-Projectiles and explosions are spawned via dedicated factories. Returned entities are configured with the required physics, combat and animation components. The `BombDropTask` is responsible for deciding when to attack and calling `ProjectileFactory.createBomb()` to spawn a bomb at an enemy's current position. For more detail, visit [[Bomber AI || Bomber AI]].
+Projectiles and explosions are spawned via dedicated factories. Returned entities are configured with the required physics, combat and animation components. The `BombDropTask` is responsible for deciding when to attack and calling `ProjectileFactory.createBomb()` to spawn a bomb at an enemy's current position. For more detail, visit [[Bomber AI || Bomber AI & Bombing System]].
 
 ## Bomb Projectiles
 Bombs are the standard projectile created by bomb-type enemies (e.g. Bomber Drone) with the `ProjectileFactory`. This entity spawns at a specified position, falls under gravity, and detonates after a short delay or on impact.
