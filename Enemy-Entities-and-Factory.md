@@ -6,6 +6,7 @@ All enemies share a common baseline with physics, movement, collider, combat and
 ## Design
 
 **Idle:**
+
 ![idle](https://github.com/user-attachments/assets/3f704bcb-68ca-436d-9c42-57eb4028b8f0)
 
 **Chase:**
