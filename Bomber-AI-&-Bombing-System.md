@@ -44,12 +44,13 @@ horizontal range within which the target is considered in the bomb-drop zone
 minimum vertical difference (drone above target) to qualify for the drop zone
 
 
-##**Expected Behaviour**
+## **Expected Behaviour**
 Adding this component to a drone entity means it can be given chase behaviour by AI tasks and certain control
 
 Without it, the enemy bomber can not attack accurately
 
-##**Example Usage**
+## **Example Usage**
+
 `AITaskComponent aiComponent = drone.getComponent(AITaskComponent.class);
  BombChaseTask chaseTask = new BombChaseTask(target, priority, viewDistance, maxChaseDistance, hoverHeight, dropRange, minHeight);
  aiComponent.addTask(chaseTask)`
