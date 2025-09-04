@@ -1,0 +1,2 @@
+## Overview
+The Bombing System lets enemies (e.g. Bomber Drone) attack targets by spawning a falling bomb that detonates after landing. Bombs are created via `ProjectileFactory` and visual detonations are handled by `ExplosionFactory`.
