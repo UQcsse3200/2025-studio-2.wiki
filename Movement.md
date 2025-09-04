@@ -51,3 +51,6 @@ Falling allows the player to move downwards and is implemented by setting game g
 ```
 private static final Vector2 GRAVITY = new Vector2(0f, -40f);
 ```
+
+## Player Actions Class UML Diagram
+<img width="2846" height="2668" alt="PlayerActions Class UML Sprint 1" src="https://github.com/user-attachments/assets/001ce64a-6da9-4868-9a36-2e7deacb5ab6" />
