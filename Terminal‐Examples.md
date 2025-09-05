@@ -1,10 +1,12 @@
 # A collection of useful terminal examples These are not particularly well tested
 
-- **This sets the player health to basically infinite**
+- **This defines a function to set the player health to basically infinite**
   ```java
-  p = getPlayer();  
-  cs = p.getComponent(.com.csse3200.game.components.CombatStatsComponent);  
-  cs.setHealth(.java.lang.Integer.MAX_VALUE);
+  setGlobal("imortality", () {
+    p = getPlayer();  
+    cs = p.getComponent(.com.csse3200.game.components.CombatStatsComponent);  
+    cs.setHealth(.java.lang.Integer.MAX_VALUE);
+  });
   ```
 
 - **Add functions to enable / disable anything that has an AI component**
@@ -30,8 +32,8 @@
   
   setGlobal("enableAI", () {
     forEachAI((droneEntity) {
-      false = false;
-      droneEntity.setEnabled(false);
+      true = true;
+      droneEntity.setEnabled(true);
     });
   });
   ```
