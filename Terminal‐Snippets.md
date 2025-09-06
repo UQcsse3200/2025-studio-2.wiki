@@ -1,4 +1,7 @@
-# A collection of useful terminal examples These are not particularly well tested
+# A collection of useful terminal snippets.
+
+>[!NOTE]
+>These are not particularly well tested
 
 - **This defines a function to set the player health to basically infinite**
   ```java
@@ -23,14 +26,14 @@
     });
   });  
   
-  setGlobal("disableAI", () {
+  setGlobal("stopAI", () {
     forEachAI((droneEntity) {
       false = false;
       droneEntity.setEnabled(false);
     });
   });
   
-  setGlobal("enableAI", () {
+  setGlobal("startAI", () {
     forEachAI((droneEntity) {
       true = true;
       droneEntity.setEnabled(true);
