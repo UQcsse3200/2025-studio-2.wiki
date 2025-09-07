@@ -5,11 +5,12 @@
 
 - **This defines a function to set the player health to basically infinite**
   ```java
-  setGlobal("imortality", () {
+  setGlobal("god", () {
     p = getPlayer();  
     cs = p.getComponent(.com.csse3200.game.components.CombatStatsComponent);  
     cs.setHealth(.java.lang.Integer.MAX_VALUE);
   });
+  god();
   ```
 
 - **Add functions to enable / disable anything that has an AI component**
