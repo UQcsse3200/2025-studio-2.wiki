@@ -40,6 +40,8 @@
       droneEntity.setEnabled(true);
     });
   });
+
+  stopAI();
   ```
 
 - **Turn off/on the gravity**
@@ -49,4 +51,6 @@
     ps = physicsService();  
     ps.engine.world.setGravity(.com.badlogic.gdx.math.Vector2(0.0, gravity));
   });
+
+  setGravity(-10.0);
   ```
