@@ -57,20 +57,26 @@ void toggleAdrenaline(Vector2 direction) {
 This flag will be discussed alongside the crouching flag further below with regards to how the player's movement speed is updated.
 
 ## Crouch
-Crouching is a toggleable state that the player can switch between by pressing 'LEFT CONTROL'. The crouching state slows the player but reduces their collision hitbox size (this part is not implemented yet) so that they can fit into otherwise too tight gaps. It can be activated at anytime whether the player is stationary or moving and works by reducing the player's base walk speed by 70%. Crouching disables sprinting and dashing.
+Crouching is a toggleable state that the player can switch between by pressing 'C'. The crouching state slows the player but reduces their collision hitbox size (height reduced only) so that they can fit into otherwise too tight gaps. It can be activated at anytime whether the player is stationary or moving and works by reducing the player's base walk speed by 70%. Crouching disables sprinting and dashing.
 ```
 private static final Vector2 CROUCH_SPEED = WALK_SPEED.cpy().scl(0.3F);
 ```
 The crouch state is tracked by the `crouching` flag and speed is updated accordingly.
 ```
 void crouch() {
+    StandingColliderComponent standing = entity.getComponent(StandingColliderComponent.class);
+    CrouchingColliderComponent crouch =
+            entity.getComponent(CrouchingColliderComponent.class);
     if (crouching) {
       crouching = false;
-      updateSpeed();
+      standing.getFixtureRef().setSensor(false);
+      crouch.getFixtureRef().setSensor(true);
     } else {
       crouching = true;
-      updateSpeed();
+      standing.getFixtureRef().setSensor(true);
+      crouch.getFixtureRef().setSensor(false);
     }
+    updateSpeed();
   }
 ```
 
