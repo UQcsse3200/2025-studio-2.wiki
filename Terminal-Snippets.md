@@ -42,3 +42,11 @@
   });
   ```
 
+- **Turn off/on the gravity**
+  `setGravity(0.0);` for 0 gravity, `setGravity(-40.0);` to restore gravity
+  ```java
+  setGlobal("setGravity", (gravity) {
+    ps = physicsService();  
+    ps.engine.world.setGravity(.com.badlogic.gdx.math.Vector2(0.0, gravity));
+  });
+  ```
