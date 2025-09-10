@@ -73,6 +73,7 @@ var platform = PlatformFactory.createStaticPlatform();
 ```java
 var platform = PlatformFactory.createMovingPlatform(new Vector2(5f, 0f), 2f);
 // spawn in your GameArea at desired position
+```
 
 ---
 #### Button‑triggered platforms
