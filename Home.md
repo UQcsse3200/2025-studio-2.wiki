@@ -53,9 +53,15 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Doors Test Plan](Doors-Test-Plan)
   * [Keys Test Plan](Keys-Test-Plan)
 
-##Platforms:
-*Platforms
-*Platform Test Plans
+## Platforms:
+* [Platforms](Platforms)
+* [Platform Test Plans](Platform-Test-Plans)
+
+## Walls:
+* Entities and Components
+  * [Walls](Walls)
+* Test Plans
+  * [Wall Test Plan](Wall-Test-Plans)
 
 ## Player:
 * Entities and Components
