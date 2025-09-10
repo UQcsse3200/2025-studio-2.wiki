@@ -130,16 +130,28 @@ var platform = PlatformFactory.createMovingPlatform(new Vector2(5f, 0f), 2f);
 var platform = PlatformFactory.createButtonTriggeredPlatform(new Vector2(0f, 3f), 2f);
 // elsewhere, when the button is pressed:
 platform.getEvents().trigger("activatePlatform");
-
+```
 ---
 
 #### Testing summary
-- **Approach:** Mockito-based unit tests isolate physics without running Box2D.
+- **Approach:** Mockito‑based unit tests isolate physics without running Box2D.
+
 - **Moving platforms:**
-  - Spy Entity.getPosition() to deterministically hit reversal branch.
-  - Verify setTransform and zero velocity at ends; nonzero velocity while moving.
-- **Button-triggered platforms:**
-  - Verify no movement while disabled; movement only after "activatePlatform".
+  - Spy `Entity.getPosition()` to deterministically hit the reversal branch.
+  - Verify `setTransform()` is called and velocity is zero at both ends.
+  - Verify velocity is non‑zero while moving toward the target.
+  - Confirm axis locking works when offset is purely horizontal or vertical.
+
+- **Button‑triggered platforms:**
+  - Verify no movement while in `IDLE_AT_START` or `IDLE_AT_END` states.
+  - Trigger `"activatePlatform"` and confirm:
+    - State changes to `MOVING_TO_END` or `MOVING_TO_START` as appropriate.
+    - Platform moves toward the correct target.
+  - Verify mid‑trip activation events are ignored.
+  - On arrival within `epsilon`:
+    - Platform snaps to target position.
+    - Velocity is set to zero.
+    - State changes to the correct idle state.
   - Same transform/velocity checks as moving platforms.
 
 Link: [Platforms Test Plan](https://github.com/UQcsse3200/2025-studio-2/wiki/Platforms-Test-Plan)
