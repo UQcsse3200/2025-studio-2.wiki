@@ -33,75 +33,102 @@ var platform = PlatformFactory.createStaticPlatform();
 
 #### Moving platforms
 
-- **Purpose:** Moves between a start and a target by a fixed offset at a fixed speed, reversing at the ends.
-- **Factory:**
-  - PlatformFactory.createMovingPlatform(Vector2 offsetWorld, float speed)
-- **Component:** MovingPlatformComponent
-  - **Key fields:** 
-    - offset (relative world movement from spawn)
-    - speed (units per second)
-    - epsilon (snap threshold)
-  - **create():**
-    - Reads start from entity.getPosition()
-    - Computes end = start + offset
-  - **update():**
-    - Computes dir = target − current position
-    - If within epsilon:
-      - body.setTransform(target, angle)
-      - setLinearVelocity(0,0)
-      - forward = !forward
-    - Else:
-      - setLinearVelocity(normalized(dir) * speed)
-- **Physics:**
-  - Body type: KinematicBody
-  - Collider: OBSTACLE, friction set to 7f in factory
-- **Rendering:**
-  - Texture: images/platform.png, scaled to body
+- **Purpose:** Moves continuously between a start and a target position by a fixed offset at a fixed speed, reversing direction at each end. Axis locking is applied if the offset is purely horizontal or vertical to prevent unintended diagonal movement.
 
-Example usage:
+- **Factory:**
+  - `PlatformFactory.createMovingPlatform(Vector2 offsetWorld, float speed)`
+
+- **Component:** `MovingPlatformComponent`
+  - **Key fields:**  
+    - `offset` – relative world movement from spawn position  
+    - `speed` – units per second  
+    - `epsilon` – snap threshold to avoid jitter at target  
+    - `forward` – current travel direction (start → end or end → start)  
+    - `lastPos`, `passengerOffsets`, `passengers` – reserved for passenger tracking (not currently active in latest code)
+  - **create():**
+    - Retrieves `PhysicsComponent`
+    - Reads `start` from `entity.getPosition()`
+    - Computes `end = start + offset`
+    - Locks axis if `offset.x == 0` or `offset.y == 0`
+    - Stores `lastPos` for potential passenger tracking
+  - **update():**
+    - Chooses `target` based on `forward` flag
+    - If within `epsilon` distance:
+      - `body.setTransform(target, angle)`
+      - `setLinearVelocity(0,0)`
+      - Reverse `forward` direction
+    - Else:
+      - Calculate direction vector toward `target`
+      - Normalize and scale by `speed`
+      - `setLinearVelocity(direction)`
+
+- **Physics:**
+  - Body type: `KinematicBody`
+  - Collider: `OBSTACLE`, friction set to `7f` in factory
+
+- **Rendering:**
+  - Texture: `images/platform.png`, scaled to body
+
+**Example usage:**
 ```java
 var platform = PlatformFactory.createMovingPlatform(new Vector2(5f, 0f), 2f);
 // spawn in your GameArea at desired position
-```
 
 ---
+#### Button‑triggered platforms
 
-#### Button-triggered platforms
+- **Purpose:** Remains idle until activated by an in‑world button, then moves between its start and end positions. Supports back‑and‑forth travel with mid‑trip input lockout to prevent interruptions.
 
-- **Purpose:** Stays still until toggled by an in-world button, then moves between origin and origin + offset.
 - **Factory:**
-  - PlatformFactory.createButtonTriggeredPlatform(Vector2 offsetWorld, float speed)
-- **Component:** ButtonTriggeredPlatformComponent
-  - **Key fields:**
-    - offset, speed, epsilon
-    - origin (from physics body position at create)
-    - enabled (toggled by event), forward (movement direction)
-  - **create():**
-    - physics = entity.getComponent(PhysicsComponent)
-    - origin = physics.getBody().getPosition()
-    - listens for "activatePlatform" → toggles enabled
-  - **update():**
-    - If not enabled: return
-    - target = forward ? origin + offset : origin
-    - If within epsilon:
-      - body.setTransform(target, angle)
-      - setLinearVelocity(0,0)
-      - active = false
-      - (optional enhancement: forward = !forward to allow back-and-forth)
-    - Else:
-      - setLinearVelocity(normalized(dir) * speed)
-- **Physics:**
-  - Body type: KinematicBody
-  - Collider: OBSTACLE
-- **Rendering:**
-  - Texture: images/platform.png
+  - `PlatformFactory.createButtonTriggeredPlatform(Vector2 offsetWorld, float speed)`
 
-Example usage:
+- **Component:** `ButtonTriggeredPlatformComponent`
+  - **Key fields:**
+    - `offset` – relative movement from current idle position  
+    - `speed` – units per second  
+    - `epsilon` – snap threshold for arrival detection  
+    - `start` and `end` – recomputed each activation to avoid drift  
+    - `state` – one of:
+      - `IDLE_AT_START`
+      - `MOVING_TO_END`
+      - `IDLE_AT_END`
+      - `MOVING_TO_START`
+  - **create():**
+    - Retrieves `PhysicsComponent`
+    - Registers listener for `"activatePlatform"` event → calls `onActivate()`
+  - **onActivate():**
+    - Ignores input if `state` is `MOVING_TO_END` or `MOVING_TO_START`
+    - If `IDLE_AT_START`:
+      - Sets `start = currentPos`
+      - Sets `end = start + offset` (axis‑locked if needed)
+      - State → `MOVING_TO_END`
+    - If `IDLE_AT_END`:
+      - Sets `end = currentPos`
+      - Sets `start = end − offset` (axis‑locked if needed)
+      - State → `MOVING_TO_START`
+  - **update():**
+    - If moving:
+      - Calculate direction toward `target` (`end` or `start` depending on state)
+      - If within `epsilon`:
+        - Snap to target with `body.setTransform(target, angle)`
+        - Stop movement with `setLinearVelocity(0,0)`
+        - State → corresponding idle state
+      - Else:
+        - Normalize direction and scale by `speed`
+        - Apply with `setLinearVelocity(direction)`
+
+- **Physics:**
+  - Body type: `KinematicBody`
+  - Collider: `OBSTACLE`
+
+- **Rendering:**
+  - Texture: `images/platform.png`
+
+**Example usage:**
 ```java
 var platform = PlatformFactory.createButtonTriggeredPlatform(new Vector2(0f, 3f), 2f);
 // elsewhere, when the button is pressed:
 platform.getEvents().trigger("activatePlatform");
-```
 
 ---
 
