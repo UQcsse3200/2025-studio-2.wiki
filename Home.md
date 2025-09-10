@@ -54,14 +54,17 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Keys Test Plan](Keys-Test-Plan)
 
 ## Platforms:
-* [Platforms](Platforms)
-* [Platform Test Plans](Platform-Test-Plans)
+* Entities and Components
+  * [Platforms](Platforms) – Overview of static, moving, and button‑triggered platforms, their purpose in gameplay, and integration with other systems.
+* Test Plans
+  * [Platform Test Plans](Platform-Test-Plans) – Detailed unit and integration tests for all platform types, including movement logic, event handling, and collision behaviour.
 
 ## Walls:
 * Entities and Components
-  * [Walls](Walls)
+  * [Walls](Walls) – Description of wall entities, their role as static obstacles, collision handling, and interaction with player and enemy systems.
 * Test Plans
-  * [Wall Test Plan](Wall-Test-Plans)
+  * [Wall Test Plan](Wall-Test-Plans) – Verification of wall placement, collision blocking, and integration with map and AI pathfinding systems.
+
 
 ## Player:
 * Entities and Components
