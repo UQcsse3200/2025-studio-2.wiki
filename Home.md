@@ -102,3 +102,4 @@ You can use the navigation bar on the right to find the page you're looking for.
     * [[Projectiles Explosions Test Plan | Projectiles and Explosions Test Plan]]
 ## Cutscenes
 * [[Writing script files | Cutscene Scripts]]
+* [[Cutscene Areas | Cutscene Areas]]
