@@ -11,25 +11,19 @@ This approach to writing cutscenes has two benefits:
 ## Syntax
 
 ### Text
-Cutscenes are made up of a sequence of text boxes. Text boxes are rendered one after another as a user clicks through them, and the cutscene ends once the final text box is clicked through.
+Cutscenes are made up of a sequence of text boxes. Text boxes are rendered one after another as a user clicks through them, and the cutscene ends once the final text box is clicked through. Text boxes are automatically created based on a newline delimeter. Once you begin writing on a newline, the previous line of text is considered one, single text box. The final text box in a script file does not need to terminate with a newline.
 
-Text boxes are automatically created based on a newline delimeter. Once you begin writing on a newline, the previous line of text is considered one, single text box.
-
-The final text box in a script file does not need to terminate with a newline.
-
+#### Tokens
+The text in a given text box is actually "typed" out as it is displayed, and can support adding visual effects to specific characters. The special text effects can be set using tokens, which clarify the effect to be used with any parameters it needs. This functionality is supported by the [TextraTypist](https://github.com/tommyettinger/textratypist) library, and you can find a full list of effects (with demonstrations) [here](https://github.com/tommyettinger/textratypist/wiki/Tokens#tokens).
 #### Example
 Consider this an excerpt from a full script:
 ```text
-This is a single text box. As long as I don't create a newline, the text is grouped in the same text box.
-This is a new text box, since I used a newline character at the end of the first text box!
+This is a {SHAKE}single text box{ENDSHAKE}. As long as I don't create a newline, the text is grouped in the same text box.
+{EASE}This is a new text box, since I used a newline character at the end of the first text box!{ENDEASE}
 ```
 
 ### Backgrounds
-Cutscenes use an image asset as a background. This image can be changed after a text box concludes. Aditionally, every script file's first line **MUST** be the first background to be used.
-
-You can set the background by specifying the image's path relative to the resources root (the asset folder). The line containing the image's path must begin with a `#` character so that it does not get interpreted as regular text.
-
-Backgrounds do not need to be clicked through like text boxes. They are set instantaneously when a new text box is loaded. 
+Cutscenes use an image asset as a background. This image can be changed after a text box concludes. Aditionally, every script file's first line **MUST** be the first background to be used. You can set the background by specifying the image's path relative to the resources root (the asset folder). The line containing the image's path must begin with a `#` character so that it does not get interpreted as regular text. Backgrounds do not need to be clicked through like text boxes. They are set instantaneously when a new text box is loaded. 
 
 **Note on `#`**: You cannot start a text box with the `#` character, or else it will be interpreted as a file path. You may, however, use it in a text box assuming it's not the first character.
 
@@ -77,10 +71,10 @@ Additionally, adding a newline character between two text boxes has the side eff
 ## Good Example
 ```text
 #images/background.png
-This is some text in a box.
-This is another box with text in it.
-A user clicks through these to progress the cutscene.
+This is some {RAINBOW}text{ENDRAINBOW} in a box.
+{EASE}This is another box with text in it{ENDEASE}.
+A user clicks through these to progress the {SHAKE}cutscene{ENDSHAKE}.
 #images/background2.png
-This new text box introduces a new background.
+This new text box introduces a new {RAINBOW}background{ENDRAINBOW}.
 This background persists as the user clicks through the text boxes.
 ```
