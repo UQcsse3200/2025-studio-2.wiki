@@ -49,7 +49,8 @@ Now fully configurable via new AutonomousBoxBuilder in BoxFactory (uses the _**B
 * Texture (supports png or atlas for annimations)  
 * Tooltip text<br>
 
-The autonomous box was refactored using the _**Builder Pattern**_ because that pattern allows default values to be set for some arguments, minimising the number of parameters that need to be provided for each instance.  This is useful given the additional components on the box which implement functionality such as damaging and knocking back the player, as well as providing more precise positioning and directional control. 
+The autonomous box was refactored using the _**Builder Pattern**_ because that pattern allows default values to be set for some arguments, minimising the number of parameters that need to be provided for each instance.  This is useful given the additional components on the box which implement functionality such as damaging and knocking back the player, as well as providing more precise positioning and directional control. <br>
+See also: [Bats](https://github.com/UQcsse3200/2025-studio-2.wiki.git)
 
 **Explodable Boxes** 
 (To be implemented in future sprints)
