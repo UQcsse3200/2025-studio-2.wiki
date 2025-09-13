@@ -3,8 +3,8 @@ Bats naturally live in the underground levels through which the player needs to 
 ## Bat Movement
 Bats move horizontally and/or vertically along a defined path using the AutonomousBoxComponent.  <br>
 Their movement is not affected by player collisions or gravity.  <br>
-A bat's position, movement bounds, speed and direction is configurable via the AutonomousBoxBuilder in the BoxFactory:
 
+A bat's position, movement bounds, speed and direction is configurable via the AutonomousBoxBuilder in the BoxFactory:
 ```java
     /**
      * Updates the box's position every frame based on its movement bounds and speed.
@@ -51,7 +51,8 @@ They can also deliver a **knock back** which might cause the player to lose thei
 Some bats are known to gather in an area on Level 1 where the player can also retrieve a power-up.
 
 ## Spawning Bats During Development
-In Game Areas, bats can be configured and spawned manually at specific tile coordinates:  
+In Game Areas, bats can be configured and spawned manually at specific tile coordinates. <br>
+Offset positions have been provided for easy of moving a collection of bats to a different location on the map:  
 ```java
 
     private static final String[] forestTextureAtlases = {
