@@ -5,7 +5,7 @@ The bat annimation is implemented using the autonomous box system and using an 8
 The bat pixels are made available under licence for personal or commercial use without redistribution by **Michi Todemann** at [https://todemann.itch.io/bat](https://todemann.itch.io/bat).
 The sprite pixels are also reversed during horizontal movement from right to left.
 
-[Animated Bat atlas](https://youtu.be/neAoi-3NSTo)<br>
+[2d Pixel Frames: Animated Bat ](https://youtu.be/neAoi-3NSTo)<br>
 [Flying Bats](https://youtu.be/GVB2Za12Wvo)
 
 Bats move horizontally and/or vertically along a defined path using the AutonomousBoxComponent.  Their movement is not affected by player collisions or gravity.  A bat's position, movement bounds, speed and direction is configurable via the AutonomousBoxBuilder in the BoxFactory.
