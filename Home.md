@@ -45,11 +45,12 @@ You can use the navigation bar on the right to find the page you're looking for.
 * Entities and Components
   * [Buttons](Buttons)
   * [Boxes](Boxes)
-  * [Bats](Bats)
   * [Doors](Doors)
   * [Collectables](Collectables)
       * [Keys](Keys)
   * [Security Cameras](Security-Cameras)
+  * [Level 1 Bat Cave](Bat Cave)
+  * [Bats](Bats)
 * Test Plans
   * [Buttons Test Plan](Buttons-Test-Plan)
   * [Boxes Test Plan](Boxes-Test-Plan)
