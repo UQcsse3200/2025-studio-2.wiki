@@ -37,12 +37,29 @@ All boxes are scaled to half a world unit.
 * Collider layer: OBSTACLE  
 * Movement: Moves automatically along a predefined path, reversing direction upon reaching either boundary.  
 * Not affected by gravity or collision with the player or other objects.    
-* Can be used in the game as moveable obstacles that the player has to avoid or navigate around.
+* Can be used in the game as moveable obstacles that the player has to avoid or navigate around.<br>
+
+**New Autonomous Box - Updated in Sprint 2**<br>
+Now fully configurable via new AutonomousBoxBuilder in BoxFactory (uses the _**Builder Pattern**_):<br>  
+* Horizontal/vertical movement bounds  
+* Speed  
+* Scale  
+* Damage  
+* Knockback  
+* Texture (supports png or atlas for annimations)  
+* Tooltip text<br>
+
+The autonomous box was refactored using the _**Builder Pattern**_ because that pattern allows default values to be set for some arguments, minimising the number of parameters that need to be provided for each instance.  This is useful given the additional components on the box which implement functionality such as damaging and knocking back the player, as well as providing more precise positioning and directional control. 
 
 **Explodable Boxes** 
 (To be implemented in future sprints)
 
-## Class UML Diagram
+## Class UML Diagram (Sprint 2)
+The Class UML Diagram was updated to take into account the Refactored classes and extra components used.
+<img width="989" height="1097" alt="UML Class 2" src="https://github.com/user-attachments/assets/6beac069-cca5-4fdb-a344-eda5f7a192e8" />
+
+
+## Class UML Diagram (Sprint 1) - Redacted
 The relationships relating to the classes implemented or updated in Sprint 1 for Task Ticket #7 are:
 * `BoxFactory` has an 1 to many **association** with `Entity` because every factory method can create many entities. 
 * An`Entity` has a `TextureRenderComponent`, `ColliderComponent`, and `PhysicsComponent` establishing the entity's behaviour (**composition**).
@@ -50,7 +67,7 @@ The relationships relating to the classes implemented or updated in Sprint 1 for
 * `ObjectContactListener` **inherits** from the interface `ContactListener` (_Astah is not allowing the insertion of a dotted line for inheritance_)
 * `ObjectContactListener` has a 1 to many **association** with `Entity` because it interacts with an entity's components.
 
-<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/d731c6e0-a76e-463f-9d96-618a0d45fe2d" />
+<img width="650" height="600" alt="image" src="https://github.com/user-attachments/assets/d731c6e0-a76e-463f-9d96-618a0d45fe2d" />
 
 
 ## ObjectContactListener and Boxes
