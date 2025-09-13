@@ -35,8 +35,9 @@ A bat's position, movement bounds, speed and direction is configurable via the A
 ```
 
 ## Bat Annimation
-The bat annimation is implemented using the autonomous box system and using an 8-frame pixel atlas. <br>
-The bat pixels are made available under licence for personal or commercial use without redistribution by **Michi Todemann** at [https://todemann.itch.io/bat](https://todemann.itch.io/bat).
+The bat annimation is implemented using the autonomous box system and using an 8-frame pixel atlas packaged by GDX Texture Packer. <br>
+**Source:** The bat pixels are made available under licence for personal or commercial use without redistribution <br>
+by **Michi Todemann** at [https://todemann.itch.io/bat](https://todemann.itch.io/bat).
 The sprite pixels are also reversed during horizontal movement from right to left.
 
 <img width="255" height="255" alt="flying_bat_1" src="https://github.com/user-attachments/assets/fbc16b5d-6d9c-466b-86b7-4f1e3bb67892"/>
