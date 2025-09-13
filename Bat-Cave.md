@@ -2,8 +2,10 @@ The **Bat Cave** is a puzzle area encountered by the player in Level 1 The Depth
 
 It is located in the upper-left corner of the Level 1 map (see plan below) and can be reached by a series of platforms and movement challenges.<br>
 
-<img width="850" height="600" alt="Level 1 The Depths" src="https://github.com/user-attachments/assets/2192aa2e-426e-4b44-8d1c-9b3bb1a04be2" />
-Plan provided by Levi (Team 1 Player) to design committee on 10 September. 
+<img width="850" height="600" alt="Level 1 The Depths" src="https://github.com/user-attachments/assets/2192aa2e-426e-4b44-8d1c-9b3bb1a04be2" /><br>
+__Plan provided by Levi (Team 1 Player) to design committee on 10 September.__
+<br>
+
 
 Several [bats](https://github.com/UQcsse3200/2025-studio-2.wiki.git) are flying around inside this cave.
 If the player touches (collides) with a bat, they are knocked back and lose 5 health. 
