@@ -1,10 +1,8 @@
 Bats naturally live in the underground levels through which the player needs to travel.  They don't intentionally chase the player, but they are often territorial while flying horizontally, vertically or diagonally through their natural habitat.
 
 ## Bat Movement
-Bats move horizontally and/or vertically along a defined path using the AutonomousBoxComponent.  <br>
-Their movement is not affected by player collisions or gravity.  <br>
-
-A bat's position, movement bounds, speed and direction is configurable via the AutonomousBoxBuilder in the BoxFactory:
+A bat's position, movement bounds, speed and direction is configurable via the AutonomousBoxBuilder in the BoxFactory.  
+Bats fly along a defined path using the AutonomousBoxComponent.  Their movement is not affected by player collisions or gravity.  <br>
 ```java
     /**
      * Updates the box's position every frame based on its movement bounds and speed.
