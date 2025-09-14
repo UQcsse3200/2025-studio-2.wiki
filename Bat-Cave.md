@@ -7,11 +7,14 @@ If the player touches (collides) with a bat, they are knocked back and lose 5 he
 
 The player may avoid entering this room, but there is a power-up reward for those who dare to brave its dangers. <br>
 
-<img width="850" height="600" alt="Level 1 The Depths" src="https://github.com/user-attachments/assets/2192aa2e-426e-4b44-8d1c-9b3bb1a04be2" /><br>
-__Plan provided by Levi (Team 1 Player) to design committee on 10 September.__
-<br>
+### Video
+https://github.com/user-attachments/assets/04029b3c-cfbe-4c4a-9688-4dfddab46eb8
 
-## Implementation
+### Level One Plan
+__Plan provided by Levi (Team 1 Player) to design committee on 10 September.__
+<img width="850" height="600" alt="Level 1 The Depths" src="https://github.com/user-attachments/assets/2192aa2e-426e-4b44-8d1c-9b3bb1a04be2" /><br>
+
+## Spawn Flying Bats
 
 The group of bats flying in this room is located in the spawnLevelOneBatRoom() method within the game area.
 Flying bats are created by calling the autonomousBoxBuilder's build() method in BoxFactory. 
