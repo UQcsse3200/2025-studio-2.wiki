@@ -49,8 +49,9 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Collectables](Collectables)
       * [Keys](Keys)
   * [Security Cameras](Security-Cameras)
-  * [Bat Cave (Level 1)](Bat-Cave)
   * [Bats](Bats)
+  * [Bat Cave (Level One Game Area)](Bat-Cave)
+
 * Test Plans
   * [Buttons Test Plan](Buttons-Test-Plan)
   * [Boxes Test Plan](Boxes-Test-Plan)
