@@ -1,30 +1,22 @@
 To achieve full coverage when testing the boxes, both the `BoxFactory` class and the `MoveableBoxComponent` and `AutonomousBoxComponent` classes needs to be tested.
 
 ## BoxFactory Class
-Coverage of the `BoxFactory` class can be achieved by testing the three static factory methods: `createStaticBox`, `createMoveableBox` and `createAutonomousBox` by JUnit tests and observing those objects in the game.  Each method should return entities that contain the expected components, correct physics body type and correct rendering.  
-
-JUnit tests to check for the presence of the TextureRenderComponent, PhysicsComponent and ColliderComponent, and to check for the correct body type, have already been implemented.  JUnit tests for the other attributes mentioned for each box were not implemented, as those values are currently hard-coded.  If their implementation changes to injecting these values via the constructor parameters, then JUnit tests should be expanded to cover all attributes. 
+Coverage of the `BoxFactory` class can be achieved by testing the three static factory methods: `createStaticBox`, `createMoveableBox` and the bulider AutonomousBoxBuilder.  Each method should return entities that contain the expected components, correct physics body type and correct rendering.  
 
 ### createStaticBox()
-An instantiated static box will be rendered as a white square that is not affected by gravity and does not move when colliding with other objects.  <br>
-
-Observed that the entity has a `TextureRenderComponent` with `"images/box_white.png"` and that the `PhysicsComponent` body type is `StaticBody`.
-
-Not yet tested is whether the `ColliderComponent` is set to `PhysicsLayer.OBSTACLE` and the scale is (0.5, 0.5), as these values are hardcoded and are also subject to change as the game levels are built.
+Verified via Junit testing that a created static box contains: TextureRenderComponent, PhysicsComponent with StaticBody type and ColliderComponent. 
+An instantiated static box will be rendered as a white square that is not affected by gravity and does not move when colliding with other objects.  
+Scale (0.5, 0.5) and collider properties are currently hardcoded and subject to change as game levels are built.<br>
 
 ### createMoveableBox()
-An instantiated moveable box will be rendered as a blue square and respond to player pushing/lifting.<br>
-
+Verified via Junit testing that a moveable box will be rendered as a blue square and respond to player pushing/lifting.<br>
 Observed that the entity has a `TextureRenderComponent` with `"images/box_blue.png"` and that the `PhysicsComponent` body type is `DynamicBody`.  
-
-Not yet observed is whether the `ColliderComponent` is set to `PhysicsLayer.OBSTACLE` and that its properties are:  density 1f, restitution 0.1f, friction 0.8f, and whether the entity has a `MoveableBoxComponent` and whether the scale is (0.5, 0.5).  These values are currently hardcoded and are subject to change several times as this object is placed in new game levels and changes to gravity affect this box's movement.
+Future upgrade: Add Junit tests for `MoveableBoxComponent` and for collider physical properties (density, restriction, friction) which are currently hardcoded.
 
 ### createAutonomousBox()
-An instantiated autonomous box will be rendered as an orange square and moves between the specified left and right boundaries.<br>
+Verified via Junit testing that an autonomous box contains `TextureRenderComponent` (or `AnimatedRenderComponent` when using `.atlas`), `PhysicsComponent` with `KinematicBody` type, `ColliderComponent`, `HitboxComponent`, `CombatStatsComponent` (with correct damage), `TouchAttackComponent` (with correct knockback), `AutonomousBoxComponent` (with correct movement bounds and speed).<br>
 
-Observed that the entity has a `TextureRenderComponent` with `"images/box_orange.png"` and that the `PhysicsComponent` body type is `KinematicBody`. 
- 
-Not yet observed is whether the `ColliderComponent` is set to `PhysicsLayer.OBSTACLE`, whether it has an `AutonomousBoxComponent`, whether it is initialised with the leftX and rightX bounds and speed, and whether its scale is (0.5, 0.5).
+Verified that the builder supports `moveX` / `moveY` bounds, custom `speed` values, scale settings, tooltip text and style, correct midpoint spawn coordinates, and custom textures. <br>
 
 ## MoveableBoxComponent Class
 This component handles interactions (currently proximity, lifting, carrying and dropping) between the player and a moveable (blue) box entity.  The tests focus on observing state changes in the component, verifying event handling and confirming correct updates to the physics body.
@@ -51,11 +43,10 @@ Observed that when the player walks, the box moves with the player.
 Observed that when this method is called, the player is no longer in range, the collider is cleared and the box is not lifted.  
  
 ## AutonomousBoxComponent()
-This component moves a box autonomously between two boundary points.  The box can be set to move horizontal or vertical.  The speed of the box movement can also be set.  The tests focus on confirming the conponent is initialised correctly, stores the attributes and updates the box's physics.
+This component moves a box autonomously between two boundary points.  The box can be set to move horizontal, vertically or diagonally.  The speed of the box movement can also be set.  The tests focus on confirming the conponent is initialised correctly, stores the attributes, updates the box's physics and handles animation flipping.
 
 ### create()
-Observed that the component retrieves and stores a reference to the box's `PhysicsComponent`.  
+Observed that the component retrieves and stores a reference to the box's `PhysicsComponent`.  Ensures movement bounds and speed can be set correctly.
 
 ### update()
-Observed that calling this method moves the box horizontally based on the speed and delta time. 
-It is not yet observed that when the box reaches either the left or right position, its direction flips.
+Observed that calling this method moves the box according to its speed, direction and delta time. It reverses direction at left/right or top/bottom bounds, and updates the physics body.  Observed that the component flips the AnimationRenderComponent horizontally based on the current horizontal movement direction. 
