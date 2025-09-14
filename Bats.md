@@ -48,11 +48,11 @@ The sprite pixels are also reversed during horizontal movement from right to lef
 If the player disturbs (collides with) them on platforms or other areas, they will **bite** the player causing 5 damage (configurable).<br> 
 They can also deliver a **knock back** which might cause the player to lose their footing and fall.
 
-Some bats are known to gather in an area on Level 1 where the player can also retrieve a power-up.
+Some bats are known to gather in the [Bat Cave](https://github.com/UQcsse3200/2025-studio-2/wiki/Bat-Cave) on Level 1 where the player can also retrieve a power-up.
 
 ## Spawn Flying Bats
 
-The spawnLevelOneBatRoom() method spawns several flying bats in the Bat Cave by calling the autonomousBoxBuilder's build() method in BoxFactory. 
+The spawnLevelOneBatRoom() method spawns several flying bats in the [Bat Cave](https://github.com/UQcsse3200/2025-studio-2/wiki/Bat-Cave) by calling the autonomousBoxBuilder's build() method in BoxFactory. 
 Each flying bat can be spawned at coordinates provided on creation, and a number of other attributes can be specified if default values are not sufficient.  Offset positions have been provided for easy of moving a collection of bats to a different location on the map:  
 ```java
     private void spawnLevelOneBatRoom() {
