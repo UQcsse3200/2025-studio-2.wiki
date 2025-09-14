@@ -50,37 +50,67 @@ They can also deliver a **knock back** which might cause the player to lose thei
 
 Some bats are known to gather in an area on Level 1 where the player can also retrieve a power-up.
 
-## Spawning Bats During Development
-In Game Areas, bats can be configured and spawned manually at specific tile coordinates. <br>
-Offset positions have been provided for easy of moving a collection of bats to a different location on the map:  
+## Spawn Flying Bats
+
+The spawnLevelOneBatRoom() method spawns several flying bats in the Bat Cave by calling the autonomousBoxBuilder's build() method in BoxFactory. 
+Each flying bat can be spawned at coordinates provided on creation, and a number of other attributes can be specified if default values are not sufficient.  Offset positions have been provided for easy of moving a collection of bats to a different location on the map:  
 ```java
-
-    private static final String[] forestTextureAtlases = {
-            // other atlases...
-            "images/flying_bat.atlas"
-    };
-
-    public void spawnLevelOneBatRoom() {
-
+    private void spawnLevelOneBatRoom() {
         int offsetX = 0;
-        int offsetY = 3;
+        int offsetY = 0;
 
         BoxFactory.AutonomousBoxBuilder batBuilder1 = new BoxFactory.AutonomousBoxBuilder();
         Entity lowHorizontalBat = batBuilder1
-                .moveX(1f + offsetX, 5f + offsetX)
-                .moveY(4f + offsetY, 4f + offsetY)
+                .moveX(3f + offsetX, 10f + offsetX).moveY(36f + offsetY, 36f + offsetY)
                 .texture("images/flying_bat.atlas")
-                .tooltip(
-                        "Beware! These bats bite and knock you back. Stay clear!",
-                        TooltipSystem.TooltipStyle.WARNING)
-                .speed(4f)
-                .damage(5)
-                .knockback(4)
-                .build();
+                .speed(4f).build();
         spawnEntityAt(lowHorizontalBat, new GridPoint2(
-                (int) batBuilder1.getSpawnX() + offsetX,
-                (int) batBuilder1.getSpawnY() + offsetY),
+                        (int) batBuilder1.getSpawnX() + offsetX,
+                        (int) batBuilder1.getSpawnY() + offsetY),
                 true, true);
 
+        BoxFactory.AutonomousBoxBuilder batBuilder2 = new BoxFactory.AutonomousBoxBuilder();
+        Entity highHorizontalBat1 = batBuilder2
+                .moveX(1f + offsetX, 10f + offsetX).moveY(46f + offsetY, 46f + offsetY)
+                .texture("images/flying_bat.atlas")
+                .build();
+        spawnEntityAt(highHorizontalBat1, new GridPoint2(
+                        (int) batBuilder2.getSpawnX() + offsetX,
+                        (int) batBuilder2.getSpawnY() + offsetY),
+                true, true);
+
+        BoxFactory.AutonomousBoxBuilder batBuilder3 = new BoxFactory.AutonomousBoxBuilder();
+        Entity highHorizontalBat2 = batBuilder3
+                .moveX(1f + offsetX, 10f + offsetX).moveY(53f + offsetY, 53f + offsetY)
+                .texture("images/flying_bat.atlas")
+                .speed(6f)
+                .build();
+        spawnEntityAt(highHorizontalBat2, new GridPoint2(
+                        (int) batBuilder3.getSpawnX() + offsetX,
+                        (int) batBuilder3.getSpawnY() + offsetY),
+                true, true);
+
+        BoxFactory.AutonomousBoxBuilder batBuilder4 = new BoxFactory.AutonomousBoxBuilder();
+        Entity diagonalBat1 = batBuilder4
+                .moveX(5f + offsetX, 10f + offsetX).moveY(19f + offsetY, 25f + offsetY)
+                .texture("images/flying_bat.atlas")
+                .speed(4f)
+                .build();
+        spawnEntityAt(diagonalBat1, new GridPoint2(
+                        (int) batBuilder4.getSpawnX() + offsetX,
+                        (int) batBuilder4.getSpawnY() + offsetY),
+                true, true);
+
+        BoxFactory.AutonomousBoxBuilder batBuilder5 = new BoxFactory.AutonomousBoxBuilder();
+        Entity verticalBat1 = batBuilder5
+                .moveX(3f + offsetX, 3f + offsetX).moveY(19f + offsetY, 25f + offsetY)
+                .texture("images/flying_bat.atlas")
+                .speed(4f)
+                .build();
+        spawnEntityAt(verticalBat1, new GridPoint2(
+                        (int) batBuilder5.getSpawnX() + offsetX,
+                        (int) batBuilder5.getSpawnY() + offsetY),
+                true, true);
     }
 ```
+<img width="1653" height="617" alt="image" src="https://github.com/user-attachments/assets/0a6212bd-f995-4699-98c9-338dfc90fb1b" />
