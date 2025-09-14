@@ -5,7 +5,7 @@ It is located in the upper-left corner of the Level 1 map (see plan below) and c
 Several [bats](https://github.com/UQcsse3200/2025-studio-2.wiki.git) are flying around inside this cave.
 If the player touches (collides) with a bat, they are knocked back and lose 5 health. 
 
-The player may avoid entering this room, but there is a power-up reward for those who dare to brave its dangers. <br>
+The player may avoid entering this room, but there is a power-up reward (to be implemented) for those who dare to brave its dangers. <br>
 
 ### Video
 https://github.com/user-attachments/assets/04029b3c-cfbe-4c4a-9688-4dfddab46eb8
