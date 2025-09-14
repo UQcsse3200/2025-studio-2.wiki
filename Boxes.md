@@ -23,6 +23,7 @@ All boxes are scaled to half a world unit.
 * Collider layer:  OBSTACLE    
 * Cannot be moved by the player.  
 * Player can hide behind box from the security light.  
+* This box is not yet positioned in the new Level One map area, because other map features and objects will likely perform this function.
 
 **Moveable Box**  
 * Physics body type: DynamicBody  
@@ -31,6 +32,7 @@ All boxes are scaled to half a world unit.
 * Player can lift or drop the box by interacting with it (pressing 'E').
 * Once lifted, the box is carried by the player until dropped by the player.
 * Can be used by the player as moveable puzzle pieces or to access hard-to-reach areas. 
+* This box is not yet positioned in the new Level One map area. 
 
 **Autonomous Box**   
 * Physics body type: KinematicBody  
@@ -50,7 +52,8 @@ Now fully configurable via new AutonomousBoxBuilder in BoxFactory (uses the _**B
 * Tooltip text<br>
 
 The autonomous box was refactored using the _**Builder Pattern**_ because that pattern allows default values to be set for some arguments, minimising the number of parameters that need to be provided for each instance.  This is useful given the additional components on the box which implement functionality such as damaging and knocking back the player, as well as providing more precise positioning and directional control. <br>
-See also: [Bats](https://github.com/UQcsse3200/2025-studio-2.wiki.git)
+
+* This box forms the basis of the flying bats in the Level One game area.  See: [Bats](https://github.com/UQcsse3200/2025-studio-2.wiki.git)
 
 **Explodable Boxes** 
 (To be implemented in future sprints)
