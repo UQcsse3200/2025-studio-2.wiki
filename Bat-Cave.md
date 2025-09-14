@@ -13,54 +13,67 @@ __Plan provided by Levi (Team 1 Player) to design committee on 10 September.__
 
 ## Implementation
 
-The collection of bat objects flying in this room is located in the spawnLevelOneBatRoom() method within the game area.
+The group of bats flying in this room is located in the spawnLevelOneBatRoom() method within the game area.
+Flying bats are created by calling the autonomousBoxBuilder's build() method in BoxFactory. 
+Each flying bat can be spawned at coordinates provided on creation, and a number of other attributes can be specified if default values are not sufficient.
 
 ```java
-public void spawnLevelOneBatRoom() {
-
+    private void spawnLevelOneBatRoom() {
         int offsetX = 0;
-        int offsetY = 3;
+        int offsetY = 0;
 
         BoxFactory.AutonomousBoxBuilder batBuilder1 = new BoxFactory.AutonomousBoxBuilder();
         Entity lowHorizontalBat = batBuilder1
-                .moveX(1f + offsetX, 5f + offsetX).moveY(4f + offsetY, 4f + offsetY)
+                .moveX(3f + offsetX, 10f + offsetX).moveY(36f + offsetY, 36f + offsetY)
                 .texture("images/flying_bat.atlas")
-                .tooltip("Beware! These bats bite and knock you back. Stay clear!",
-                        TooltipSystem.TooltipStyle.WARNING)
-                .speed(4f).damage(5).knockback(4).build();
+                .speed(4f).build();
         spawnEntityAt(lowHorizontalBat, new GridPoint2(
-                (int) batBuilder1.getSpawnX() + offsetX,
-                (int) batBuilder1.getSpawnY() + offsetY),
+                        (int) batBuilder1.getSpawnX() + offsetX,
+                        (int) batBuilder1.getSpawnY() + offsetY),
                 true, true);
 
         BoxFactory.AutonomousBoxBuilder batBuilder2 = new BoxFactory.AutonomousBoxBuilder();
-        Entity highHorizontalBat2 = batBuilder2
-                .moveX(1f + offsetX, 5f + offsetX).moveY(14f + offsetY, 14f + offsetY)
+        Entity highHorizontalBat1 = batBuilder2
+                .moveX(1f + offsetX, 10f + offsetX).moveY(46f + offsetY, 46f + offsetY)
                 .texture("images/flying_bat.atlas")
-                .speed(3f).damage(5).knockback(4).build();
-        spawnEntityAt(highHorizontalBat2, new GridPoint2(
-                (int) batBuilder2.getSpawnX() + offsetX,
-                (int) batBuilder2.getSpawnY() + offsetY),
+                .build();
+        spawnEntityAt(highHorizontalBat1, new GridPoint2(
+                        (int) batBuilder2.getSpawnX() + offsetX,
+                        (int) batBuilder2.getSpawnY() + offsetY),
                 true, true);
 
         BoxFactory.AutonomousBoxBuilder batBuilder3 = new BoxFactory.AutonomousBoxBuilder();
-        Entity rightZigzagBat1 = batBuilder3
-                .moveX(3f + offsetX, 5f + offsetX).moveY(4f + offsetY, 7f + offsetY)
+        Entity highHorizontalBat2 = batBuilder3
+                .moveX(1f + offsetX, 10f + offsetX).moveY(53f + offsetY, 53f + offsetY)
                 .texture("images/flying_bat.atlas")
-                .speed(2f).damage(5).knockback(4).build();
-        spawnEntityAt(rightZigzagBat1, new GridPoint2(
-                (int) batBuilder3.getSpawnX() + offsetX,
-                (int) batBuilder3.getSpawnY() + offsetY),
+                .speed(6f)
+                .build();
+        spawnEntityAt(highHorizontalBat2, new GridPoint2(
+                        (int) batBuilder3.getSpawnX() + offsetX,
+                        (int) batBuilder3.getSpawnY() + offsetY),
                 true, true);
 
         BoxFactory.AutonomousBoxBuilder batBuilder4 = new BoxFactory.AutonomousBoxBuilder();
-        Entity leftZigzagBat2 = batBuilder4
-                .moveX(1f + offsetX, 3f + offsetX).moveY(2f + offsetY, 7f + offsetY)
+        Entity diagonalBat1 = batBuilder4
+                .moveX(5f + offsetX, 10f + offsetX).moveY(19f + offsetY, 25f + offsetY)
                 .texture("images/flying_bat.atlas")
-                .speed(3f).damage(5).knockback(4).build();
-        spawnEntityAt(leftZigzagBat2, new GridPoint2(
+                .speed(4f)
+                .build();
+        spawnEntityAt(diagonalBat1, new GridPoint2(
                         (int) batBuilder4.getSpawnX() + offsetX,
                         (int) batBuilder4.getSpawnY() + offsetY),
                 true, true);
+
+        BoxFactory.AutonomousBoxBuilder batBuilder5 = new BoxFactory.AutonomousBoxBuilder();
+        Entity verticalBat1 = batBuilder5
+                .moveX(3f + offsetX, 3f + offsetX).moveY(19f + offsetY, 25f + offsetY)
+                .texture("images/flying_bat.atlas")
+                .speed(4f)
+                .build();
+        spawnEntityAt(verticalBat1, new GridPoint2(
+                        (int) batBuilder5.getSpawnX() + offsetX,
+                        (int) batBuilder5.getSpawnY() + offsetY),
+                true, true);
     }
 ```
+<img width="1653" height="617" alt="image" src="https://github.com/user-attachments/assets/0a6212bd-f995-4699-98c9-338dfc90fb1b" />
