@@ -133,7 +133,7 @@ var platform = PlatformFactory.createButtonTriggeredPlatform(new Vector2(0f, 3f)
 platform.getEvents().trigger("activatePlatform");
 ```
 ---
-####Volatile Platforms
+#### Volatile Platforms
 --**Purpose:** Disappears a set time after the player stands on it, then reappears after a delay. Used for timed traversal challenges.
 
 - **Factory:**
