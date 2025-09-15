@@ -64,7 +64,7 @@ You can use the navigation bar on the right to find the page you're looking for.
     - Static Platform Componenet
     - Dynamic Platform Component
     - Button Triggered Platform Component
-    - Volatile Platform COmponent
+    - Volatile Platform Component
 * Test Plans
   * [Platform Test Plans](Platform-Test-Plans) 
     - Moving Platform 
