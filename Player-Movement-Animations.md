@@ -9,7 +9,7 @@ This method handles avoiding setting the animation if that is already the curren
 Each animation has a seperate function like `animateDash` which plays the correct animation depending on the direction of the player (controlled by the `xDirection` variable) and each of these functions are triggered by the Events Listener. E.g. `entity.getEvents().addListener("jump", this::animateJump)`.
 
 ## Animation Assets
-<img width="1024" height="128" alt="PLAYER" src="https://github.com/user-attachments/assets/61a7591c-471d-4358-a79d-e9cddbf3b9e4" />
+<img width="1024" height="256" alt="PLAYER" src="https://github.com/user-attachments/assets/83a522d3-63c7-4e59-baf6-de3508292c51" />
 
 Credits to author AU_pixel
 https://au-pixel.itch.io/robotbasepack
