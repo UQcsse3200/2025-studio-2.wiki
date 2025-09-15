@@ -134,7 +134,7 @@ platform.getEvents().trigger("activatePlatform");
 ```
 ---
 #### Volatile Platforms
--**Purpose:** Disappears a set time after the player stands on it, then reappears after a delay. Used for timed traversal challenges.
+- **Purpose:** Disappears a set time after the player stands on it, then reappears after a delay. Used for timed traversal challenges.
 
 - **Factory:**
   - `PlatformFactory.createVolatilePlatform(float lifetime, float respawnDelay)`
