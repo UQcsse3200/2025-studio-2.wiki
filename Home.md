@@ -67,7 +67,8 @@ You can use the navigation bar on the right to find the page you're looking for.
     - Volatile Platform COmponent
 * Test Plans
   * [Platform Test Plans](Platform-Test-Plans) 
-  * [[TiledPlatformComponent Test Plan | TiledPlatformComponent Test Plan]]
+    - Moving Platform 
+    - Button Triggered Platform
 ## Walls:
 * Entities and Components
   * [Walls](Walls) 
