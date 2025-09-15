@@ -3,12 +3,13 @@ Platforms provide surfaces for traversal and puzzle flow:
 - Moving platforms for timed traversal.
 - Button-triggered platforms for gated movement.
 - Static platforms for stable terrain and boundaries.
+- Volatile platforms for timed disappearance and respawn.
 
 #### Files
 - core/src/main/java/com/csse3200/game/entities/factories/PlatformFactory.java
 - core/src/main/java/com/csse3200/game/components/platforms/MovingPlatformComponent.java
-- core/src/main/java/com/csse3200/game/components/platforms/ButtonTriggeredPlatformComponent.java
-
+-core/src/main/java/com/csse3200/game/components/platforms/ButtonTriggeredPlatformComponent.java
+core/src/main/java/com/csse3200/game/components/platforms/VolatilePlatformComponenet.java
 ---
 
 #### Static platforms
@@ -132,7 +133,60 @@ var platform = PlatformFactory.createButtonTriggeredPlatform(new Vector2(0f, 3f)
 platform.getEvents().trigger("activatePlatform");
 ```
 ---
+####Volatile Platforms
+--**Purpose:** Disappears a set time after the player stands on it, then reappears after a delay. Used for timed traversal challenges.
 
+- **Factory:**
+  - `PlatformFactory.createVolatilePlatform(float lifetime, float respawnDelay)`
+
+- **Component:** `VolatilePlatformComponent`
+  - **Key fields:**
+    - `lifetime` – seconds before disappearing after trigger  
+    - `respawnDelay` – seconds before reappearing  
+    - `triggered` – true once player steps on it
+    -'disappeared' – true while absent
+    - `triggerTime` / `disappearTime` – timestamps for state changes  
+    
+  - **create():**
+    - Retrieves `GameTime` from `ServiceLocator`
+    - Registers `collisionStart` listener to detect player contact
+    - Caches `ColliderComponent` and `TextureRenderComponent`
+  - **update():**
+    - If triggered and not disappeared:
+      - Triggers `"platformBreak"` event
+      - Optionally swaps texture to “breaking” or “empty” sprite
+      - After `lifetime` seconds, calls `disappear()` and triggers `"platformBlank"`
+    - If disappeared: 
+      - After `respawnDelay` seconds, calls `respawn()`
+  - **disappear():**
+    - Marks `disappeared = true`
+    - Removes/destroys collider fixture so player falls through
+    - Changes texture to `"images/Empty.png"`
+  - **respawn():**
+    - Recreates collider fixture
+    - Restores texture to `"images/platform.png"`
+    - Marks `disappeared = false`
+
+- **Physics:**
+    - Body type: `StaticBody`
+    - Collider: `OBSTACLE` layer
+    - Collider destroyed on disappearence and recreated on respawn
+
+- **Rendering:**
+  - Default texture: `"images/platform.png"`
+  - Disappearance texture: `"images/Empty.png"`
+  - Optional animation via `VolatilePlatformAnimationController` and `AnimationRenderComponent`:
+    - `"break"` animation plays over lifetime seconds
+    - `"blank"` animation plays briefly after disappearance
+
+**Example usage:**
+```java
+// Create a volatile platform that disappears after 2 seconds
+// and respawns after 5 seconds
+Entity platform = PlatformFactory.createVolatilePlatform(2f, 5f);
+spawnEntityAt(platform, new Vector2(10f, 3f), false);
+````
+---
 #### Testing summary
 - **Approach:** Mockito‑based unit tests isolate physics without running Box2D.
 
