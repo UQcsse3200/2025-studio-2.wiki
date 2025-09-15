@@ -115,4 +115,4 @@ You can use the navigation bar on the right to find the page you're looking for.
 ## Cutscenes
 * [[Writing script files | Cutscene Scripts]]
 * [[Cutscene Areas | Cutscene Areas]]
-* [[Cutscene Testing Plan | Cutscene Testing]]
+* [[Cutscene Testing Plan | Cutscene Testing Plan]]
