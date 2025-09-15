@@ -7,3 +7,6 @@ This process is simplified by a single call to `private void setAnimation(String
 This method handles avoiding setting the animation if that is already the current animation, and updates the variable `currentAnimation` which tracks the animation being played.
 
 Each animation has a seperate function like `animateDash` which plays the correct animation depending on the direction of the player (controlled by the `xDirection` variable) and each of these functions are triggered by the Events Listener. E.g. `entity.getEvents().addListener("jump", this::animateJump)`.
+
+## Animation Assets
+<img width="256" height="256" alt="PLAYER" src="https://github.com/user-attachments/assets/a0ceb0b7-8396-44eb-9516-da3de5c58e39" />
