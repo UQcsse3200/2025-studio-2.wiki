@@ -1,5 +1,5 @@
 ## What is Animated?
-A number of animations have been created based upon the different actions a player can do or be inflicted with. These being walking, jumping, crouching, dashing, taking damage, and idling. These are handled in the `PlayerAnimationController` class.
+A number of animations have been created based upon the different actions a player can perform or an interaction with another entity. These being walking, jumping, crouching, dashing, taking damage, and idling. These are handled in the `PlayerAnimationController` class.
 
 ## How
 These are activated by the `animator` using `animator.startAnimation(animationName)`.
