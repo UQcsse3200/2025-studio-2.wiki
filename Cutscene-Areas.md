@@ -36,3 +36,6 @@ will invoke a method named `something()` once it has detected the cutscene has f
 Cutscenes, at any point, consist of a background and a text box. The text box contains a paragraph that is gradually typed out, and will contain information that builds on the story of the game. User's may click a button on the text box at any time to progress the cutscene. This renders the next text box, or, if there are none left, ends the cutscene. This may also change the background.
 
 In short, cutscenes are an interactive method for telling the game's stories, and can be inserted before, between, and after regular gameplay levels to deliver exposition.
+
+## UML for `CutsceneArea` and components
+<img src="https://github.com/user-attachments/assets/b44d3372-d4c1-4cc1-82ad-b5ccc13e39aa" />
