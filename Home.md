@@ -61,7 +61,10 @@ You can use the navigation bar on the right to find the page you're looking for.
 ## Platforms:
 * Entities and Components
   * [Platforms](Platforms)
-  * [[TiledPlatformComponent | TiledPlatformComponent]]
+    - Static Platform Componenet
+    - Dynamic Platform Component
+    - Button Triggered Platform Component
+    - Volatile Platform COmponent
 * Test Plans
   * [Platform Test Plans](Platform-Test-Plans) 
   * [[TiledPlatformComponent Test Plan | TiledPlatformComponent Test Plan]]
