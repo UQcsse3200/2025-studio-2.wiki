@@ -51,9 +51,9 @@ Now fully configurable via new **AutonomousBoxBuilder** in BoxFactory (uses the 
 * Texture (supports png or atlas for annimations)  
 * Tooltip text<br>
 
-The autonomous box was refactored using the _**Builder Pattern**_ because that pattern allows default values to be set for some arguments, minimising the number of parameters that need to be provided for each instance.  This is useful given the additional components on the box which implement functionality such as damaging and knocking back the player, as well as providing more precise positioning and directional control. <br>
+The autonomous box was refactored using the _**Builder Pattern**_ because that pattern allows default values to be set for some arguments, minimising the number of parameters that need to be provided for each instance.  The additional components on the box which implement functionality such as damaging and knocking back the player, as well as providing more precise positioning and directional control, greatly increased the paramaters needing to be set. <br>
 
-This box forms the basis of the flying bats in the Level One game area.  See: [Bats](https://github.com/UQcsse3200/2025-studio-2.wiki.git)   
+This box forms the basis of the [flying bats](https://github.com/UQcsse3200/2025-studio-2.wiki.git) in the Level One game area.  
 Using the builder pattern means the AutonomousBoxBuilder can also be used to build other autonomously moving entities in the game by configuring their specific movement, sprint images/animations or other attributes. 
 
 **Explodable Boxes** 
