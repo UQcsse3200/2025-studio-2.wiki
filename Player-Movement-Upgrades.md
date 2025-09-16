@@ -1,4 +1,5 @@
 # Overview
+The player can pick up utility as they traverse the game's environments. These are known as upgrades and increase the player's action scope by allowing them to perform new abilities. This page is dedicated to upgrades that enhance player movement.
 
 ## Dash - Player Upgrade
 The dash is a horizontal movement boost that allows the player to cover a short distance very quickly. It is activated by pressing the "LEFT SHIFT" while moving horizontally (and not crouching) by which the player is propelled forwards in the direction they were travelling in. Dashing is implemented with a horizontal impulse like so:
