@@ -1,8 +1,18 @@
-Bats naturally live in the underground levels through which the player needs to travel.  They don't intentionally chase the player, but they are often territorial while flying horizontally, vertically or diagonally through their natural habitat.
+## Location
+
+Bats naturally live in the underground levels through which the player needs to travel.  Currently they can be encountered in Level One.  
+
+## Player Interaction
+They don't intentionally chase the player, but they are often territorial while flying horizontally, vertically or diagonally through their natural habitat.
+
+If the player disturbs (collides with) them on platforms or other areas, they will **bite** the player causing 5 damage (configurable).<br> 
+They can also deliver a **knock back** which might cause the player to lose their footing and fall.
+
+Some bats are known to gather in the [Bat Cave](https://github.com/UQcsse3200/2025-studio-2/wiki/Bat-Cave) on Level 1 where the player can also retrieve a power-up.
 
 ## Bat Movement
-A bat's position, movement bounds, speed and direction is configurable via the AutonomousBoxBuilder in the BoxFactory.  
-Bats fly along a defined path using the AutonomousBoxComponent.  Their movement is not affected by player collisions or gravity.  <br>
+A bat's position, movement bounds, speed and direction is configurable via the `AutonomousBoxBuilder` in the `BoxFactory` class.  
+Bats fly along a defined path using `AutonomousBoxComponent` methods.  Their movement is not affected by player collisions or gravity.  <br>
 ```java
     /**
      * Updates the box's position every frame based on its movement bounds and speed.
@@ -35,23 +45,30 @@ Bats fly along a defined path using the AutonomousBoxComponent.  Their movement 
 ## Bat Animation
 The bat animation is implemented using the autonomous box system and using an 8-frame pixel atlas packaged by GDX Texture Packer. <br>
 **Source:** The bat pixels are made available under licence for personal or commercial use without redistribution <br>
-by **Michi Todemann** at [https://todemann.itch.io/bat](https://todemann.itch.io/bat).
-The sprite pixels are also reversed during horizontal movement from right to left.
+by **Michi Todemann** at [https://todemann.itch.io/bat](https://todemann.itch.io/bat).  
 
-<img width="255" height="255" alt="flying_bat_1" src="https://github.com/user-attachments/assets/fbc16b5d-6d9c-466b-86b7-4f1e3bb67892"/>
+<img width="450" height="448" alt="Allbats" src="https://github.com/user-attachments/assets/b1b3f9e5-8180-4d0d-959a-ab6e6eb73878" />
 
 ### Videos of Bat Animation
 [2D Bat Animation](https://youtu.be/neAoi-3NSTo)<br>
 [Watch Bats Flying](https://youtu.be/GVB2Za12Wvo)
 
-## Player Interaction
-If the player disturbs (collides with) them on platforms or other areas, they will **bite** the player causing 5 damage (configurable).<br> 
-They can also deliver a **knock back** which might cause the player to lose their footing and fall.
-
-Some bats are known to gather in the [Bat Cave](https://github.com/UQcsse3200/2025-studio-2/wiki/Bat-Cave) on Level 1 where the player can also retrieve a power-up.
+## Realistic Flight
+To display realistic flight, the bat sprite was reversed when the bat flies from the right side of the screen to the left.   
+This was achieved in code by creating a new `setFlipX()` method in `AnimationRenderComponent` that flips the sprite horizontally by changing its X scale to be negative.  Junit tests were also implemented for this new method. 
+```java
+  /**
+   * Flips the entity horizontally by adjusting its X scale.
+   *
+   * @param flip whether to flip the entity horizontally
+   */
+  public void setFlipX(boolean flip) {
+      Vector2 scale = entity.getScale();
+      entity.setScale(flip ? -Math.abs(scale.x) : Math.abs(scale.x), scale.y);
+  }
+```
 
 ## Spawn Flying Bats
-
 The spawnLevelOneBatRoom() method spawns several flying bats in the [Bat Cave](https://github.com/UQcsse3200/2025-studio-2/wiki/Bat-Cave) by calling the autonomousBoxBuilder's build() method in BoxFactory. 
 Each flying bat can be spawned at coordinates provided on creation, and a number of other attributes can be specified if default values are not sufficient.  Offset positions have been provided for easy of moving a collection of bats to a different location on the map:  
 ```java
