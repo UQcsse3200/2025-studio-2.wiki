@@ -13,3 +13,6 @@ Each animation has a seperate function like `animateDash` which plays the correc
 
 Credits to author AU_pixel
 https://au-pixel.itch.io/robotbasepack
+
+## PlayerAnimationController UML
+<img width="492" height="694" alt="image" src="https://github.com/user-attachments/assets/32a33c75-fe9d-47ff-b1b5-d91fe0511589" />
