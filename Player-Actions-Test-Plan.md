@@ -55,3 +55,11 @@ This method is a helper function for `onLand` and is therefore checked by testin
 `crouch`
 
 Tested in unit test `testCrouchTogglesState`. This test activated crouch, checks for the `crouching` flag to be true and then deactivated crouch and checks for the `crouching` flag to be false.
+
+`glide` 
+
+Tested in unit test `testGlideActivatesWhenAirborne`. This test double jumps the player, and activates glide. It checks for the isGliding flag to be true and then lands the player, where it then checks that the isGliding flag is false.
+
+`jetpackOn` & `jetpackOff`
+
+Tested in the unit test `testJetpackStopsWhenFuelReachesZero`. This test activates the jetpack with max fuel and checks the isJetpackOn flag is true. All fuel is then depleted for the player and the test checks for isJetpackOn to be false. 
