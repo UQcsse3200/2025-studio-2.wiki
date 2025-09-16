@@ -26,10 +26,26 @@ Verified that `useItem` decrements exactly one instance when present. For `purpl
 
 Across all mutations, confirmed that `getTotalItemCount()` is the sum of individual item counts and updates correctly after adds, uses, and removals. Verified independence between item IDs by mutating one and observing no cross-effects on others.
 
-## Observation Notes
+### applyEffects (registered handlers)
 
-Used JUnit assertions as the primary oracle for correctness and invariants. Logging may be used to trace method calls and confirm absence of unexpected branches during add/use/remove operations. If UI/HUD exists in future, manual observation can confirm that visible counts reflect the internal state after each operation, but core correvtness is already covered by unit tests.
+Verified that when a config contains effects with types registered in `ItemEffectRegistry`, each handler is executed exactly once per entry. For example, a config with two `count` effects results in the registered handler being invoked twice, as observed through a counter increment in the test. Confirmed that handlers receive the owning entity from `getEntity()` and the expected `EffectConfig` values.
+
+### applyEffects (unknown handlers)
+
+Verified that effects with types not registered in `ItemEffectRegistry` are ignored. For example, a config with `{type:"unknown"}` produces no handler invocations and completes without exceptions. Mixing known and unknown types confirmed that only known handlers are executed.
+
+### applyEffects (empty or null list)
+
+Confirmed that if `cfg.effects` is `null` or an empty list, the method returns early with no exceptions. Registered handlers are not called in either case, ensuring that no spurious state is introduced.
+
+### applyEffects (mixed effect types)
+
+Validated that configs containing different effect types (e.g., `heal`, `buff_speed`) correctly invoke each distinct registered handler once. No cross-interference was observed, and handler counts matched the number of effects in the config.
+
+### applyEffects (duplicate entries)
+
+Confirmed stability when the same effect type appears multiple times. For example, three identical `count` effects resulted in three handler invocations, with no missed or merged calls.
 
 ## Pending / Future Tests
 
-Negative or invalid inputs (e.g., negative quantities, null or blank IDs) have not been asserted in these tests; behaviour should be specified and validated (reject, throw, or no-op) to lock down the contract. If serialization or event emission exists for inventory changes, additional tests should confirm event payloads and that serialization round-trips preserve counts. If a `clear()` method is available, a test should confirm all counts reset to zero and presence is cleared.
+Negative or invalid inputs (e.g., negative quantities, null or blank IDs) have not been asserted in these tests; behaviour should be specified and validated (reject, throw, or no-op) to lock down the contract. If serialization or event emission exists for inventory changes, additional tests should confirm event payloads and that serialization round-trips preserve counts. If a `clear()` method is available, a test should confirm all counts reset to zero and presence is cleared.Negative or invalid input handling (e.g., `effect.type == null`, malformed `EffectConfig` values) has not been asserted; behaviour should be specified and locked down (treat as unknown, throw, or no-op). If `applyEffects` is extended in future to emit events or log output, additional tests should confirm the payloads and side effects.
