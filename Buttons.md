@@ -1,19 +1,21 @@
 # Overview
-The button is an entity that the player can physically interact with by colliding into it and pressing 'E' to 'push down' the button and likewise collide and press 'E' again to 'un-press' it. It is used in the puzzles to control other entities such as lifting and lowering platforms, and revealing keys.
+The button is an entity that the player can physically interact with by colliding into it and pressing 'E' to 'push down' the button and likewise collide and press 'E' again to 'un-press' it. It is used in the puzzles to control other entities such as lifting and lowering platforms, spawning player upgrades and revealing keys.
 
 Each button has:
-- Visual texture based on its type (red for door, blue for platform, and white for standard)
+- Visual texture based on its type (red for door, blue for platform, and white for timed)
 - Pushed/not pushed state
 - Collision detection for detecting the player colliding
 - Listener for key press interact event 'E'
 - A buttonToggled event that is triggered when the state is changed
+- Rotation variable ("left", "right", "up", "down") for direction of placement
+- ButtonComponentManager manager variable (for timed buttons only) to include them in a timed button puzzle
 
-ButtonComponent contains the logic for the buttons and the button is created with ButtonFactory. ObjectContactListener detects collision between the player and a button and sets the player in range (via setPlayerInRangeOfButton), and then listens for a key press while the player is currently collided.
+ButtonComponent contains the logic for the buttons and the button is created with ButtonFactory. ObjectContactListener detects collision between the player and a button and sets the player in range (via setPlayerInRangeOfButton), and then listens for a key press while the player is currently collided. ButtonManagerComponent manages the timed buttons and allows buttons to be added to the same ButtonComponentManager manager so they become part of the same timed puzzle (see [Timed Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/TimedButtons) for more information).
 
 ## Design
 The textures are pixel art pngs of a button and a pushed button. The art was created in pixel art and slightly darker colours to be aligned with the agreed design style of the overall game.
 
-**Standard Buttons**
+**Timed Buttons (originally standard buttons)**
 
 <img width="100" height="125" alt="button" src="https://github.com/user-attachments/assets/16888ac0-b7e0-4a84-b9a1-4dfa2e189f23" />
 <img width="100" height="125" alt="button_pushed" src="https://github.com/user-attachments/assets/e97e69fe-93d9-4244-a79c-34d781777f6d" />
@@ -30,14 +32,13 @@ The textures are pixel art pngs of a button and a pushed button. The art was cre
 
 Initially buttons were going to be created as two frame animations, but after testing the implementations it was found that simply changing the texture was easier as it could be toggled within the ButtonComponent class, so they are instead individual images created as their own entities.
 
-For future implementation of the game, it would be ideal to have a rotation option on the buttons, so that they can be placed on different sides of walls and the floor/roof. But for initial gameplay only one orientation (facing left) was needed for the first level.
+Buttons have a rotation variable in their creation (if none specified, it will be left facing) that changes the rotation of the entity so that it can be placed on either sides of walls, and on the roof and floor. The push logic is also adjusted so they can only be pressed from the button side.
 
 ## Expected Behaviour
-Players will encounter buttons throughout the level that are connected to other puzzle components (platforms and keys). When the player collides with the button from the direction of the press part and presses the button 'E' the button gets visually pushed in. 
+Players will encounter buttons throughout the level that are connected to other puzzle components (platforms, player upgrades and keys). When the player collides with the button from the direction of the press part and presses the button 'E' the button gets visually pushed in. 
 - For red buttons a key will be spawned that can open a door that lets the player progress further in the puzzle or to the next puzzle
-- For blue buttons a platform will move helping the player to progress further in the puzzle
-- For white buttons, in future implementations, they will all need to be pressed in order to open a door. These buttons will be timed and will un-press after a certain amount of time, so the player must reach all buttons before time runs out to complete the puzzle and progress. Currently they do not have any interactions with other components
-
+- For blue buttons a platform will move helping the player to progress further in the puzzle. The button can be un-pressed to return the platform to it's original position.
+- For white buttons in groups, they all need to be pressed in order to spawn a player upgrade. These buttons are timed and un-press after a certain amount of time (15 seconds), so the player must reach all buttons before time runs out to complete the puzzle and spawn the player upgrade that helps them complete later puzzles. See [Timed Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/TimedButtons)
 ### Video
 
 https://github.com/user-attachments/assets/0f957c73-38da-4b87-aae4-03a303a92b02
@@ -48,11 +49,11 @@ https://github.com/user-attachments/assets/0f957c73-38da-4b87-aae4-03a303a92b02
 ### Spawn a button
 To spawn a button in a level:
 ```java
-Entity button = ButtonFactory.createButton(false, "platform");
+Entity button = ButtonFactory.createButton(false, "platform", "right");
 spawnEntityAt(button, new GridPoint2(25,15), true,  true);
 ```
-- createButton(false indicates to initially not be pushed, true if you want it to be created pushed. "platform" indicates the type to be a platform controlling button. Can be "door", "platform" or "standard" (standard will be chosen if you write anything else)). 
-- Note that there is no difference in the button types other than the colours to help the player understand what each button does
+- createButton(false indicates to initially not be pushed, true if you want it to be created pushed. "platform" indicates the type to be a platform controlling button. Can be "door", "platform" or "timed" (timed will be chosen if you write anything else), "right" indicates the direction for the button to face (left will be chosen if you write anything other than left, right, down or up). 
+- Note that door and platform buttons have no difference other than the colours to help the player understand what each does. Timed buttons automatically un-press after 15 seconds (even though not connected to a manager here).
 
 ### Listening for Button Events
 **Option 1**
@@ -89,5 +90,6 @@ button2.getEvents().addListener("buttonToggled", (Boolean isPushed) -> {
     });
 ```
 
+To see how to implement timed buttons in puzzles see [Timed Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/TimedButtons)
 ## Class UML Diagram
 <img width="1200" height="580" alt="sprint 1 UML" src="https://github.com/user-attachments/assets/5e2e88c8-995f-4494-bcc8-4cddf581fb74" />
