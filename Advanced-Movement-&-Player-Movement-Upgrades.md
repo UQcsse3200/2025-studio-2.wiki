@@ -109,7 +109,9 @@ private void glide(boolean on) {
 The jetpack is a holdable ability that the player can activate by holding down the 'W' key when the jetpack is acquired by the player. It is disabled by releasing the 'W' key. 
 
 While active, the jetpack provides continuous upwards movement, allowing for limited flight. The jetpack currently holds a max of 100 fuel, and is disabled once the players fuel reaches zero. 
+
 `private static final int FUEL_CAPACITY = 100;`
+
 `private int jetpackFuel = FUEL_CAPACITY;`
 
 Jetpack fuel is then regenerated once the player releases the 'W' key. The jetpack state is tracked by the isJetpackOn flag, and the jetpackFuel variable manages the available fuel for the player. The jetpack activation is controlled by boolean events triggered when the 'W' key is pressed or released. 
@@ -128,7 +130,7 @@ private void jetpackOff() {
 ---
 The upwards movement of the jetpack is handled in the update function, and the update speed function. 
 ---
-// In updateSpeed()
+In updateSpeed()
 if (entity.getComponent(KeyboardPlayerInputComponent.class).getIsCheatsOn()) {
       float deltaVy = desiredVelocity.y - velocity.y;
       float maxDeltaVy = MAX_ACCELERATION /*inAirControl*/ * Gdx.graphics.getDeltaTime();
@@ -146,7 +148,7 @@ if (entity.getComponent(KeyboardPlayerInputComponent.class).getIsCheatsOn()) {
     Vector2 impulse = new Vector2(deltaV * body.getMass(), impulseY);
     body.applyLinearImpulse(impulse, body.getWorldCenter(), true);
 
-// In update()
+In update()
 if (moving || isJetpackOn) {
       updateSpeed();
     }
