@@ -129,7 +129,7 @@ private void jetpackOff() {
   }
 ```
 The upwards movement of the jetpack is handled in the update function, and the update speed function. 
-```
+```java
 In updateSpeed()
 if (entity.getComponent(KeyboardPlayerInputComponent.class).getIsCheatsOn()) {
       float deltaVy = desiredVelocity.y - velocity.y;
