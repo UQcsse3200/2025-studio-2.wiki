@@ -71,3 +71,6 @@ if (minimapComp != null) {
 }
 ```
 ## Class UML Diagram
+
+<img width="1239" height="865" alt="image" src="https://github.com/user-attachments/assets/2ff59b07-8e32-4383-a95f-d26866efa28e" />
+
