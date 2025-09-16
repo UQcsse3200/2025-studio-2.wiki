@@ -10,7 +10,7 @@ Each button has:
 - Rotation variable ("left", "right", "up", "down") for direction of placement
 - ButtonComponentManager manager variable (for timed buttons only) to include them in a timed button puzzle
 
-ButtonComponent contains the logic for the buttons and the button is created with ButtonFactory. ObjectContactListener detects collision between the player and a button and sets the player in range (via setPlayerInRangeOfButton), and then listens for a key press while the player is currently collided. ButtonManagerComponent manages the timed buttons and allows buttons to be added to the same ButtonComponentManager manager so they become part of the same timed puzzle (see [Timed Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/TimedButtons) for more information).
+ButtonComponent contains the logic for the buttons and the button is created with ButtonFactory. ObjectContactListener detects collision between the player and a button and sets the player in range (via setPlayerInRangeOfButton), and then listens for a key press while the player is currently collided. ButtonManagerComponent manages the timed buttons and allows buttons to be added to the same ButtonComponentManager manager so they become part of the same timed puzzle (see [Timed Puzzle Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/Timed-Puzzle-Buttons) for more information).
 
 ## Design
 The textures are pixel art pngs of a button and a pushed button. The art was created in pixel art and slightly darker colours to be aligned with the agreed design style of the overall game.
@@ -38,7 +38,7 @@ Buttons have a rotation variable in their creation (if none specified, it will b
 Players will encounter buttons throughout the level that are connected to other puzzle components (platforms, player upgrades and keys). When the player collides with the button from the direction of the press part and presses the button 'E' the button gets visually pushed in. 
 - For red buttons a key will be spawned that can open a door that lets the player progress further in the puzzle or to the next puzzle
 - For blue buttons a platform will move helping the player to progress further in the puzzle. The button can be un-pressed to return the platform to it's original position.
-- For white buttons in groups, they all need to be pressed in order to spawn a player upgrade. These buttons are timed and un-press after a certain amount of time (15 seconds), so the player must reach all buttons before time runs out to complete the puzzle and spawn the player upgrade that helps them complete later puzzles. See [Timed Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/TimedButtons)
+- For white buttons in groups, they all need to be pressed in order to spawn a player upgrade. These buttons are timed and un-press after a certain amount of time (15 seconds), so the player must reach all buttons before time runs out to complete the puzzle and spawn the player upgrade that helps them complete later puzzles. See [Timed Puzzle Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/Timed-Puzzle-Buttons)
 ### Video
 
 https://github.com/user-attachments/assets/0f957c73-38da-4b87-aae4-03a303a92b02
@@ -90,7 +90,7 @@ button2.getEvents().addListener("buttonToggled", (Boolean isPushed) -> {
     });
 ```
 
-To see how to implement timed buttons in puzzles see [Timed Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/TimedButtons)
+To see how to implement timed buttons in puzzles see [Timed Puzzle Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/Timed-Puzzle-Buttons)
 ## Class UML Diagram
 <img width="1200" height="580" alt="sprint 1 UML" src="https://github.com/user-attachments/assets/5e2e88c8-995f-4494-bcc8-4cddf581fb74" />
 
