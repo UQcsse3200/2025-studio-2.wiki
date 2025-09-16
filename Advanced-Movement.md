@@ -96,3 +96,9 @@ To emulate the true platformer feel, the player should not instantly snap to the
 
 ## PlayerActions Class UML Diagram
 <img width="943" height="873" alt="image" src="https://github.com/user-attachments/assets/92150bed-afce-40ab-bea2-d5f0c0c67920" />
+
+## StandingColliderComponent UML
+<img width="520" height="594" alt="image" src="https://github.com/user-attachments/assets/7f281acf-77e0-455f-b0e8-3e4e407650f8" />
+
+## CrouchingColliderComponent UML
+<img width="513" height="604" alt="image" src="https://github.com/user-attachments/assets/db9f7d29-a87a-4522-884e-dcd4ff866bf0" />
