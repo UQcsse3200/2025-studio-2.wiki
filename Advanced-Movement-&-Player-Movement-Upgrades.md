@@ -102,7 +102,6 @@ private void glide(boolean on) {
     }
   }
 ---
----
 ## Updating Player Speed
 The updateSpeed method under the PlayerActions class is called when player's currentmovement speed needs to be changed. Changes occur based on tracking flags such as `adrenaline` and `crouching` which are updated by their respective methods.
 ```
