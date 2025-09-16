@@ -23,7 +23,7 @@ Tested in unit tests `testAnimateWalkLeft` and `testAnimateWalkRight`. The playe
 
 `animateCrouching`
 
-Tested in unit tests `testAnimateCrouchingToIdle` and `testAnimateCrouchingToCrouch`. The first test first triggers a crouch event on the player which should result in a crouch animation. The player is then set to walk right which then plays the crouch move animation in that direction. The same is repeated for the left direction. A crouch event is triggered again in which the player uncrouches. This should return the player to the idle animation. The second test triggers three crouch events in order. After each triggering, the crouch animation should start, then return to idling, and then finally begin crouching again. This tests for the player's ability to toggle crouch.
+Tested in unit tests `testAnimateCrouchingToIdle` and `testAnimateCrouchingToCrouch`. The first test first triggers a crouch event on the player which should result in a crouch animation. The player is then set to walk right which then plays the crouch move animation in that direction. The same is repeated for the left direction. A crouch event is triggered again in which the player uncrouches. This should return the player to the idle animation. The second test triggers three crouch events in order. After each triggering, the crouch animation should start, then return to idling, and then finally begin crouching again. This tests for the player's ability to toggle crouch animations seemlessly.
 
 `setAnimation`
 
