@@ -57,9 +57,9 @@ This box forms the basis of the flying bats in the Level One game area.  See: [B
 Using the builder pattern means the AutonomousBoxBuilder can also be used to build other autonomously moving entities in the game by configuring their specific movement, sprint images/animations or other attributes. 
 
 **Explodable Boxes** 
-It was intended that these boxes could play a role in clearing paths or uncovering items.  
+It was intended that these boxes could play a role in clearing paths or uncovering items, or damaging the player via a promity or timed event.  
 However as there is no specific puzzle requiring their implementation, they have not yet been implemented. 
-Their image remains in the code, and information for these boxes remains in the Wiki in case they are implemented in future sprints.
+A single image for the box remains in the code, and their information remains in this wiki page in the event they are implemented in future sprints. 
 
 ## Class UML Diagram (Sprint 2)
 The Class UML Diagram was updated to take into account the Refactored classes and extra components used.
