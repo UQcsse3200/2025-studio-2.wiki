@@ -33,7 +33,9 @@ In this example the ID of the security camera is `"test"`.
 
 ## Security Camera Factory
 
-The `SecurityCameraFactory` currently consists of a single static method which is responsible for assembling a new security camera entity. It takes three arguments:
+The `SecurityCameraFactory` currently consists of three single static methods which are responsible for assembling a new security camera entity. The method and arguments can be seen here:
+
+### `createSecurityCamera()`
 
 Argument | Description |
 ---------|-------------|
@@ -41,11 +43,39 @@ Argument | Description |
 `float` angularVelocity | The constant angular velocity at which the light cone moves at |
 `String` id | The ID associated with security camera to be registered with the retrieval service |
 
+### `createSecurityCamera()`
+
+Argument | Description |
+---------|-------------|
+`Entity` target | The target entity to be detected by the security camera |
+`float` angularVelocity | The constant angular velocity at which the light cone moves at |
+`float` rotation | The rotational angle at which to place the camera at |
+`String` id | The ID associated with security camera to be registered with the retrieval service |
+
+### `createStaticSecurityCam()`
+
+Argument | Description |
+---------|-------------|
+`Entity` target | The target entity to be detected by the security camera |
+`float` dist | The distance of the light rays from the camera |
+`float` dir | The static direction which the camera will face in |
+`float` rotation | The rotational angle at which to place the camera at |
+`String` id | The ID associated with security camera to be registered with the retrieval service |
+
 ### Example:
 
 ```java
-Entity securityLight = SecurityCameraFactory.createSecurityCamera(player, LightingDefaults.ANGULAR_VEL, "test");
-spawnEntityAt(securityLight, new GridPoint2(20, 10), true, true);
+// This will create a standard security camera that does the normal panning/tracking tasks
+Entity securityCamNormal = SecurityCameraFactory.createSecurityCamera(player, LightingDefaults.ANGULAR_VEL, "normal");
+spawnEntityAt(securityCamNormal, new GridPoint2(20, 10), true, true);
+
+// This will create a standard security camera but facing to the right (rotated 90 degrees anti-clockwise)
+Entity securityCamRotated = SecurityCameraFactory.createSecurityCamera(player, LightingDefaults.ANGULAR_VEL, 90f, "rotated");
+spawnEntityAt(securityCamRotated, new GridPoint2(64, 8), true, true);
+
+// This will create a static security camera with no movement and also facing to the left with the light pointing straight left as well
+Entity securityCamRotated = SecurityCameraFactory.createStaticSecurityCam(player, 15f, 180f, -90f, "static");
+spawnEntityAt(securityCamRotated, new GridPoint2(42, 7), true, true);
 ```
 
 This example would setup and register a new security camera with id `"test"` which moves at a constant angular velocity of the default value (`30f`) and is detecting the player.
