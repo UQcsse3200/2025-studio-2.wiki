@@ -116,7 +116,7 @@ While active, the jetpack provides continuous upwards movement, allowing for lim
 
 Jetpack fuel is then regenerated once the player releases the 'W' key. The jetpack state is tracked by the isJetpackOn flag, and the jetpackFuel variable manages the available fuel for the player. The jetpack activation is controlled by boolean events triggered when the 'W' key is pressed or released. 
 
----
+```java
 private void jetpackOn() {
     isJetpackOn = true;
     isJumping = true;
@@ -127,9 +127,9 @@ private void jetpackOff() {
     isJetpackOn = false;
     jetpackSound.pause();
   }
----
+```
 The upwards movement of the jetpack is handled in the update function, and the update speed function. 
----
+```
 In updateSpeed()
 if (entity.getComponent(KeyboardPlayerInputComponent.class).getIsCheatsOn()) {
       float deltaVy = desiredVelocity.y - velocity.y;
@@ -167,7 +167,7 @@ if (moving || isJetpackOn) {
     if (!isJetpackOn) {
       body.setGravityScale(1f);
     }
----
+```
 
 ## Updating Player Speed
 The updateSpeed method under the PlayerActions class is called when player's currentmovement speed needs to be changed. Changes occur based on tracking flags such as `adrenaline` and `crouching` which are updated by their respective methods.
