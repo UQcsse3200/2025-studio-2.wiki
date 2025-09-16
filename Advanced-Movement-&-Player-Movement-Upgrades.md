@@ -19,7 +19,7 @@ void onLand() {
 
   }
 ```
-## Dash
+## Dash - Player Upgrade
 The dash is a horizontal movement boost that allows the player to cover a short distance very quickly. It is activated by pressing the "LEFT SHIFT" while moving horizontally (and not crouching) by which the player is propelled forwards in the direction they were travelling in. Dashing is implemented with a horizontal impulse like so:
 ```
 void dash(Vector2 direction) {
@@ -80,6 +80,29 @@ void crouch() {
   }
 ```
 
+##Glide 
+Gliding is a holdable state that the player can activate by pressing and holding the "GLIDE KEY" by default while airborne and is disabled by releasing "GLIDE KEY". The player must have used their first jump to be able to achieve a glide. This ability reduces the players downwards falling speed by scaling their gravity down to 10% of the original gravity, extending airtime. 
+---
+body.setGravityScale(0.1f);
+---
+The jumping flag is used to track the glide state, as well as a check to ensure the player has minimal upwards momentum when activating the glide to ensure jump height remains unaffected. 
+
+Glide takes a boolean to track if the glide should be activated. This bool is received from an event listener which is triggered by the pressing and release of "GLIDE KEY".
+---
+private void glide(boolean on) {
+    Body body = physicsComponent.getBody();
+    boolean isOutOfJumps = (isJumping) && (isDoubleJump);
+
+    if (on && isOutOfJumps) {
+      if (body.getLinearVelocity().y < 0.5f) {
+        body.setGravityScale(0.1f);
+      }
+    } else {
+      body.setGravityScale(1f);
+    }
+  }
+---
+---
 ## Updating Player Speed
 The updateSpeed method under the PlayerActions class is called when player's currentmovement speed needs to be changed. Changes occur based on tracking flags such as `adrenaline` and `crouching` which are updated by their respective methods.
 ```
