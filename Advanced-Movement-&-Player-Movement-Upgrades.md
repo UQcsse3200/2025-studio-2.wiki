@@ -80,7 +80,7 @@ void crouch() {
   }
 ```
 
-##Glide 
+## Glide - Player Upgrade
 
 Gliding is a holdable state that the player can activate by pressing and holding the "GLIDE KEY" by default while airborne and is disabled by releasing "GLIDE KEY". The player must have used their first jump to be able to achieve a glide. This ability reduces the players downwards falling speed by scaling their gravity down to 10% of the original gravity, extending airtime. 
 
