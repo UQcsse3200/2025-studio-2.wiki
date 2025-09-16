@@ -85,4 +85,5 @@ This example would setup and register a new security camera with id `"test"` whi
 https://github.com/user-attachments/assets/83e1b2de-5155-4cf0-864b-bd2cf164d184
 
 ## Class Diagram
-[to be made]
+
+<img width="880" height="850" alt="SecurityCamera" src="https://github.com/user-attachments/assets/aeefc229-8fbc-430c-9b0c-d6e78effa9fc" />
