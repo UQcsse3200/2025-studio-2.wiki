@@ -28,5 +28,21 @@ This method returns the created security camera after adding all of the required
 
 ## SecurityCamRetrievalService
 
+The retrieval service is responsible for returning registered security camera entities corresponding to the id specified. It also registers with the `ServiceLocator` to allow global access. A small private helper method is used in testing to get the private field storing the hash map within the service.
+
+### `getDetectorComp`
+
+This method returns the detector component on the registered security camera. It was tested using `getDetectorComp_returnsDetectorWhenRegistered()` and `getDetectorComp_getSecurityCam_returnsNullForUnknownId()`. The first test creates a new detector component and attaches it to an entity, the entity is then forcefully added into the hash map with the corresponding id. Then `getDetectorComp()` is run with the same id and the output is compared with the created detector component to ensure they're the same. The second test just confirms that when using an unknown id (no key in the hash map) `getDetectorComp()` returns null, similarly to if an entity is registered without a `ConeDetectorComponent` it also returns null.
+
+### `getSecurityCam`
+
+This method is similar to `getDetectorComp` but rather it returns the entity that the detector is attached to. This is tested the same way using `getSecurityCam_returnsSecurityCam()` and `getDetectorComp_getSecurityCam_returnsNullForUnknownId()`. Both tests work exactly the same as previously mentioned.
+
+### `registerCamera`
+
+This method is responsible for putting the key-value pair into the hash map. It's tested using `registerCamera_overwritesPreviousWithSameId()` which just ensures that if a key is the same then the value is overwritten. This is done by creating two security camera entities, assigning each a unique detector component but with the same id, and then adding them to the service one at a time. It's then checked that only the second camera added (most recent) is within the hash map and the other is not.
+
+
+
 
 
