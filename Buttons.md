@@ -97,3 +97,29 @@ To see how to implement timed buttons in puzzles see [Timed Puzzle Buttons](http
 
 
 ## Sequence Diagram
+```mermaid
+sequenceDiagram
+    participant GameArea
+    participant ButtonFactory
+    participant ButtonEntity
+    participant TextureRenderComponent
+    participant PhysicsComponent
+    participant ColliderComponent
+    participant ButtonComponent
+
+    %% --- Button creation ---
+    GameArea->>+ButtonFactory: createButton(isPressed=false, type="nothing", direction="right")
+
+    ButtonFactory->>+ButtonEntity: create new Entity
+
+    ButtonEntity->>+TextureRenderComponent: addComponent(new TextureRenderComponent())
+
+    ButtonEntity->>+PhysicsComponent: addComponent(new PhysicsComponent())
+
+    ButtonEntity->>+ColliderComponent: addComponent(new ColliderComponent())
+
+    ButtonEntity->>+ButtonComponent: addComponent(new ButtonComponent())
+
+    ButtonFactory-->>-GameArea: returns ButtonEntity
+    GameArea->>GameArea: spawnEntityAt(ButtonEntity, position)
+```
