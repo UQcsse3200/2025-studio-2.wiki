@@ -102,13 +102,16 @@ sequenceDiagram
     participant Button as ButtonComponent
     participant Player as PlayerEntity
     participant UpgradeFactory as CollectableFactory
+    participant Texture as TextureRenderComponent
+    participant Physics as PhysicsComponent
+    participant Collider as ColliderComponent
 
     GameArea->>+Manager: new ButtonManagerComponent()
     GameArea->>+Factory: createPuzzleButton(isPressed=false, type="nothing", direction="right", ButtonComponentManager=manager)
     
-    Factory->>Button: addComponent(TextureRender)
-    Factory->>Button: addComponent(Physics)
-    Factory->>Button: addComponent(Collider)
+    Factory->>Texture: addComponent(TextureRender)
+    Factory->>Physics: addComponent(Physics)
+    Factory->>Collider: addComponent(Collider)
     Factory->>Button: addComponent(ButtonComponent)
     
     Button->>Manager: setPuzzleManager(Manager)
