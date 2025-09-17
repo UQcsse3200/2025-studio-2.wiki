@@ -51,3 +51,6 @@ Follows the Dash upgrade for this example.
 ```
 
 ### UML DIAGRAM
+
+<img width="608" height="536" alt="image" src="https://github.com/user-attachments/assets/e29cc208-0e05-48fa-ac49-c15cd6daaa11" />
+
