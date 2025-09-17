@@ -59,3 +59,6 @@ drone.getComponent(PhysicsMovementComponent.class).setMaxSpeed(1.4f);
 * Cooldown: After chase ends, enemy idles for a period then teleports to patrol (`CooldownTask`)
 
 * Return to Patrol: Enemy resumes patrol until next activation
+
+### Class Diagram
+<img width="788" height="707" alt="chaseTask" src="https://github.com/user-attachments/assets/23a4c95c-bbf3-40ce-acce-96448001577a" />
