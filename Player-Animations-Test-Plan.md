@@ -29,7 +29,7 @@ Tested in unit tests `testAnimateCrouchingToIdle` and `testAnimateCrouchingToCro
 Tested each animation to check whether `setAnimation` correctly called the method `startAnimation` on that animation. This was performed with a simple for loop in `testSetAnimation` which goes through each animation and tests them.
 
 `animateDash`
-Tested in both `testAnimateDashRight` and `testAnimateDashLeft` which dash to the right and left respectively. Dashing left is achieved by first walking left. Then after triggering the event, the test verifies that the correct animation *Dash Left or Right** was called with `startAnimation`.
+Tested in both `testAnimateDashRight` and `testAnimateDashLeft` which dash to the right and left respectively. Dashing left is achieved by first walking left. Then after triggering the event, the test verifies that the correct animation *Dash Left or Right* was called with `startAnimation`.
 
 `animateHurt`
 Tested in both `testAnimateHurtRight` and `testAnimateHurtLeft` which triggers the hurt event while the player is facing right and left, respectively, and then verifies that the correct hurt animation was played.
