@@ -108,16 +108,12 @@ sequenceDiagram
     participant Player
 
     GameArea->>+ButtonFactory: createButton(isPressed=false, type="nothing", direction="right")
-
     ButtonFactory->>+TextureRenderComponent: addComponent(TextureRender)
-
     ButtonFactory->>+PhysicsComponent: addComponent(Physics)
-
     ButtonFactory->>+ColliderComponent: addComponent(Collider)
-
     ButtonFactory->>+ButtonComponent: addComponent(ButtonComponent)
-
     ButtonFactory-->>-GameArea: returns ButtonEntity
+
     GameArea->>GameArea: spawnEntityAt(ButtonEntity, position)
 
     Player->>ButtonComponent: collide()
