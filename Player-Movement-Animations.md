@@ -18,12 +18,12 @@ https://au-pixel.itch.io/robotbasepack
 <img width="492" height="694" alt="image" src="https://github.com/user-attachments/assets/32a33c75-fe9d-47ff-b1b5-d91fe0511589" />
 
 ## Animation Sequence Diagrams
-# Regular
+### Regular
 <img width="864" height="292" alt="Screenshot 2025-09-18 at 9 32 46 am" src="https://github.com/user-attachments/assets/0803eb81-248a-4c75-89ea-13bd268de501" />
 
-# Crouch
+### Crouch
 <img width="875" height="340" alt="Screenshot 2025-09-18 at 9 36 33 am" src="https://github.com/user-attachments/assets/df4aeefb-062e-44c5-bd8e-231c1b71dc7c" />
 
-# Dash/Jump/Hurt
+### Dash/Jump/Hurt
 
 <img width="880" height="308" alt="Screenshot 2025-09-18 at 9 41 22 am" src="https://github.com/user-attachments/assets/508d7885-7cb2-4af2-8b1c-afd920ef55b7" />
