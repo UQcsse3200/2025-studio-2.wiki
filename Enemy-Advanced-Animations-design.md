@@ -17,10 +17,11 @@ All enemies share a common
 
 ## Furture design
 Here are more options in the future:
-<img width="483" height="884" alt="image" src="https://github.com/user-attachments/assets/b75975b4-a089-4fc2-bb65-c4a0d7a59a3c" />
-<img width="260" height="884" alt="image" src="https://github.com/user-attachments/assets/336656f2-4ddb-46b4-9544-dfff3bafacaf" />
-<img width="1840" height="273" alt="image" src="https://github.com/user-attachments/assets/ac9e5d17-3497-4d20-a1f0-2d524b09da40" />
-<img width="1118" height="294" alt="image" src="https://github.com/user-attachments/assets/75ebfef5-c58b-4bfc-8bc4-9313954e995f" />
+
+<img width="241" height="441" alt="image" src="https://github.com/user-attachments/assets/b75975b4-a089-4fc2-bb65-c4a0d7a59a3c" />
+<img width="130" height="441" alt="image" src="https://github.com/user-attachments/assets/336656f2-4ddb-46b4-9544-dfff3bafacaf" />
+<img width="920" height="136" alt="image" src="https://github.com/user-attachments/assets/ac9e5d17-3497-4d20-a1f0-2d524b09da40" />
+<img width="559" height="147" alt="image" src="https://github.com/user-attachments/assets/75ebfef5-c58b-4bfc-8bc4-9313954e995f" />
 open resources came from https://pixie.haus/
 
 ## To add animation
