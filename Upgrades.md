@@ -10,7 +10,8 @@ A player **Upgrade** is a specific type of `CollectableComponent` that is picked
 * `Collectablefactory`: creates the upgrade entity with the necessary components and texture.
 * `CollectableComponent` & `ObjectContactListener`: handle pickup flow (see [`Collectables`](Collectables)).
 
-** Creating The Upgrade Entities **
+**Creating The Upgrade Entities**
+
 Each upgrade is created with its own specific collectable factory method. There are three create upgrade methods: 
 * createDashUpgrade
 * createGlideUpgrade
@@ -48,3 +49,5 @@ Follows the Dash upgrade for this example.
     Entity upgrade = CollectableFactory.createDashUpgrade();
     spawnEntityAt(upgrade, new GridPoint2(posx, posy), true, true);
 ```
+
+### UML DIAGRAM
