@@ -94,3 +94,54 @@ Alternatively in the game area you can write a method with what you would like t
 ## Class UML Diagram
 Timed button UML diagram is included in UML diagram in [Buttons](../Buttons) that now has ButtonManagerComponent included.
 ## Sequence Diagram
+```mermaid
+sequenceDiagram
+    participant GameArea
+    participant Factory as ButtonFactory
+    participant Manager as ButtonManagerComponent
+    participant Button as ButtonComponent
+    participant Player as PlayerEntity
+    participant UpgradeFactory as CollectableFactory
+
+    GameArea->>+Manager: new ButtonManagerComponent()
+    GameArea->>+Factory: createPuzzleButton(isPressed=false, type="nothing", direction="right", ButtonComponentManager=manager)
+    
+    Factory->>Button: addComponent(TextureRender)
+    Factory->>Button: addComponent(Physics)
+    Factory->>Button: addComponent(Collider)
+    Factory->>Button: addComponent(ButtonComponent)
+    
+    Button->>Manager: setPuzzleManager(Manager)
+    Manager->>Manager: addButton(Button)
+
+    Factory-->>-GameArea: returns Button Entity
+
+    Player->>Button: pressInteractKey()
+
+
+    alt Player in range and facing correct direction
+        Button->>Button: toggleButton()
+        alt Button now pressed
+            Button->>Button: trigger "buttonToggled" true
+            Button->>Manager: onButtonPressed()
+        else Button now unpressed
+            Button->>Button: trigger "buttonToggled" false
+        end
+    end
+
+    loop while puzzleActive
+        Manager->>Manager: reduce puzzleTimer
+        alt puzzleTimer > 0 and button pressed
+            Manager->>Manager: checkAllButtonsPressed()
+        else puzzleTimer <= 0
+            Manager->>Button: forceUnpress()
+        end
+    end
+
+    alt all buttons pressed within time
+        Manager->>GameArea: trigger "puzzleCompleted"
+        GameArea->>UpgradeFactory: createGrappleUpgrade()
+        UpgradeFactory-->>GameArea: GrappleUpgrade Entity
+        GameArea->>GameArea: spawnEntityAt(upgrade, position)
+    end
+```
