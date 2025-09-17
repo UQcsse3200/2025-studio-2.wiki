@@ -1,7 +1,9 @@
 # Overview
 Here are advanced animations of Enemy for better game experience.
 
-All enemies share a common atlas files(source/core/assets/images/drone.atlas) and an animation Controller（source/core/src/main/com/csse3200/game/components/npc/DroneAnimationController.java）
+All enemies share a common 
+* atlas files(source/core/assets/images/drone.atlas) 
+* an animation Controller（source/core/src/main/com/csse3200/game/components/npc/DroneAnimationController.java）
 
 ## Design
 
