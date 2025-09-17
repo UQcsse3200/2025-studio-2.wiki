@@ -70,7 +70,7 @@ boolean hasPurple = inventory.hasItem("key:purple"); // true
 
 ## Class UML Diagram
 
-<img width="800" alt="InventoryComponentUML" src="https://github.com/user-attachments/assets/4761667b-2273-418b-9e6e-e98afbe2ef2f" />
+<img width="800" alt="Inventory UML" src="https://github.com/user-attachments/assets/ebab97cc-11c6-44f4-a27a-e6342d01a8ce" />
 
 ## Related Pages
 
