@@ -47,6 +47,7 @@ You can use the navigation bar on the right to find the page you're looking for.
       * [Timed Puzzle Buttons](Timed-Puzzle-Buttons)
   * [Boxes](Boxes)
   * [Doors](Doors)
+  * [Collectables (Config-Driven)](Collectables-Config-Driven)
   * [Collectables](Collectables)
       * [Keys](Keys)
   * [Security Cameras](Security-Cameras)
