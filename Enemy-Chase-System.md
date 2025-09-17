@@ -27,8 +27,8 @@ Chase task uses a `MovementTask` subtask and configurable parameters to control 
     * OR the task is explicitly deactivated
 
 ### Example Usage
+In `createPatrollingDrone()` (`EnemyFactory.java`)
 ```
-// e.g. in EnemyFactory.java createPatrollingDrone()
 AITaskComponent ai = new AITaskComponent()
     .addTask(new PatrolTask(route, 1.5f))
     .addTask(new CooldownTask(3f))
@@ -43,10 +43,17 @@ enemy.getEvents().addListener("enemyActivated", () -> {
 });
 ```
 
+Configure chase speed in `EnemyFactory.java`
 ```
-// Configure chase speed in EnemyFactory.java
 drone.getComponent(PhysicsMovementComponent.class).setMaxSpeed(1.4f);
 ```
+
+### Priority
+`getPriority()` returns:
+* 10 while active and after active grace period ends (without end conditions)
+* -1 when inactive or when end conditions are met
+
+This allows handover to `CooldownTask` (priority 5) and `PatrolTask` (priority 1).
 
 ### Expected Full Behaviour
 
@@ -61,4 +68,4 @@ drone.getComponent(PhysicsMovementComponent.class).setMaxSpeed(1.4f);
 * Return to Patrol: Enemy resumes patrol until next activation
 
 ### Class Diagram
-<img width="788" height="707" alt="chaseTask" src="https://github.com/user-attachments/assets/23a4c95c-bbf3-40ce-acce-96448001577a" />
+<img width="840" height="872" alt="chaseTask" src="https://github.com/user-attachments/assets/1a6756fd-1b65-427b-84a9-9607626fe9d2" />
