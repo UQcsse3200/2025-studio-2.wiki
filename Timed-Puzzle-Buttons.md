@@ -31,6 +31,10 @@ Players will encounter groups of white buttons that they can tell are part of th
 ### Video
 
 
+https://github.com/user-attachments/assets/d0ace0d7-220a-4bd4-9fd0-a4d917b73b3a
+
+
+
 ## Example Usages
 ### Spawn buttons and add to a manager
 To create manager:
