@@ -71,6 +71,10 @@ ItemEffectRegistry.register("freeze", new FreezeEffect());
   "effectId": "freeze", "effectParams": { "durationSec": 3 } }
 ```
 
+## UML Diagram
+
+<img width="800" alt="EFFECTS UML" src="https://github.com/user-attachments/assets/2d52e273-804a-48ef-a3ec-c8676b654ce8" />
+
 **Related:** 
 - [Collectables](Collectables)
 - [Inventory](Inventory)
