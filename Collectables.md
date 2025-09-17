@@ -187,4 +187,4 @@ sequenceDiagram
 ### Related Documentation
 - [Inventory](Inventory)
 - [Effects](Effects)
-- [Collectables Config]()
+- [Collectables Config](Collectables-Config)
