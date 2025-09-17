@@ -55,11 +55,23 @@
   setGravity(-10.0);
   ```
 
+- **Skip any game level(NOT cutscenes)**
+  ```java
+  game.screen.gameArea.trigger("doorEntered");
+  ```
+  This is not yet merged, see comment for **`Transition to any arbitrary game area`**
+
 - **Transition to any arbitrary game area**
 
-  `game.screen.switchArea(<area name>, getPlayer());`
+  ```java
+  game.screen.switchArea(<area name>, getPlayer());
+  ```
 
-  eg: `game.screen.switchArea("sprint1", getPlayer());`
+  eg:
+  ```java
+  game.screen.switchArea("sprint1", getPlayer());
+  ```
+
   >game area names are present in `source/core/src/main/com/csse3200/game/screens/MainGameScreen.java:switchAreaRunnable`    
 
   This is not yet merged into main but you can apply the following patch as a temporary measure
