@@ -25,9 +25,12 @@ int getTotalItemCount();                 // sum over all stacks
 **Use or Remove**
 ```java
 void removeItem(String itemId);          // remove all of that itemId
-void useItem(String itemId);             // consume 1 if present; else logs to stderr
+void useItem(String itemId);             // consume 1 if present
 void useItems(String itemId, int amount);// consume up to 'amount' if available
 ```
+
+For consumable items (e.g., potions), InventoryComponent delegates to configured effect logic (via `applyEffects` parsed with item config) when the item is added or used. This allows potions to auto-apply buffs or health changes without explicit system calls.
+
 
 ### Expected Behaviour
 
@@ -61,9 +64,7 @@ boolean hasPurple = inventory.hasItem("key:purple"); // true
 
 ## Extensibility
 
-* **Return statuses**: Consider returning `boolean` from `useItem`/`useItems` to signal success.
-* **Events/Hooks**: Consider events (e.g., `inventory:item:added`, `inventory:item:used`) for UI/SFX.
-* **Capacity rules**: Add max stack sizes or overall capacity limits if design requires.
+* **Capacity rules**: Add max stack sizes or overall capacity limits if required.
 * **Persistence**: Add (de)serialization helpers to save/load the map for checkpoints.
 * **Typing**: Replace `String itemId` with a typed ID/enum or registry to avoid typos.
 
