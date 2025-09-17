@@ -12,6 +12,48 @@ The camera is in panning mode when the specified target entity is not within the
 
 Once the target entity enters the light cone and is detected, the light will turn red and begin to move towards the target. The light cone will move with an increasing velocity calculated using a constant angular acceleration (which is also defined within the `LightingDefaults` class). The cone will also stay within the previously defined bounds of a start and end degree. Once the target leaves the detection cone it will return to panning mode from its current position and continue in the direction it was last moving in. Overall it gives the camera a lifelike feel with the dynamic movements.
 
+### Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    participant gloop as GameLoop
+    participant pan as PanningTaskComponent
+    participant lens as Lens (Entity)
+    participant detect as ConeDetectorComponent
+    participant light as ConeLight
+    participant phys as PhysicsEngine
+    participant target as Player (Entity)
+    
+
+    gloop->>+detect: update()
+    detect->>+light: getCentredPosition()
+    light-->>-detect: Entity position
+    detect->>+target: getCentredPosition()
+    target-->>-detect: Entity position
+    detect->>detect: check range and angle
+    alt occlusion check
+        detect->>+phys: raycast to target
+        phys-->>-detect: hit or none
+        detect->>detect: set detection flag
+    end
+    detect-)-lens: trigger detection event
+    
+    gloop->>+pan: update()
+    pan->>+detect: isDetected()?
+    detect-->>-pan: true/false
+    
+    alt detected
+        pan->>pan: compute target angle
+        pan->>pan: adjust speed
+        pan->>pan: clamp within arc
+        pan->>light: set tracking direction deg
+    else not detected
+        pan->>pan: sweep arc
+        pan->>light: set panning direction deg
+    end
+    pan->>-lens: update position
+```
+
 ## Dynamically Moving Lens
 
 The lens attached on the camera will also move left and right according to the light cones direction angle. The `x` position of the lens is updated constantly by calculating the new position based on the start and end bounds and also the current direction angle. This means the lens will adopt the same dynamic movement style as the light cone but just scaled down.
