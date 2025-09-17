@@ -41,8 +41,8 @@ Players will encounter buttons throughout the level that are connected to other 
 - For white buttons in groups, they all need to be pressed in order to spawn a player upgrade. These buttons are timed and un-press after a certain amount of time (15 seconds), so the player must reach all buttons before time runs out to complete the puzzle and spawn the player upgrade that helps them complete later puzzles. See [Timed Puzzle Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/Timed-Puzzle-Buttons)
 ### Video
 
-https://github.com/user-attachments/assets/0f957c73-38da-4b87-aae4-03a303a92b02
 
+https://github.com/user-attachments/assets/50525b78-666e-40f5-8f30-a165e9143cc5
 
 
 ## Example Usages
