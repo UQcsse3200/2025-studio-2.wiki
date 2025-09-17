@@ -26,9 +26,10 @@ Tested in unit tests `testAnimateWalkLeft` and `testAnimateWalkRight`. The playe
 Tested in unit tests `testAnimateCrouchingToIdle` and `testAnimateCrouchingToCrouch`. The first test first triggers a crouch event on the player which should result in a crouch animation. The player is then set to walk right which then plays the crouch move animation in that direction. The same is repeated for the left direction. A crouch event is triggered again in which the player uncrouches. This should return the player to the idle animation. The second test triggers three crouch events in order. After each triggering, the crouch animation should start, then return to idling, and then finally begin crouching again. This tests for the player's ability to toggle crouch animations seemlessly.
 
 `setAnimation`
-
+Tested each animation to check whether `setAnimation` correctly called the method `startAnimation` on that animation. This was performed with a simple for loop in `testSetAnimation` which goes through each animation and tests them.
 
 `animateDash`
-
+Tested in both `testAnimateDashRight` and `testAnimateDashLeft` which dash to the right and left respectively. Dashing left is achieved by first walking left. Then after triggering the event, the test verifies that the correct animation *Dash Left or Right** was called with `startAnimation`.
 
 `animateHurt`
+Tested in both `testAnimateHurtRight` and `testAnimateHurtLeft` which triggers the hurt event while the player is facing right and left, respectively, and then verifies that the correct hurt animation was played.
