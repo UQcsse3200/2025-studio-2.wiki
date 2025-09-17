@@ -8,8 +8,8 @@ It supports adding, checking, counting, and consuming items, and is designed to 
 `InventoryComponent` is a map-backed multiset (`Map<String, Integer>`) of `itemId → count`. An **itemId** is a `String` identifier that follows the `thing:descriptor` convention (e.g., `key:pink`, `potion:health`), and the **count** is a non-negative integer representing how many of that item are held. If an item is absent from the map, its count is treated as `0`.  
 
 - **Config-driven behavior:** Item data is loaded via `CollectableService` (`CollectablesConfig`), which may specify:
-  - `autoConsume` — apply effect on pickup (item does **not** enter inventory),  
-  - `effectId` + `effectParams` — looked up in `ItemEffectRegistry` and applied to the player.
+  - `autoConsume`: apply effect on pickup (item does **not** enter inventory),  
+  - `effectId` + `effectParams`: looked up in `ItemEffectRegistry` and applied to the player.
 
 ### Public API
 
@@ -39,6 +39,8 @@ void useItems(String itemId, int amount);// consume up to 'amount' if available
 // Called on pickup when cfg.autoConsume == true, and on use():
 // Looks up handler by cfg.effectId and applies with cfg.effectParams.
 private void applyEffects(CollectablesConfig cfg);
+
+// See wiki: "Collectables Config" and "Effects" for defining effects and behaviours.
 ```
 
 ### Expected Behaviour
