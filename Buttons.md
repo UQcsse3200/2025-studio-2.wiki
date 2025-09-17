@@ -91,9 +91,9 @@ button2.getEvents().addListener("buttonToggled", (Boolean isPushed) -> {
 ```
 
 To see how to implement timed buttons in puzzles see [Timed Puzzle Buttons](https://github.com/UQcsse3200/2025-studio-2/wiki/Timed-Puzzle-Buttons)
-## Class UML Diagram
+## Class UML Diagram (updated)
 
-<img width="1321" height="750" alt="sprint 2 UML" src="https://github.com/user-attachments/assets/58a8a3de-9dc8-41ac-9fe9-e5ab30bd89da" />
+<img width="1321" height="750" alt="sprint 2 UML" src="https://github.com/user-attachments/assets/95bb85bd-e09c-4567-9329-f4e1909ac4c8" />
 
 
 ## Sequence Diagram
