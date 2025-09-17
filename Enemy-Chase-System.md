@@ -1,98 +1,61 @@
 # Chase System
 
-The chase system lets an enemy drone pursue the player once the player enters the light cone of detection.
-It consists of two key parts:
-
-###  ConeDetectorComponent: 
-Detects when the player is inside or outside the light cone
-
-### ChaseTask: 
-Makes the entity move toward the player while adjusting speed and position
-
-Together they give enemies reusable chase behaviour that can be combined with other tasks like patrol and cooldown.
-
-# ConeDetectorComponent
-## Design
-
-This component checks whether the player enters or exits the cone of light projected by the drone.
-Provides functionality to:
-
-Detect player presence in the light cone
-
-Trigger chaseStart when the player is detected
-
-Trigger chaseEnd when the player leaves the cone or moves out of range
-
-## Expected Behaviour
-
-Adding this component to an entity means it can be given chase behaviour by AI tasks
-
-Without it, ChaseTask cannot run
-
-Handles detection logic separately from movement
-
-## Example Usage
-```
-enemy.addComponent(new ConeDetectorComponent(player));
-```
+The chase system provides reusable event-activated chase behaviour for enemy drones. Enemies will pursue the player once their receive an activation event from a security system (see Activation System).
 
 # ChaseTask
 ## Design
+`ChaseTask` is an AI task that makes the drone move toward the player once activated. By default, it is not runnable (priority set to -1) and only becomes eligible for scheduling when its `activate()` method is called (typically via the `enemyActivated` event from an `ActivationComponent`.
 
-ChaseTask is an AI task that makes the drone move toward the player once detected.
-It uses internal movement logic and configurable parameters to control:
-
-### viewDistance: 
-How far the drone can see
-
-### maxChaseDistance: 
-Maximum distance before chase ends
-
-### hoverHeight: 
-Vertical offset to maintain above the player
-
-### dropRange: 
-Trigger range for attack behaviours like bomb dropping
-
-Requires ConeDetectorComponent to be attached to the entity.
+Chase task uses a `MovementTask` subtask and configurable parameters to control behaviour:
+* **maxChaseDistance:** Maximum distance between the entity and its target before chase ends
+* **activeGracePeriod:** Minimum guaranteed chase duration (seconds). This prevents chase from ending instantly if the player leaves line of sight immediately after activation.
+* **Line of Sight (LOS) check:** Chase only ends if the player has been out of sight for more than 250ms (`LOS_GRACE_MS`)
+* **Events:**
+    * Fires `chaseStart` when chase begins
+    * Fires `chaseEnds` when chase ends (typically transitioning to cooldown)
 
 ## Expected Behaviour
-
-Enemy switches from patrol to chase when the player enters the light cone
-
-## While chasing:
-
-Drone moves faster (speed increases during chase)
-
-Maintains position above or close to the player
-
-## Chase ends when:
-
-* Player leaves the light cone
-
-* Player exceeds the max chase distance
-
-* Player is at a minimum safe distance
-
-* When chase ends, chaseEnd is fired → cooldown starts → patrol resumes
+* **Activation:**
+    * External system calls `activate()`
+    * Chase becomes eligible to run
+* **While chasing:**
+    * Drone moves toward player each update via `MovementTask`
+    * Movement speed can be adjusted via `PhysicsMovementComponent`
+* **Chase ends when:**
+    * Player exceeds `maxChaseDistance`
+    * Player is out of line of sight for longer than the grace period 
+    * OR the task is explicitly deactivated
 
 ### Example Usage
 ```
-
+// e.g. in EnemyFactory.java createPatrollingDrone()
 AITaskComponent ai = new AITaskComponent()
-    .addTask(new PatrolTask(route, 1.5f)) // Patrol route
-    .addTask(new ChaseTask(player, 10, 3f, 4f)); // Chase with distances
+    .addTask(new PatrolTask(route, 1.5f))
+    .addTask(new CooldownTask(3f))
+    .addTask(new ChaseTask(target, 10f, 2f)); // Chase for at least 2s, max dst 10 units
+
 enemy.addComponent(ai);
+
+// Enemy activation
+enemy.getEvents().addListener("enemyActivated", () -> {
+    chaseTask.activate();
+    cooldownTask.activate();
+});
 ```
+
 ```
-drone.getComponent(PhysicsMovementComponent.class).setMaxSpeed(1.4f); // Faster movement
+// Configure chase speed in EnemyFactory.java
+drone.getComponent(PhysicsMovementComponent.class).setMaxSpeed(1.4f);
 ```
-Expected Full Behaviour
 
-* Patrol → Enemy follows waypoints (PatrolTask)
+### Expected Full Behaviour
 
-* Chase → Player enters light cone, ChaseTask activates, speed increases
+* Patrol: Enemy follows waypoints (`PatrolTask`)
 
-* Cooldown → After chase ends, enemy waits before patrolling again
+* Activation: Security system detects player, sends `enemyActivated` then `chaseTask.activate()`
 
-* Return to Patrol → Enemy resumes patrol until next detection
+* Chase: Pursues player until end conditions are met
+
+* Cooldown: After chase ends, enemy idles for a period then teleports to patrol (`CooldownTask`)
+
+* Return to Patrol: Enemy resumes patrol until next activation
