@@ -107,6 +107,7 @@ The unit test getTimeLeft_returnsZeroIfInactive() confirms the behaviour of the 
 This method was added for testing purposes to test other methods correctly alter the state of the manager, and is indirectly tested in addButton_addsCorrectly() to confirm the adding of a button to a manager works.
 
 
+
 This class was also heavily visually tested through gameplay and checking that the correct things were spawned upon puzzle completion, as well as checking that all buttons that are a part of a manager unpress simultaneously on puzzle failure (confirming that they are all part of the same manager and the manager works as expected).
 
 
