@@ -116,10 +116,10 @@ sequenceDiagram
 
     GameArea->>GameArea: spawnEntityAt(ButtonEntity, position)
 
-    Player->>ButtonComponent: collide()
+    Player->>ButtonComponent: collide
     ButtonComponent->>ButtonComponent: setPlayerInRange(ColliderComponent)
 
-    Player->>ButtonComponent: interact()
+    Player->>ButtonComponent: interact 'E'
     ButtonComponent->>ButtonComponent: toggleButton()
     ButtonComponent->>GameArea: trigger("buttonToggled", true/false)
 ```
