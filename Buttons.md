@@ -101,25 +101,29 @@ To see how to implement timed buttons in puzzles see [Timed Puzzle Buttons](http
 sequenceDiagram
     participant GameArea
     participant ButtonFactory
-    participant ButtonEntity
     participant TextureRenderComponent
     participant PhysicsComponent
     participant ColliderComponent
     participant ButtonComponent
+    participant Player
 
-    %% --- Button creation ---
     GameArea->>+ButtonFactory: createButton(isPressed=false, type="nothing", direction="right")
 
-    ButtonFactory->>+ButtonEntity: create new Entity
+    ButtonFactory->>+TextureRenderComponent: addComponent(TextureRender)
 
-    ButtonEntity->>+TextureRenderComponent: addComponent(new TextureRenderComponent())
+    ButtonFactory->>+PhysicsComponent: addComponent(Physics)
 
-    ButtonEntity->>+PhysicsComponent: addComponent(new PhysicsComponent())
+    ButtonFactory->>+ColliderComponent: addComponent(Collider)
 
-    ButtonEntity->>+ColliderComponent: addComponent(new ColliderComponent())
-
-    ButtonEntity->>+ButtonComponent: addComponent(new ButtonComponent())
+    ButtonFactory->>+ButtonComponent: addComponent(ButtonComponent)
 
     ButtonFactory-->>-GameArea: returns ButtonEntity
     GameArea->>GameArea: spawnEntityAt(ButtonEntity, position)
+
+    Player->>ButtonComponent: collide()
+    ButtonComponent->>ButtonComponent: setPlayerInRange(ColliderComponent)
+
+    Player->>ButtonComponent: interact()
+    ButtonComponent->>ButtonComponent: toggleButton()
+    ButtonComponent->>GameArea: trigger("buttonToggled", true/false)
 ```
