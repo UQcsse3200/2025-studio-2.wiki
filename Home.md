@@ -130,7 +130,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 ## World
 * Entities and Components
     * [DeathZones](Death-Zones)
-    * [Ladders] ()
+    * [Ladders] (Ladders)
 
 * Test Plans
     * [DeathZone Test Plan](Death-Zone-Test-Plan)
