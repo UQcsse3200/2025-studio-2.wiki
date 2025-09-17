@@ -116,7 +116,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * Enemy Attack Behaviour
     * [[Bomber AI | Bomber AI & Bombing System]]
     * [[Projectiles & Explosions | Projectiles & Explosions]]
-    * [[self-Destruction | Enemy Drone Self Destroye System]]
+    * [[[self-Destruction | Enemy Drone Self Destroye System]]](https://github.com/UQcsse3200/2025-studio-2/wiki/Enemy-Drone-Self-Destruction-System)
 
 
 * Test Plans
