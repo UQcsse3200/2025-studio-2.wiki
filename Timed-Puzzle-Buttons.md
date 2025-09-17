@@ -92,5 +92,5 @@ Alternatively in the game area you can write a method with what you would like t
         });
 ```
 ## Class UML Diagram
-
+Timed button UML diagram is included in UML diagram in [Buttons](../Buttons) that now had ButtonManagerComponent included.
 ## Sequence Diagram
