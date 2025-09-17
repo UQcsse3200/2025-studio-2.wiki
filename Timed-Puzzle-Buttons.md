@@ -119,15 +119,15 @@ sequenceDiagram
 
     Factory-->>-GameArea: returns Button Entity
 
-    Player->>Button: pressInteractKey()
+    Player->>Button: interact 'E'
 
 
     alt Player in range and facing correct direction
         Button->>Button: toggleButton()
-        alt Button now pressed
+        alt Button pressed
             Button->>Button: trigger "buttonToggled" true
             Button->>Manager: onButtonPressed()
-        else Button now unpressed
+        else Button unpressed
             Button->>Button: trigger "buttonToggled" false
         end
     end
