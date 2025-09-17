@@ -77,6 +77,7 @@ spawnEntityAt(securityCamRotated, new GridPoint2(64, 8), true, true);
 Entity securityCamRotated = SecurityCameraFactory.createStaticSecurityCam(player, 15f, 180f, -90f, "static");
 spawnEntityAt(securityCamRotated, new GridPoint2(42, 7), true, true);
 ```
+This example would setup and register a new security camera with id `"test"` which moves at a constant angular velocity of the default value (`30f`) and is detecting the player.
 
 ```mermaid
 sequenceDiagram
@@ -117,8 +118,6 @@ sequenceDiagram
 
     factory-->-GameArea: returns CameraBody Entity
 ```
-
-This example would setup and register a new security camera with id `"test"` which moves at a constant angular velocity of the default value (`30f`) and is detecting the player.
 
 ## Test Video
 
