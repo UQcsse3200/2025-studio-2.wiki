@@ -78,6 +78,46 @@ Entity securityCamRotated = SecurityCameraFactory.createStaticSecurityCam(player
 spawnEntityAt(securityCamRotated, new GridPoint2(42, 7), true, true);
 ```
 
+```mermaid
+sequenceDiagram
+    participant GameArea
+    participant factory as SecurityCameraFactory
+    participant services as ServiceLocator
+    participant lightSrv as LightingService
+    participant engine as LightingEngine
+    participant body as CameraBody (Entity)
+    participant pan as PanningTaskComponent
+    participant lens as Lens (Entity)
+    participant light as ConeLightComponent
+    participant detect as ConeDetectorComponent
+
+    GameArea->>factory: createSecurityCamera()
+    factory->>services: getLightingService()
+    services-->>factory: LightingService
+    factory->>lightSrv: getLightingEngine()
+    lightSrv-->>factory: LightingEngine
+    factory->>engine: getRayHandler()
+    engine-->>factory: RayHandler
+
+    factory->>body: create new Entity
+    factory->>body: addComponent(Texture)
+    factory->>pan: create panning task
+    body->>body: addComponent(pan)
+
+    Note over pan: pan will spawn the lens<br/>and register it with EntityService
+
+    pan->>lens: create lens Entity
+    factory->>lens: addComponent(Light)
+    factory->>lens: addComponent(Detector)
+    factory->>lens: addComponent(Texture)
+
+    detector-)lens: event addListener("targetDetected")
+    detector-)lens: event addListener("targetLost")
+    Note over lens,light: lens listens and<br/>changes light colour
+
+    factory-->GameArea: returns CameraBody Entity
+```
+
 This example would setup and register a new security camera with id `"test"` which moves at a constant angular velocity of the default value (`30f`) and is detecting the player.
 
 ## Test Video
