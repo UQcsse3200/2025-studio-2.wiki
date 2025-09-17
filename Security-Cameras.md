@@ -116,7 +116,7 @@ sequenceDiagram
     detector-)lens: event addListener("targetLost")
     Note over lens,light: lens listens and<br/>changes light colour
 
-    factory-->-GameArea: returns CameraBody Entity
+    factory-->>-GameArea: returns CameraBody Entity
 ```
 
 ## Test Video
