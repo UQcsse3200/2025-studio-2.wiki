@@ -13,10 +13,11 @@ All enemies share a common
 
 **Bomber chase:**
 
-**self explosion/destruction **
+**self explosion/destruction**
 
 ## Furture design
 Here are more options in the future:
+![option1](https://github.com/user-attachments/assets/b75975b4-a089-4fc2-bb65-c4a0d7a59a3c)
 <img width="483" height="884" alt="image" src="https://github.com/user-attachments/assets/b75975b4-a089-4fc2-bb65-c4a0d7a59a3c" />
 <img width="1840" height="273" alt="image" src="https://github.com/user-attachments/assets/ac9e5d17-3497-4d20-a1f0-2d524b09da40" />
 <img width="260" height="884" alt="image" src="https://github.com/user-attachments/assets/336656f2-4ddb-46b4-9544-dfff3bafacaf" />
