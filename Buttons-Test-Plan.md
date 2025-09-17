@@ -1,5 +1,5 @@
 # Buttons Test Plan
-To test the button components, the ButtonComponent class, **the ButtonManagerComponent** and the ButtonFactory class need to be tested to ensure full coverage. The related ObjectContactListener that detects collisions with the player also needs to be tested to ensure that interactions between the player and button occur as expected.
+To test the button components, the ButtonComponent class, **the ButtonManagerComponent** class and the ButtonFactory class need to be tested to ensure full coverage. The related ObjectContactListener that detects collisions with the player also needs to be tested to ensure that interactions between the player and button occur as expected.
 
 ## ButtonComponent Class
 
