@@ -1,6 +1,6 @@
 ## Overview  
 
-A **collectable** is a concrete component that defines a standard pickup contract. Specific behaviours and collectable items are provided by configuration and handled by listening systems (e.g., inventory/effects handlers), rather than by task-specific subclasses.
+A **collectable** is a component that defines a standard pickup contract. Specific behaviours and collectable items are provided by configurations and handled by listening systems (e.g., inventory/effects handlers).
 
 Collisions with collectables are detected and parsed by `ObjectContactListener`, which passes the event to `CollectableComponent`. This component validates the collider, ensures it is the player, prevents duplicate pickups, and determines whether the collection is successful.
 
@@ -14,7 +14,6 @@ On success, the collectable is removed or hidden and handed off to the `Inventor
   Uses an `itemId` (`thing:descriptor`, e.g., `potion:health`, `key:pink`) and **does not** hard-code per-item logic or subclassing.  
 - `CollectableFactory`: builds collectable entities (sprite/atlas, sensor collider, `CollectableComponent`) from data.  
 - `CollectableService`: loads/serves `CollectablesConfig` for downstream systems (inventory/effects).  
-- *(Future)* Event-based handoff will replace direct inventory coupling for pickups.
 
 **Core Components**  
 - `CollectableComponent`: validates the collider (player layer), prevents duplicate pickups (idempotent), determines pickup success, and on success **hands off to `InventoryComponent`** (current behaviour) and despawns. In a future iteration, this will **emit a pickup-request event** instead (e.g., `inventory:pickup:request`).  
@@ -40,10 +39,7 @@ On success, the collectable is removed or hidden and handed off to the `Inventor
 
 ## Example Usage
 
-Collectable IDs follow the `thing:descriptor` format (e.g., `potion:health`, `key:pink`).  
-Initialize **configs** first, then **effects**, then spawn and use items.
-
-### 1) Init (once at game start)
+### 1) Init at start-up
 ```java
 // Load all item definitions (JSON → CollectablesConfig[])
 CollectableService.load("configs/items.json");
@@ -76,7 +72,7 @@ potion.getComponent(CollectableComponent.class)
 ```java
 InventoryComponent inventory = player.getComponent(InventoryComponent.class);
 inventory.addItems("potion:speed", 2);   // count: speed=2
-inventory.useItem("potion:speed");       // makes it so you have the `speed` effect applied for X; count: speed=1
+inventory.useItem("potion:speed");       // applies effect
 ```
 
 ## Class UML Diagram
