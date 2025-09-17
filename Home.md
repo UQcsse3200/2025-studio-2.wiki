@@ -58,6 +58,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Boxes Test Plan](Boxes-Test-Plan)
   * [Doors Test Plan](Doors-Test-Plan)
   * [Keys Test Plan](Keys-Test-Plan)
+  * [Security Camera Test Plan](Security-Cameras-Test-Plan)
 
 ## Platforms:
 * Entities and Components
