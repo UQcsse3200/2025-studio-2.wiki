@@ -25,8 +25,6 @@ JUnit assertions are the primary oracle.
 - Use `CollectableFactory.createCollectable(id)` to spawn collectable entities.
 - Helper: `triggerPickup(collectable, player)` calls `onCollisionStart(player)`.
 
----
-
 ## Primary Paths
 
 ### collectableStartsUncollected_andStoresId
