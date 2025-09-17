@@ -1,83 +1,97 @@
 
-The enemy activation system determine how AI-controlled enemies transition from idle or patrol behaviour to actively chasing a player based on external triggers, and then return to their original state. Unlike purely proximity-based systems, this system allows event-driven activation via a security light while maintaining distance and line-of-sight (LOS) logic for stopping the chase.
+The enemy activation system determines how AI-controlled enemies transition from idle or patrol behaviour to actively chasing a player based on external triggers, and then return to their original state. Instead of tying detection to the enemy itself, detections happen in security systems (e.g. security cameras and cone lights), which emit events that are relayed via an `ActivationComponent`.
+
+For chase movement and end conditions, see the Chase System page.
 
 ## Overview
+* Activation is event-driven, meaning enemy behaviours are enabled or disabled in response to security system detections. This is a new change that overrides the original proximity-driven chase behaviour.
 
-* Enemies are no longer purely proximity-driven; chase tasks are activated by signals from external entities.
+* Actual task logic lives inside `ChaseTask`, `CooldownTask` and `PatrolTask`.
+
+* The activation system **does not** manually stop or start tasks. This remains the responsibility of the `AITaskComponent`. Instead, the priority of tasks are changed to ensure the AI task scheduler selects the appropriate one at a given time.
+
 * Once activated, enemies maintain standard LOS and chase distance rules to decide whether to continue or stop chasing.
-* After a chase ends, enemies return to idle or patrol behaviour through a cooldown mechanism.
 
-## Key Features
+* After a chase ends, enemies return to idle or patrol behaviour after a cooldown period (idle wait then teleport to spawn).
 
-* Event-driven activation: Enemies subscribe to external `"targetDetected"` events from security lights.
+## Event Contract
+* Security systems emit on the **security camera/light entity**:
+    * `targetDetected(Entity target)`
+    * `targetLost(Entity target)`
+* Enemies expose activation events on the enemy entity
+    * `enemyActivated`
+    * `enemyDeactivated`
 
-* Proximity-based cooldown: Ensures enemies return to idle/patrol after chasing, preventing premature resets.
+`ActivationComponent` bridges these by subscribing to the camera's events and re-triggering them on the owner entity.
 
 ## Core Components
-### ChaseTask
-`ChaseTask `is a priority-based AI task that governs enemy pursuit behaviour. Can be activated via events or proximity triggers
+## ActivationComponent
+Links an enemy to a security camera by ID and relays its detection events to the enemy's event bus.
 
-Responsibilities:
-* Move the enemy toward the target using MovementTask.
-* Enforce chase distance checks.
-* Trigger `"chaseStart"` and `"chaseEnd"` events.
+**Key Behaviour**
+* `create()` attempts to link immediately; if the camera isn't spawned yet, it retries in `update()`. This handles spawn-order races.
+* On `targetDetected`, `enemyActivated` is triggered on the owner entity.
+* On `targetLost`, `enemyDeactivated` is triggered on the owner entity.
+* `isLinked()` can be used for debug/tests
 
-Key Methods:
-`activate()`: Enables event-driven chase.
-`getPriority()`: Returns current priority based on activation, LOS, and distance.
-`stop()`: Stops movement and triggers cooldown.
+**Usage**
 
-Usage Example:
-```ChaseTask chaseTask = new ChaseTask(target, 10, 5f, 10f);
-aiComponent.addTask(chaseTask);
-securityLight.getEvents().addListener("targetDetected", e -> chaseTask.activate());
+Attach this component at spawn time in game areas.
 ```
+enemy.addComponent(new ActivationComponent("camera-1"));
+```
+
+**Event Wiring in Enemy Factory**
+
+Enemy factory subscribes to the enemy's own events and toggles task priority:
+```
+PatrolTask patrol = new PatrolTask(1f);
+ChaseTask chase = new ChaseTask(target, 10f, 2f);
+CooldownTask cooldown = new CooldownTask(3f);
+
+enemy.getEvents(),.addListener("enemyActivated", () -> {
+    chase.activate();      // eligible with priority 10
+    cooldown.activate();   // lower priority (5) so chase wins when active
+});
+
+AITaskComponent ai = enemy.getComponents(AITaskComponent.class);
+ai
+    .addTask(chase)
+    .addTask(cooldown);
+```
+
+Note that priorities are owner by each task.
+* Chase task's `getPriority()` returns 10 while active (and conditions OK), or -1 when inactive/end conditions are met.
+* The active priority of the Cooldown task is 5, lower than active chase but higher than patrol.
+* Patrol task has the lowest priority (1) as this is default behaviour.
+
+### ChaseTask
+`ChaseTask `is a priority-based AI task that governs enemy pursuit behaviour.
+
+See Chase System for more details.
 
 ### CooldownTask
 Handles returning enemies to idle or patrol state after a cooldown period when a chase ends. Ensures enemies reset to a known state.
 
-Responsibilities:
-* Waits for a configured cooldown duration.
-* Teleports the enemy back to the start of a patrol route (`PatrolRouteComponent`) or spawn position (`SpawnPositionComponent`).
-* Fires "`cooldownStart`" and "`cooldownEnd`" events for animations or effects.
-
-Usage Example:
-```
-CooldownTask cooldownTask = new CooldownTask(3f);
-enemy.getEvents().addListener("chaseEnd", cooldownTask::activate);
-aiComponent.addTask(cooldownTask);
-```
-
-### EnemyFactory Integration
-EnemyFactory creates AI-enabled enemies preconfigured with ChaseTask and CooldownTask.
-
-Usage Example:
-`Entity enemy = EnemyFactory.createDrone(player, spawnPosition, securityLight);`
-
-
-* `createDrone(...) `attaches `ChaseTask` and `CooldownTask`.
-* Subscribes to `"targetDetected" `events from `securityLight`.
+See Cooldown System for more details.
 
 ## Behaviour Flow
-1. Enemy idle/patrols via tasks like `PatrolTask`.
-2. Security light detects player → emits `"targetDetected"`.
-3. `ChaseTask.activate()` is called → enemy begins chasing.
-4. Distance logic continuously evaluated → enemy stop chasing if player moves out of range.
-
-"chaseEnd" triggers CooldownTask → enemy returns to patrol.
+1. Enemy idle/patrols via tasks like `PatrolTask` with low priority.
+2. Security camera detects player → emits `"targetDetected(target)"`.
+3. Activation
+   * `ActivationComponent` fires `enemyActivated`
+   * Factory listeners call `chase.activate()` and `cooldown.activate()` (cooldown is always pre-empted by chase)
+4. Chase running: `ChaseTask` owns control until end conditions fail (handled inside task)
+5. Distance logic continuously evaluated → enemy stop chasing if player moves out of range.
+6. Cooldown takes over, handling idle wait then teleport to spawn point
+7. Enemy falls back to `PatrolTask`
 
 Flow Summary:
 
 `Idle/Patrol -> Event Activation -> Chase -> Distance/LOS Stop -> Cooldown -> Idle/Patrol`
 
-## Dependencies
 
-Security Light Factory / Puzzle System:
-* Chase activation depends on `"targetDetected"` events emitted by security light entities.
-* AI subscribes via `Entity.getEvents().addListener(...)`.
-
-## Notes
-
-* Current implementation combines event-driven activation with proximity enforcement for cooldown to prevent premature returns.
-
-* Allows multiple AI tasks (patrol, chase, cooldown) to coexist without tightly coupling behavior to a single trigger.
+## Extra Info
+* Spawn-order safe: `ActivationComponent` retries linking in `update()` until the camera exists
+* Multiple cameras: You can attach multiple `ActivationComponent`s (one per ID) if you need multi-source activation
+* Animations: Enemies fire `patrolStart`, `chaseStart`, `cooldownStart` and `teleportStart` for VFX/animation
