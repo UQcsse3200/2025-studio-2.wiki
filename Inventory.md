@@ -1,11 +1,15 @@
 ## Overview
 
 `InventoryComponent` tracks a player’s items as a **multiset** (stacked counts per `itemId`).
-It supports adding, checking, counting, and consuming items, and is designed to be a lightweight dependency for systems like Keys and Doors.
+It supports adding, checking, counting, and consuming items, and is designed to be a lightweight dependency for systems like Keys/Doors and Collectables with effects.
 
 ### Implementation
 
 `InventoryComponent` is a map-backed multiset (`Map<String, Integer>`) of `itemId → count`. An **itemId** is a `String` identifier that follows the `thing:descriptor` convention (e.g., `key:pink`, `potion:health`), and the **count** is a non-negative integer representing how many of that item are held. If an item is absent from the map, its count is treated as `0`.  
+
+- **Config-driven behavior:** Item data is loaded via `CollectableService` (`CollectablesConfig`), which may specify:
+  - `autoConsume` — apply effect on pickup (item does **not** enter inventory),  
+  - `effectId` + `effectParams` — looked up in `ItemEffectRegistry` and applied to the player.
 
 ### Public API
 
@@ -29,8 +33,13 @@ void useItem(String itemId);             // consume 1 if present
 void useItems(String itemId, int amount);// consume up to 'amount' if available
 ```
 
-For consumable items (e.g., potions), InventoryComponent delegates to configured effect logic (via `applyEffects` parsed with item config) when the item is added or used. This allows potions to auto-apply buffs or health changes without explicit system calls.
+**Effects integration (internal)**
 
+```java
+// Called on pickup when cfg.autoConsume == true, and on use():
+// Looks up handler by cfg.effectId and applies with cfg.effectParams.
+private void applyEffects(CollectablesConfig cfg);
+```
 
 ### Expected Behaviour
 
@@ -38,6 +47,7 @@ For consumable items (e.g., potions), InventoryComponent delegates to configured
 2. `hasItem(id)` returns `true` iff current count > 0.
 3. Using items reduces counts (never below 0). `useItems(id, amount)` consumes up to `amount`, and stops if depleted.
 4. Removing an item deletes an entire stack by `itemId`.
+5. If an item’s config has `autoConsume: true`, pickup applies its effect immediately and does not change inventory counts.
 
 
 ### Example Usage
@@ -45,20 +55,16 @@ For consumable items (e.g., potions), InventoryComponent delegates to configured
 ```java
 Entity player = PlayerFactory.createPlayer();
 
-// Add a pink key
-inventory.addItem("key:pink");              // count: pink=1
+// Key flow
+inventory.addItem("key:pink");        // count: pink=1
+inventory.useItem("key:pink");        // count: pink=0
 
-// Use one pink key
-inventory.useItem("key:pink");              // count: pink=0
+// Potion (auto-consume on pickup)
+inventory.addItem("potion:health");   // applies effects from config immediately; no stack change
 
-// Add 10 purple keys
-inventory.addItems("key:purple", 10);       // count: purple=10
-
-// Remove all pink keys (stack cleared)
-inventory.removeItem("key:pink");           // count: pink=0
-
-// Check if purple keys remain
-boolean hasPurple = inventory.hasItem("key:purple"); // true
+// Potion (with `auto-consume` false)
+inventory.addItems("potion:speed", 2); // count: speed=2
+inventory.useItem("potion:speed");     // applies effect from config on use; count: speed=1
 
 ```
 
