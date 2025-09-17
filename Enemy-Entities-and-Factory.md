@@ -107,12 +107,34 @@ Explosives are created via `ProjectileFactory` and `ExplosionFactory`.
 
 See also: [[Activation | Enemy Drone Activation System]], [[ Patrols | Enemy Patrol System ]], Bombing System (Projectiles + Explosion)
 
+## Self-Destruction Drone variant
+The Self-Destruction Drone is a fast, detonating enemy that relentlessly chases its target and explodes on contact or when triggered. it focuses entirely on closing the gap with the player, rather than on ranged attacks.
+
+```
+Entity SelfDestructDrone = EnemyFactory.createSelfDestructDrone(target,spawnPos)
+```
+### Core Components and Tasks
+* `SpawnPositionComponent`: Stores spawn position data for respawn.
+* `SelfDestructComponent`: Handles tracking the target, explosion triggering, and entity cleanup on detonation.
+* `ChaseTask(target,10f,2f)`: AI task that continuously moves the drone towards the target until explosion
+* `CombatStatsComponent(config.health, config.baseAttack)`: Stores health and attack values, allowing the drone to take and deal damage before Detonation
+* `AnimationRenderComponent`: Provides `float`, `angry-float`, and `bomb_effect` animations for idle, chase, and explosion states.
+* `DroneAnimationController` : Switches animation based on current state(idle,chasing,exploding).
+
+### Expected Behaviour
+1. Spawn: Drone is created at `spawnPos`(if provided) with `float` animation.
+2. Chase Activation: if `target` is not null, `SelfDestructComponent` is attached and `ChaseTask` is added and immediately activated. The drone begins moving toward the target at max speed.
+3. Pursuit: Drone keeps moving until it reaches the target or is destroyed. Animation switches to angry_float for aggressive feedback.
+4. Detonation: Triggered by proximity, damage, death, or a manual 'explode' event.Plays `bomb_effect` animation before removing the entity and applying area damage.
+5. Removal: The Drone is destroyed from the world after detonation.
+6. Unlike other drone variants, the SelfDestructDrone does not reset or return to spawn. Once activated, it either explodes or is destroyed.
+7. Loop: Spawn -> chase -> Explosion -> Remove. 
+
 ## Extensibility
 * Add a new enemy type by extending `EnemyConfigs` and implementing a new `EnemyFactory.createX()` method
 * Reuse `createBaseEnemy()` to get an enemy entity with core components
 * Attach new components and/or AI tasks via the `AITaskComponent`
 * Leverage the existing event system
-
 
 ## Example Usages
 In Game Areas (e.g. `ForestGameArea.java`):
