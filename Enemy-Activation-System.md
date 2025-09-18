@@ -116,6 +116,8 @@ Flow Summary:
 * Animations: Enemies fire `patrolStart`, `chaseStart`, `cooldownStart` and `teleportStart` for VFX/animation
 
 ## Sequence Diagram
+
+The following diagram provides a high level overview of enemy behaviour after activation:
  
 <img width="1069" height="1433" alt="activation" src="https://github.com/user-attachments/assets/e0c9fb47-81c1-43b7-892f-b44ffb34d060" />
 
