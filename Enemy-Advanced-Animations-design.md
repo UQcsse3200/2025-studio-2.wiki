@@ -14,12 +14,15 @@ All enemies share a common
 ![teleBomber](https://github.com/user-attachments/assets/b190355f-aaf1-44aa-b083-5e01bf2c1658)
 
 **Bomber:**
+
 ![bomber](https://github.com/user-attachments/assets/85c31cdc-fb59-47e7-b302-c674e5850149)
 
 **Bomber chase:**
+
 ![bscan](https://github.com/user-attachments/assets/b235bae2-5729-4c56-a0ab-78112b79dd56)
 
 **self explosion/destruction**
+
 ![drone_explosion](https://github.com/user-attachments/assets/5d73f1de-83c3-4898-bb41-a6a9372753a9)
 
 ## Furture design
