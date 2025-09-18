@@ -5,6 +5,7 @@ Goal: floor switches that trigger when boxes are on them. Players/NPCs don’t a
 Overview 
 
 •Two variants:
+
 •Standard Plate – triggers on player or any collider (used for doors).
 •Box-Only Plate – only movable boxes activate it (blue box). Player is ignored.
 •Emits a plateToggled event (boolean pressed) you can wire to doors, platforms, or puzzles.
