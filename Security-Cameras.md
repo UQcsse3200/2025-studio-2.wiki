@@ -16,6 +16,7 @@ Once the target entity enters the light cone and is detected, the light will tur
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant gloop as GameLoop
     participant pan as PanningTaskComponent
     participant lens as Lens (Entity)
@@ -123,6 +124,7 @@ This example would setup and register a new security camera with id `"test"` whi
 
 ```mermaid
 sequenceDiagram
+    autonumber
     participant GameArea
     participant factory as SecurityCameraFactory
     participant services as ServiceLocator
