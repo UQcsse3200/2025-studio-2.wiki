@@ -28,6 +28,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Pause Menu](Pause-Menu)
     * [[PixelPerfectPlacer | PixelPerfectPlacer]]
       * [[PixelPerfectPlacer Test Plan | PixelPerfectPlacer Test Plan]]
+  * [Parallax Background] (Parallax-Background) 
 * [Animations](Animations): Adding animations to entities.
 * Audio
   * [Playing Audio](Playing-Audio): Playing audio
