@@ -1,5 +1,5 @@
-The patrol system lets an entity move along a defined set of waypoints on the map.
-It consists of two key parts:
+Patrolling drones move along a defined set of waypoints on the map.
+This behaviour is implemented with two key components:
 * `PatrolRouteComponent`: stores the waypoints
 * `PatrolTask`: makes the entity walk those waypoints, pausing between each
 
