@@ -24,27 +24,20 @@ Place these under `source/core/assets/inventory-screen/`:
 ## InventoryTab — Layout & Sizing
 **File:** `ui/inventoryscreen/InventoryTab.java`
 
-The Inventory tab uses a `Stack` to layer a background image and an overlay `Table` containing the slot grid.
+The Inventory tab uses a `PixelPerfectPlacer` to layer a background image and an overlay `Table` containing the slot grid.
 
-- **Canvas size**: `canvasH = screenH * 2/3`; `canvasW = canvasH * BASE_ASPECT`.
-- **Art base size**: constants `BASE_W = 770`, `BASE_H = 768` are used to keep aspect consistent.
-- **Grid rect** (as percentages of the background):
-  - `GRID_X_PCT = 0.415` (left)
-  - `GRID_Y_PCT = 0.182` (bottom)
-  - `GRID_W_PCT = 0.508` (width)
-  - `GRID_H_PCT = 0.62` (height)
-- **Grid nudge** (offset the grid a little bit to correct position) (scaled to canvas):
-  - `GRID_OFFSET_X_BASE = -18f` (slightly left)
-  - `GRID_OFFSET_Y_BASE = -30f` (slightly down)
-- **Grid**: 4 rows × 4 cols, padding scales with canvas height: `pad = GRID_PAD_BASE * (canvasH/BASE_H)`.
+- **Canvas size**: `canvasH = screenH * 2/3`; `canvasW = canvasH * BASE_ASPECT`. The canvas is centered on the screen.
+- **Grid Placement**: The grid is positioned over the background using: `GRID_PX = new Rect(371, 247, 586, 661);`
+- **Grid**: 4 rows × 4 cols with `10f` padding between slots.
+- **Close & Tab Buttons**: Transparent buttons are placed over the background to handle closing the UI and switching between tabs.
 
 **Population rule:**
-- Pull `InventoryComponent` from the **player entity**.
-- `filled = min(inv.getTotalItemCount(), 16)`.
-- First `filled` cells → **blank Container** (standing in for items with no icon yet).
-- Remaining cells → **`empty_item.png`** `Image`.
+- The grid is populated based on list of items from the player's `InventoryComponent`.
+- **Filled slots** are rendered as a `Stack` containing an `item-slot.png` border and an icon for the item.
+- **Empty slots** are rendered as an `Image` using `empty-item.png`.
+- **Selection Highlight**: When keyboard navigation is active, a yellow border is rendered on top of the currently selected slot (filled or empty) to indicate selection.
 
-> When item icons are implemented, replace the blank container with an `Image` using the item’s icon.
+> The `InventoryTab` now has `getItemAt(index)` and `getItemDescriptionAt(index)` to support the `InventoryNavigationComponent` for tooltips and selection logic.
 
 ---
 
@@ -89,34 +82,12 @@ Switching tabs updates `tabContent` accordingly.
 
 ---
 
-## UpgradesTab & MapTab — Minimal templates
-These tabs currently display only their background art at the same canvas size rule as Inventory. Example (pseudo):
-```java
-public class UpgradesTab implements InventoryTabInterface {
-    private final Texture bgTex = new Texture(Gdx.files.internal("inventory-screen/upgrades-selected.png"));
+## UpgradesTab, ObjectivesTab & SettingsTab
+These tabs follow a similar structure, using `PixelPerfectPlacer` to align their UI elements with.
 
-    // base dimensions of upgrades-selected.png
-    private static final float BASE_W = 770f;
-    private static final float BASE_H = 768f;
-    private static final float BASE_ASPECT = BASE_W / BASE_H;
-
-    @Override
-    public Actor build(Skin skin) {
-        float screenH = Gdx.graphics.getHeight();
-        float canvasH = screenH * (2f / 3f);
-        float canvasW = canvasH * BASE_ASPECT;
-
-        Image bg = new Image(new TextureRegionDrawable(new TextureRegion(bgTex)));
-        bg.setScaling(Scaling.stretch);
-        bg.setSize(canvasW, canvasH);
-
-        Container<Image> centered = new Container<>(bg);
-        centered.size(canvasW, canvasH);
-        centered.align(Align.center);
-        return centered;
-    }
-}
-```
+- **UpgradesTab**: Displays the player sprite and underlays equipped items like the jetpack or glider.
+- **ObjectivesTab**: Renders a list of collected objective instances.
+- **SettingsTab**: Provides in-game settings for volume and key rebinding.
 
 > Keep the same sizing/centering policy so all tabs align perfectly when switching.
 
