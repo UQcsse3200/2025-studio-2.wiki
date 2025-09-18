@@ -43,7 +43,6 @@ This component simply allows a given ladder entity to be identified as a ladder 
 ---
 
 ## Extensibility Tests (Future Work)  
-- **Movement logic**: Add tests to confirm that the player moves up and down ladder when told to.  
 - **Variants**: Future ladder variants (broken ladders, button spawned ladders) can reuse this plan with variants specific tests included.  
 
 ---
