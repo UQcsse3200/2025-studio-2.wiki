@@ -31,6 +31,28 @@ This is what asset loading and unloading would look like for a screen which star
 <img src="https://github.com/UQdeco2800/game-engine/blob/e4d8a0a4a92da42d1583efae8810bb17e3b75a1c/assets/wiki/game%20area%20resources.PNG" width="800">
 </p>
 
+## Standardisation
+
+As all game areas will have very similar creation procedures, with the main exception being which entities are spawned in, the following functions are implemented within the `GameArea` class itself instead of having a unique implementation for each of its children:
+
+`public void create()`
+`public void createWithPlayer(Entity oldPlayer)`
+`public void reset()`
+
+### Level creation:
+
+The process for creating the level is standardized across all children of `GameArea`:
+
+1. Create Physics engine
+2. Load assets
+3. Load prerequisite components (e.g. terrain, UI)
+4. Spawn player
+5. Save player's default component states (i.e. checkpoint)
+6. Spawn all other entities
+
+Notably, spawning the player is separated from spawning other entities, as `spawnPlayer()` method is overloaded to have two separate versions.
+Spawning in all other entities is done last as some entities such as enemies may require a player target to have been initialized.
+
 # Usage
 
 ## Initialising and Moving Between Game Areas
