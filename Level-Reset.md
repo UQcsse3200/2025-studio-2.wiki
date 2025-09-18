@@ -17,7 +17,8 @@ Whenever a new level is created, there are five main steps to it:
 2. Load assets
 3. Load prerequisite components (e.g. terrain, UI)
 4. Spawn player
-5. Spawn all other entities
+5. Save player's default component states (i.e. checkpoint)
+6. Spawn all other entities
 
 Notably, spawning the player is separated from spawning other entities, as `spawnPlayer()` method is overloaded to have two separate versions.
 Spawning in all other entities is done last as some entities such as enemies may require a player target to have been initialized.
