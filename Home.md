@@ -124,7 +124,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 * Test Plans
     * [[Drone Entities Test Plan | Drone Entities Test Plan]]
-    * [[Drone Patrol Test Plan | Drone Patrol Test Plan]]
+    * [[Enemy AI Behaviour Test Plan | Enemy AI Behaviour Test Plan]]
     * [[Projectiles Explosions Test Plan | Projectiles and Explosions Test Plan]]
 ## Cutscenes
 * [[Writing script files | Cutscene Scripts]]
