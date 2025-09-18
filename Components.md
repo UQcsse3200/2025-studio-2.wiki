@@ -20,7 +20,7 @@ The constructor will be called when you create the component to add it to an ent
 Basically: Only setting constructor parameters and some basic initialisation should be done in the constructor. Everything else, including calls to `getComponent()`, should wait until the `create()` call. If the order that you add components to an entity matters, you've done it wrong.
 
 ## Copy constructors
-Some components such as player health or inventory should be passed between different areas. As the player entities in these areas are different, the old player's components get disposed of upon level switch. These components implement a copy constructor, making an identical copy of the component to pass to the new player in order to avoid disposal.
+Some components such as player health or inventory should be passed between different areas. As the player entities in these areas are different, the old player's components get disposed of upon level switch. These components implement a copy constructor, making an identical copy of the component to pass to the new player instead of being passed by reference in order to avoid disposal.
 
 ## Disabling/Enabling Components
 When an entity is disabled, its components are not updated. However, components can be independently enabled/disabled as well. By disabling one or more components while keeping the entity enabled, we can modify that entity's behaviour during gameplay.
