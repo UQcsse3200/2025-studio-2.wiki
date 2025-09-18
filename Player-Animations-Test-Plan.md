@@ -33,3 +33,6 @@ Tested in both `testAnimateDashRight` and `testAnimateDashLeft` which dash to th
 
 `animateHurt`
 Tested in both `testAnimateHurtRight` and `testAnimateHurtLeft` which triggers the hurt event while the player is facing right and left, respectively, and then verifies that the correct hurt animation was played.
+
+`setAnimation`
+Tested in `testSetAnimation` where each animation is passed into the method and then it is verified whether the method correctly played the animation.
