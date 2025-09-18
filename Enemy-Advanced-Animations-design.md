@@ -9,8 +9,11 @@ All enemies share a common
 
 **teleport:**
 * base drone teleport:
+
 ![teleBase](https://github.com/user-attachments/assets/264cd2bd-8066-4eff-9502-ec1bbc399d22)
+
 * Bomber teleport:
+
 ![teleBomber](https://github.com/user-attachments/assets/b190355f-aaf1-44aa-b083-5e01bf2c1658)
 
 **Bomber:**
