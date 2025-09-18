@@ -72,6 +72,9 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Platform Test Plans](Platform-Test-Plans) 
     - Moving Platform 
     - Button Triggered Platform
+
+* [Floors](Floor-System)
+
 ## Walls:
 * Entities and Components
   * [Walls](Walls) 
