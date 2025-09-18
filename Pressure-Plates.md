@@ -121,9 +121,9 @@ Future Enhancements
 
 Related Links
 •Commits (feature branch)
-•https://github.com/UQcsse3200/2025-studio-2/commit/cdef9dd
-•https://github.com/UQcsse3200/2025-studio-2/commit/9cc01d0
-•https://github.com/UQcsse3200/2025-studio-2/commit/a5d1597
-•https://github.com/UQcsse3200/2025-studio-2/commit/bde0a42
-•Branch history
+•https://github.com/UQcsse3200/2025-studio-2/commit/cdef9dd 
+•https://github.com/UQcsse3200/2025-studio-2/commit/9cc01d0 
+•https://github.com/UQcsse3200/2025-studio-2/commit/a5d1597 
+•https://github.com/UQcsse3200/2025-studio-2/commit/bde0a42 
+•Branch history 
 •https://github.com/UQcsse3200/2025-studio-2/commits/feat/box-pressure-plate/
