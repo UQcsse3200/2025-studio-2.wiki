@@ -24,3 +24,6 @@ Some components such as player health or inventory should be passed between diff
 
 ## Disabling/Enabling Components
 When an entity is disabled, its components are not updated. However, components can be independently enabled/disabled as well. By disabling one or more components while keeping the entity enabled, we can modify that entity's behaviour during gameplay.
+
+## Further reading
+[Copy constructors](https://en.wikipedia.org/wiki/Copy_constructor_(C%2B%2B))
