@@ -36,6 +36,6 @@ public class CollectablesConfig {
 
 - [Collectables](Collectables)
 - [Inventory](Inventory)
-- [Collectables Config](Collectables-Config)
+
 
 
