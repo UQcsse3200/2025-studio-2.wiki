@@ -1,7 +1,10 @@
 
 The enemy activation system determines how AI-controlled enemies transition from idle or patrol behaviour to actively chasing a player based on external triggers, and then return to their original state. Instead of tying detection to the enemy itself, detections happen in security systems (e.g. security cameras and cone lights), which emit events that are relayed via an `ActivationComponent`.
 
-For chase movement and end conditions, see the Chase System page.
+For more information on individual AI tasks, see the following pages:
+* [[Patrol | Enemy Patrol Behaviour]]
+* [[Chase | Enemy Chase Behaviour]]
+* [[Cooldown | Enemy Cooldown Behaviour]]
 
 ## Overview
 * Activation is event-driven, meaning enemy behaviours are enabled or disabled in response to security system detections. This is a new change that overrides the original proximity-driven chase behaviour.
@@ -72,21 +75,6 @@ Note that priorities are owner by each task.
     * The active priority is lower than active chase but higher than patrol.
 * **Patrol:** `getPriority()` = **1**.
     * This is the fallback/default task for patrolling enemies.
-
-### ChaseTask
-This task governs enemy pursuit behaviour with proximity and LOS end conditions.
-
-See Chase System for more details.
-
-### CooldownTask
-Handles returning enemies to idle or patrol state after a cooldown period when a chase ends. Ensures enemies reset to a known state.
-
-See Cooldown System for more details.
-
-### PatrolTask
-This is the baseline behaviour for patrolling enemies. They move between predefined waypoints until activated.
-
-See Patrol System for more details.
 
 ## Behaviour Flow
 1. Enemy idle/patrols via tasks like `PatrolTask` with low priority
