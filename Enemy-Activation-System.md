@@ -117,7 +117,9 @@ Flow Summary:
 
 ## Sequence Diagram
 
-The following diagram provides a high level overview of enemy behaviour after activation:
+The following diagram provides a high level overview of enemy behaviour after activation.
+
+**Note:** For now, this details the case where the enemy is not reactivated after chase ends so it proceeds with cooldown then patrol.
  
 <img width="1069" height="1433" alt="activation" src="https://github.com/user-attachments/assets/e0c9fb47-81c1-43b7-892f-b44ffb34d060" />
 
