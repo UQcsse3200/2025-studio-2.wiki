@@ -108,6 +108,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 ## Enemies
 * [[Enemy Entities | Enemy Entities and Factory]]
+* [Enemy Advanced Animations design](https://github.com/UQcsse3200/2025-studio-2/wiki/Enemy-Advanced-Animations-design)
 * Enemy Movement Behaviour
     * [[Patrols | Enemy Patrol System]]
     * [[Chase | Enemy Chase System]]
