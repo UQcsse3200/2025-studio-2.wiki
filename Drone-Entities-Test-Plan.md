@@ -1,4 +1,4 @@
-To achieve full coverage when testing enemy drone entities, the `EnemyFactory` class and all supporting components must be tested. Specifically, the new components introduced were `SpawnPositionComponent`, `PatrolRouteComponent` and `DroneAnimationController`. This test plan validates the factory wiring and initialisation of all necessary components for drone entities. Behaviour driven by AI tasks (e.g. `PatrolTask`) is covered in [[Drone Patrol Test Plan | Drone Patrol Test Plan]].
+To achieve full coverage when testing enemy drone entities, the `EnemyFactory` class and all supporting components must be tested. Specifically, the new components introduced were `SpawnPositionComponent`, `PatrolRouteComponent` and `DroneAnimationController`. This test plan validates the factory wiring and initialisation of all necessary components for drone entities. Behaviour driven by AI tasks (e.g. `PatrolTask`) is covered in [[Enemy AI Behaviour Test Plan | Enemy AI Behaviour Test Plan]].
 
 ## EnemyFactory Class
 This factory builds the baseline drone, patroller drone and bomber drone by adding necessary components, animations and AI tasks.
