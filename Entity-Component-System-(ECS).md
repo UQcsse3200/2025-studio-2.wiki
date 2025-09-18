@@ -22,15 +22,24 @@ The tree would look like this in the game (green border indicates physics collid
 
 <img src="https://github.com/UQdeco2800/game-engine/blob/main/assets/wiki/tree.PNG" width="200" />
 
+## Component replacement
+Since most entities' creation methods are made to create every single component from the scratch, we are unable to pass through versions of already existing components. However, in some entities where retrieving old components' data is necessary, we can pass a list of components we would like to replace in the new entity using [copy constructors](https://github.com/UQcsse3200/2025-studio-2/wiki/Components#copy-constructors)
+
 ## Example: Player Entity
-A simple player entity might look like:
+A simple player entity with component replacement might look like:
 ```java
-public static Entity createPlayer() {
-  return new Entity()
+public static Entity createPlayer(List<Component> componentList) {
+  Entity player = new Entity()
     .addComponent(new TextureRenderComponent("images/player.png"))
     .addComponent(new PlayerMovementComponent())
     .addComponent(new InventoryComponent())
     .addComponent(new CombatComponent());
+
+  for (Component component : componentList) {
+    player.replaceComponent(component);
+  }
+
+  return player;
 }
 ```
 We can reuse the same texture render component that we used for the tree, but also add player-specific components to control movement, give the player an inventory, and give them combat capabilities (e.g. health and attack damage).
