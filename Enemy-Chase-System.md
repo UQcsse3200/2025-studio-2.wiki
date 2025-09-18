@@ -1,6 +1,6 @@
 # Chase System
 
-The chase system provides reusable event-activated chase behaviour for enemy drones. Enemies will pursue the player once their receive an activation event from a security system (see Activation System).
+The chase system provides reusable event-activated chase behaviour for enemy drones. Enemies will pursue the player once they are activated. See [[Activation | Enemy Drone Activation System]] for more details.
 
 # ChaseTask
 ## Design
