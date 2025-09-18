@@ -71,3 +71,7 @@ forestGameArea.dispose();
 ForestGameArea2 forestGameArea2 = new ForestGameArea2(terrainFactory);
 forestGameArea2.create();
 ```
+
+# UML Diagram:
+
+<img width="840" height="829" alt="image" src="https://github.com/user-attachments/assets/404cc5e9-2fed-47a8-82cd-d59da3f0bee9" />
