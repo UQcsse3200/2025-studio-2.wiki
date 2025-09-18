@@ -47,7 +47,7 @@ Entity baseDrone = EnemyFactory.createDrone(target, spawnPos, securityLight);
     * Idle -> Chase -> Cooldown -> Idle
     * Chase can pre-empt  cooldown if target is detected again during reset
 
-More details: [[Activation | Enemy Drone Activation System]]
+More details: [[Activation | Enemy Activation System]]
 
 ## Patrolling Drone Variant
 The patrolling drone extends the base drone by adding waypoint-based movement. It reuses the same activation, chase and cooldown logic, but inserts a `PatrolTask` so the drone roams a pre-defined path when not chasing.
@@ -76,7 +76,7 @@ Entity patrolDrone = EnemyFactory.createPatrollingDrone(target, route, securityL
     * Patrol -> Activation -> Chase -> Cooldown -> Patrol
     * If player is detected again during cooldown, chase can pre-empt the reset
 
-More details: [[Activation | Enemy Drone Activation System]], [[ Patrols | Enemy Patrol System ]]
+More details: [[Activation | Enemy Activation System]], [[ Patrols | Enemy Patrol Behaviour ]]
 
 ## Bomber Drone Variant
 The bomber drone is an attack-focused enemy that diverges from the base drone by using bombing AI tasks and custom animations. Instead of a simple chase, it hovers above the player and drops explosives before resetting.
