@@ -83,7 +83,7 @@ All levels extend the `GameArea` base class and follow a similar lifecycle:
 - `core/src/main/java/com/csse3200/game/areas/TemplateGameArea.java`
 - `core/src/main/java/com/csse3200/game/entities/factories/PlatformFactory.java`
 
-## Low Fidelity Levels sketches
+## Low Fidelity Level sketches
 ### Level One Sketch
 ![IMG_3345](https://github.com/user-attachments/assets/f52eb39d-d12c-4a28-ab4c-97521c8d3866)
 ### Level Two Sketch
