@@ -32,4 +32,10 @@ public class CollectablesConfig {
 }
 ```
 
+### See also
+
+- [Collectables](Collectables)
+- [Inventory](Inventory)
+- [Collectables Config](Collectables-Config)
+
 
