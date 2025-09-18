@@ -105,7 +105,7 @@ Entity bomberDrone = EnemyFactory.createBomberDrone(target, spawnPos, securityLi
 
 Explosives are created via `ProjectileFactory` and `ExplosionFactory`. 
 
-See also: [[Activation | Enemy Drone Activation System]], [[ Patrols | Enemy Patrol System ]], Bombing System (Projectiles + Explosion)
+See also: [[Activation | Enemy Activation System]], [[ Patrols | Enemy Patrol System ]], Bombing System (Projectiles + Explosion)
 
 ## Self-Destruction Drone variant
 The Self-Destruction Drone is a fast, detonating enemy that relentlessly chases its target and explodes on contact or when triggered. it focuses entirely on closing the gap with the player, rather than on ranged attacks.
