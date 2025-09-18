@@ -20,6 +20,7 @@ Enemy cooldown behaviour resets enemies cleanly after a chase. The `CooldownTask
 ## Public Methods
 ```
 new CooldownTask(float waitTime)
+new CooldownTask(float waitTime, String teleportEvent)
 void activate()
 void deactivate()
 boolean isWaiting()
