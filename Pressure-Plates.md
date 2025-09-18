@@ -3,11 +3,11 @@ Pressure Plates
 Goal: floor switches that trigger when boxes are on them. Players/NPCs don’t activate the box-only plate.
 
 Overview
-	•	Two variants:
-	•	Standard Plate – triggers on player or any collider (used for doors).
-	•	Box-Only Plate – only movable boxes activate it (blue box). Player is ignored.
-	•	Emits a plateToggled event (boolean pressed) you can wire to doors, platforms, or puzzles.
-	•	Visuals swap between unpressed and pressed sprites.
+•Two variants:
+•Standard Plate – triggers on player or any collider (used for doors).
+•Box-Only Plate – only movable boxes activate it (blue box). Player is ignored.
+•Emits a plateToggled event (boolean pressed) you can wire to doors, platforms, or puzzles.
+•Visuals swap between unpressed and pressed sprites.
 
 In-game Locations
 	•	Forest demo area:
