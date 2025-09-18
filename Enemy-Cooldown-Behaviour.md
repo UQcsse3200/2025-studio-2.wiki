@@ -28,3 +28,9 @@ boolean isTeleporting()
 
 **Priority:** Returns **5** when active and **-1** when deactivated.
 This makes cooldown preempt lower-priority behaviours only when it is armed (e.g. `PatrolTask`)
+
+## Basic Sequence Diagram for Cooldown
+
+The following diagram provides a high level overview of the cooldown task. For a complete overview of enemy AI behaviour, see the sequence diagram in [[Activation | Enemy Activation System]].
+
+<img width="778" height="1031" alt="cooldown" src="https://github.com/user-attachments/assets/519b1fa3-0f78-474e-a7d1-efd6cb926373" />
