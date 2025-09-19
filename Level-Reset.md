@@ -55,10 +55,3 @@ protected void reset() {
     loadEntities();
 }
 ```
-
-As some of the data such as entities is different from area to area, the following methods are declared abstract and must be implemented in each new area:
-`protected abstract void loadPrerequisites();`
-`protected abstract void loadEntities();`
-`protected abstract Entity spawnPlayer();`
-`protected abstract Entity spawnPlayer(List<Component> componentList);` (Used for level switching)
-`protected abstract void loadAssets();`
