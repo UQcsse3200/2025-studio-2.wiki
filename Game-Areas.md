@@ -35,9 +35,16 @@ This is what asset loading and unloading would look like for a screen which star
 
 As all game areas will have very similar creation procedures, with the main exception being which entities are spawned in, the following functions are implemented within the `GameArea` class itself instead of having a unique implementation for each of its children:
 
-`public void create()`
-`public void createWithPlayer(Entity oldPlayer)`
-`public void reset()`
+- `public void create()`
+- `public void createWithPlayer(Entity oldPlayer)`
+- `public void reset()`
+
+As some of the data such as entities is different from area to area, the following methods are declared abstract and must be implemented in each new area separately:
+- `protected abstract void loadPrerequisites();`
+- `protected abstract void loadEntities();`
+- `protected abstract Entity spawnPlayer();`
+- `protected abstract Entity spawnPlayer(List<Component> componentList);` (Used for level switching)
+- `protected abstract void loadAssets();`
 
 ### Level creation:
 
