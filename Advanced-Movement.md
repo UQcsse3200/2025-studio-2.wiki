@@ -21,7 +21,7 @@ void onLand() {
 ```
 
 ## Sprint
-Sprinting is a toggleable speed boost to the player's walking speed activated by pressing 'V'. It can be activated both when the player is stationary or moving but cannot be activated during crouching. It works by multiplying the player's base walk speed by a factor of tree.
+Sprinting is a toggleable speed boost to the player's walking speed activated by pressing 'V'. It can be activated both when the player is stationary or moving but cannot be activated during crouching. It works by multiplying the player's base walk speed by a factor of three.
 ```
 private static final Vector2 ADRENALINE_SPEED = WALK_SPEED.cpy().scl(3);
 ```
