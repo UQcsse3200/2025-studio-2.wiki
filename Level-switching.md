@@ -30,3 +30,24 @@ switch (levelId) {
 3. If the `newArea` created is no longer null (i.e. a valid level to switch to was found within the switch case statement), the area is created using the `createWithPlayer()` method in order to pass some of the original player's components such as the `InventoryComponent`.
 
 Notably, this is only possible as copy constructors are used for the components we want to pass to the new player and `.dispose()` does not fully delete the entity, instead removing its links to every other class in order to be cleared by the garbage collector.
+
+## Sequence diagram:
+```mermaid
+sequenceDiagram
+    autonumber
+    participant M as MainGameScreen
+    participant O as oldArea
+    participant OS as oldAreaEntities
+    participant N as newArea
+    participant OP as oldPlayer
+    M->>O: run .dispose()
+    O->>OS: for entity in entities:
+    OS->>OS: run entity.dispose()
+    M->>N: Assign new area according to switch case.
+    M->>N: run .createWithPlayer(oldPlayer)
+    N->>N: run .spawnPlayer(oldPlayer)
+    N->>OP: Get old components
+    OP->>N: Return copy of old components
+    N->>N: Create the rest of the level
+    M->>M: Set current gameArea to newArea
+```
