@@ -62,7 +62,7 @@ void crouch() {
 ```
 
 ## Updating Player Speed
-The updateSpeed method under the PlayerActions class is called when player's currentmovement speed needs to be changed. Changes occur based on tracking flags such as `adrenaline` and `crouching` which are updated by their respective methods.
+The updateSpeed method under the PlayerActions class is called when player's current movement speed needs to be changed. Changes occur based on tracking flags such as `adrenaline` and `crouching` which are updated by their respective methods.
 ```
 private void updateSpeed() {
     Body body = physicsComponent.getBody();
