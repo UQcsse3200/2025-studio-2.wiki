@@ -28,3 +28,5 @@ switch (levelId) {
 ```
 
 3. If the `newArea` created is no longer null (i.e. a valid level to switch to was found within the switch case statement), the area is created using the `createWithPlayer()` method in order to pass some of the original player's components such as the `InventoryComponent`.
+
+Notably, this is only possible as copy constructors are used for the components we want to pass to the new player and `.dispose()` does not fully delete the entity, instead removing its links to every other class in order to be cleared by the garbage collector.
