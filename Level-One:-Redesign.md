@@ -14,6 +14,36 @@ Brightness and contrast altered in image to increase object visibility
 
 ## Ladders
 [coming soon...]
+Existing ladder code that spawns two stationary ladders in Level one
+```java
+    private void spawnLadder() {
+        //builds ladder up 1 segment at a time to the specified height starting at the given x/y position
+        int x = 52;
+        int y = 4;
+        int height = 18;
+        for (int i = 0; i < height; i++) {
+            GridPoint2 ladderPos = new GridPoint2(x, (y + i));
+            Entity ladder = LadderFactory.createStaticLadder();
+            ladder.setScale(1f, 1);
+            spawnEntityAt(ladder, ladderPos, false, false);
+        }
+
+        GridPoint2 basePos = new GridPoint2(59, 35);
+        Entity base = LadderFactory.createLadderBase();
+        base.setScale(1f, 1);
+        spawnEntityAt(base, basePos, false, false);
+
+        x = 59;
+        y = 36;
+        height = 16;
+        for (int i = 0; i < height; i++) {
+            GridPoint2 ladderPos = new GridPoint2(x, (y + i));
+            Entity ladder = LadderFactory.createStaticLadder();
+            ladder.setScale(1f, 1);
+            spawnEntityAt(ladder, ladderPos, false, false);
+        }
+    }
+```
 
 ## Platforms
 [coming soon...]
