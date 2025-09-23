@@ -6,8 +6,8 @@ As the first level of the game, Level One: The Depths introduces players to core
 Early playtests during the first two sprints showed that players could quickly traverse the level, triggering the key and reaching the exit while bypassing side areas and interactive objects. To encourage exploration and ensure players engagement with all content, the level layout was adjusted through smaller, targeted changes.  These adjustments preserved the original look and design of the level, moderated player movement to the appropriate difficulty, and prevented skipping content - while still allowing speedrunners to enjoy the level. 
 
 ## Redesign Plan
-<img width="1629" height="991" alt="image" src="https://github.com/user-attachments/assets/1e035339-1c79-48bd-8c54-eeb0e3090b50" />
-_Brightness and contrast altered in image to increase object visibility_
+<img width="1629" height="991" alt="image" src="https://github.com/user-attachments/assets/1e035339-1c79-48bd-8c54-eeb0e3090b50" />  
+Brightness and contrast altered in image to increase object visibility
 
 ## Character movement
 [coming soon...]
