@@ -29,6 +29,8 @@ First playable level of the game, introducing core traversal mechanics and hazar
 - Colliders: `PhysicsLayer.OBSTACLE`.
 - Textures: `images/platform.png` (tiled).
 
+### [Level One: Redesign](https://github.com/UQcsse3200/2025-studio-2/wiki/Level-One%3A-Redesign)
+
 ---
 
 ## Level Two
