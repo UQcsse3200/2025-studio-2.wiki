@@ -29,8 +29,6 @@ First playable level of the game, introducing core traversal mechanics and hazar
 - Colliders: `PhysicsLayer.OBSTACLE`.
 - Textures: `images/platform.png` (tiled).
 
-[Level One: Redesign](Level One: Redesign)
-
 ---
 
 ## Level Two
