@@ -45,6 +45,18 @@ Existing ladder code that spawns two stationary ladders in Level one
     }
 ```
 
+The above code was updated to only spawn the upper part of a ladder at the start of a level or when a level resets. 
+Buttons that activate the ladder extensions were also added to the map.
+
+When an event occurs (independent to each ladder, such as a button press), the bottom part of a ladder then appears, rung by rung in a downwards direction to mimic the extending of a fire escape ladder to the ground.  This then allows the player to traverse up the ladder.  
+The delay in displaying individual rungs was achieved by using the libGDX Timer methods to display each rung in a descending y position half a second after the previous rung. 
+
+[Insert code here!]
+
+This forces the player to visit the outer right side of the map to press the ladder buttons before moving upwards. 
+
+The KeyboardPlayerInputComponent also had to be amended to recognise all ladders in the game after the extensions had spawned, and only allow the player to climb a ladder extension after it had extended, and not while it was not visible.  (Preventing the player from climbing in thin air to reach the upper part of the ladder.)
+
 ## Platforms
 [coming soon...]
 
