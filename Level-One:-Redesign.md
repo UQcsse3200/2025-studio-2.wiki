@@ -58,7 +58,6 @@ This forces the player to visit the outer right side of the map to press the lad
 The `KeyboardPlayerInputComponent` was also updated to register all new ladders in the game after each extension had spawned, and only allow the player to climb a ladder extension after it had extended, and not while it was not visible.  (Preventing the player from climbing in thin air to reach the upper part of the ladder.)
 
 This only required a minor changes to a couple of lines of code in the keyDown() and keyUp() methods, forcing this part of the code to call the `findLadders()` method, instead of changing the current `this.ladders` instance, before implementing the logic. 
-```
 
 
 ## Platforms
