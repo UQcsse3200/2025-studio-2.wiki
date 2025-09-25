@@ -48,6 +48,32 @@ When the death screen is dismissed:
 
 **Integration:** The death screen is automatically added to game area UI and triggers on player death events.
 
+## Death Prompts Messages
+
+Death prompts are loaded from `deathscreen-prompts.txt` and stored in a `HashMap` categorized by "death cause" (`TrapComponent`, `DeathZoneComponent`, `BombComponent`, `AutonomousBoxComponent`, `Drone`).
+ This allows for **cause based death messages** for the player. Prompts are randomly selected from the matching category's list.
+
+- **Fallback Behavior**: If no specific cause is matched (or with random 10% chance), a default prompt category will be used.
+
+### File Format
+The prompts file uses a simple format where lines ending in `:` define categories, and subsequent lines are prompts for that category.
+Empty lines or lines starting with `#` are ignored.
+
+Example Syntax
+```ruby
+# By default, the death cause if default
+Death by unknown
+
+TrapComponent:
+# These are added to TrapComponent Prompts list
+Gettrapped!
+Another Death by a stationary object.
+
+# This sets the current category to default
+:
+Another Default prompt
+```
+
 ## See Also
 
 - [UI](UI.md) - UI system overview.
