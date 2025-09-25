@@ -5,7 +5,7 @@
 Currently, the level should only be reset under two conditions:
 
 1. The user has manually reset the level via keyboard input
-2. Player is dead (health == 0)
+2. Player is dead (health <= 0)
 
 ## Reset process
 
