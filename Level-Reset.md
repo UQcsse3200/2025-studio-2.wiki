@@ -19,6 +19,7 @@ Whenever a new level is created, there are five main steps to it:
 4. Spawn player
 5. Save player's default component states (i.e. checkpoint)
 6. Spawn all other entities
+7. Spawn death markers at previous death locations of the player.
 
 Notably, spawning the player is separated from spawning other entities, as `spawnPlayer()` method is overloaded to have two separate versions.
 Spawning in all other entities is done last as some entities such as enemies may require a player target to have been initialized.
@@ -51,6 +52,7 @@ protected void reset() {
     // the start of the level. Copies are used in order to not lose the original components when
     // the original player is disposed.
     player = spawnPlayer(getComponents());
+    spawnDeathMarkers();
 
     loadEntities();
 }
