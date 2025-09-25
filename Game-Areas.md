@@ -82,8 +82,9 @@ forestGameArea2.create();
 ## Death Markers
 Game areas track player death locations for displaying a marker:
 - Use `recordDeathLocation(Vector2 location)` to log death location.
+
 In `reset()` after all other entities are loaded, `spawnDeathMarkers()` is called which iterates through the stored locations and creates a small, non-interactive entity for the player death location.
-The markers are automatically drawn on reset.
+The markers are drawn automatically.
 
 # UML Diagram:
 
