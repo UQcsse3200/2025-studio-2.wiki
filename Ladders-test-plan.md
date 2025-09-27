@@ -46,3 +46,26 @@ This component simply allows a given ladder entity to be identified as a ladder 
 - **Variants**: Future ladder variants (broken ladders, button spawned ladders) can reuse this plan with variants specific tests included.  
 
 ---
+
+## KeyboardPlayerInputComponent
+
+This class has an existing `inFrontOfLadder()` method that checks whether the player is positioned in front of a ladder, in order to remove gravity and allow the player to climb the ladder.  This method was refactored to fix two bugs where: 
+* the player and ladder positions were not lining up on the horizontal axis, causing the player to be able to climb the ladder whilst standing off to the right side; and
+* not recognising that the player was standing in front of the ladder against after walking a short distance away and then returning. 
+
+JUnit tests were not already in place for this method, so new junit tests will observe the following:
+
+### inFrontOfLadder_alignedPlayerWithLadderBoundary()
+When a player positioned at the horizontal centre of a ladder, with player top and bottom fully inside the ladder vertical bounds, it is observed that `inFrontOfLadder()` returns true, `onLadder` is set to true and `gravityForPlayerOff()` event is on.
+
+### `inFrontOfLadder_outOfHorizontalRange()`
+When a player is positioned to the left of the ladder by more than the allowed margin, the `inFrontOfLadder()` method returns false, `onLadder` is false and gravity remains enabled.
+
+### `inFrontOfLadder_outOfVerticalRange()`
+When a player is positioned above the top of the ladder, the `inFrontOfLadder()` method returns false and no ladder state is entered.
+
+### `inFrontOfLadder_multipleLadders()`
+When two ladders are created, one out of range and one within the player's range. Observe that inFrontOfLadder() returns true and gravity is disabled, confirming detection works when multiple ladders are present. 
+
+### `inFrontOfLadder()_noLadders()`
+When `inFrontOfLadder()` is called with an empty array, the return value is false and `onLadder` is not set.
