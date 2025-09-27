@@ -53,19 +53,21 @@ This class has an existing `inFrontOfLadder()` method that checks whether the pl
 * the player and ladder positions were not lining up on the horizontal axis, causing the player to be able to climb the ladder whilst standing off to the right side; and
 * not recognising that the player was standing in front of the ladder against after walking a short distance away and then returning. 
 
-JUnit tests were not already in place for this method, so new junit tests will observe the following:
+Since `inFrontOfLadder()` is a private helper method, JUnit tests were not already in place.  Testing required using reflection to access the private method without changing this method's access modifiers.  The player and ladder entities were created with specific positions.  
 
-### inFrontOfLadder_alignedPlayerWithLadderBoundary()
-When a player positioned at the horizontal centre of a ladder, with player top and bottom fully inside the ladder vertical bounds, it is observed that `inFrontOfLadder()` returns true, `onLadder` is set to true and `gravityForPlayerOff()` event is on.
+Simulating key inputs was not required because the tests directly check the logic for ladder detection rather than input handling. 
 
-### `inFrontOfLadder_outOfHorizontalRange()`
-When a player is positioned to the left of the ladder by more than the allowed margin, the `inFrontOfLadder()` method returns false, `onLadder` is false and gravity remains enabled.
+### testInFrontOfLadder()  
+Player is horizontally centred on the ladder within its top and bottom boundaries.  Observe `inFrontOfLadder()` returns true and `onLadder` is set to true. 
 
-### `inFrontOfLadder_outOfVerticalRange()`
-When a player is positioned above the top of the ladder, the `inFrontOfLadder()` method returns false and no ladder state is entered.
+### `testNotInFrontOfLadder_HorizontalError()`
+Player is positioned away from the ladder horizontally.  Observe `inFrontOfLadder()` returns false and `onLadder` is false.
 
-### `inFrontOfLadder_multipleLadders()`
-When two ladders are created, one out of range and one within the player's range. Observe that inFrontOfLadder() returns true and gravity is disabled, confirming detection works when multiple ladders are present. 
+### `testNotInFrontOfLadder_VerticalError()`
+Player is above the ladder vertically.  Observe `inFrontOfLadder()` returns false and `onLadder` is false. 
 
-### `inFrontOfLadder()_noLadders()`
-When `inFrontOfLadder()` is called with an empty array, the return value is false and `onLadder` is not set.
+### `testMultipleLadders()`
+Two ladders are created, one out of range and one within the player's range. Observe that `inFrontOfLadder()` returns true and `onLadder` is true. 
+
+### `testNoLadders()`
+When no ladders are present, observe `inFrontOfLadder()` returns false and `onLadder` is false. 
