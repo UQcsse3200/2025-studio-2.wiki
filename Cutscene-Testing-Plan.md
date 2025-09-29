@@ -65,11 +65,11 @@ In both components, we aim to test for desired functionality and proper handling
   * **Expected Outcome**: A new asset was added to the resource service following `create()`. Also, the `Stack` object was added to the stage.
 
 * `buttonClickProgressesCutscene`
-  * **Purpose:**: Clicking the next button on the UI for the first time loads the next text box.
-  * **Method:**: Invoke `create()`. Verify the `Stack` was added to the stage, and then fire the "ChangeListener" event on the button to simulate a button click.
+  * **Purpose**: Clicking the next button on the UI for the first time loads the next text box.
+  * **Method**: Invoke `create()`. Verify the `Stack` was added to the stage, and then fire the "ChangeListener" event on the button to simulate a button click.
   * **Expected Outcome**: After clicking the button, a new image should be loaded into the resource service.
 
 * `buttonClickFinishesCutscene`
-  * **Purpose:**: Clicking the next button on the UI for the final text box fires the event signalling the cutscene ended.
-  * **Method:**: Invoke `create()`. Verify the `Stack` was added to the stage, and then fire the "ChangeListener" event on the button on each text box.
+  * **Purpose**: Clicking the next button on the UI for the final text box fires the event signalling the cutscene ended.
+  * **Method**: Invoke `create()`. Verify the `Stack` was added to the stage, and then fire the "ChangeListener" event on the button on each text box.
   * **Expected Outcome**: After clicking the button for the final time, the "cutsceneFinished" event should fire.
