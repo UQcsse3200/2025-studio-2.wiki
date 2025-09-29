@@ -144,3 +144,13 @@ You can use the navigation bar on the right to find the page you're looking for.
 * Test Plans
     * [DeathZone Test Plan](Death-Zone-Test-Plan)
     * [Ladders test plan](https://github.com/UQcsse3200/2025-studio-2/wiki/Ladders-test-plan)
+
+## Codex System
+* [[Writing Codex Entries | Writing Codex Entries]]
+* Entities
+    * [[Codex Terminal Entity | Codex Terminal Entity]]
+* Components
+    * [[Codex Terminal Component | Codex Terminal Component]]
+    * [[Codex Tab Component | Codex Tab Component]]
+* [[Codex System Testing Plan | Codex System Testing Plan]]
+* [[Codex System UML Diagram | Codex System UML Diagram]]
