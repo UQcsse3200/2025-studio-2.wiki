@@ -148,7 +148,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 ## Codex System
 * [[Writing Codex Entries | Writing Codex Entries]]
 * Services
-    * [[Codex Service || Codex Service]]
+    * [[Codex Service | Codex Service]]
 * Entities
     * [[Codex Terminal Entity | Codex Terminal Entity]]
 * Components
