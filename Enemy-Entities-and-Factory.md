@@ -154,3 +154,26 @@ spawnEntityAt(patrolDrone, new GridPoint2(4, 11), false, false);
 Entity bomberDrone = EnemyFactory.createBomberDrone(player, p(3, 11), securityLight);
 spawnEntityAt(bomberDrone, new GridPoint(3, 11), true, true);
 ```
+
+## Boss Enemy (WIP)
+The Boss drone is a unique enemy used only in the final chase-style boss level. It functions as a moving left boundary that advances with the camera. Contact with the boss results in immediate player death.
+This variant does not use `createBaseEnemy` due to its atypical, camera-anchored behaviour.
+
+### Factory Usage
+```
+Entity boss = EnemyFactory.createBossEnemy(player, spawnPos);
+```
+Note: Initial implementation uses placeholder visuals (drone atlas) for rendering in the game area.
+
+### Current Behaviour (in development)
+* **Visuals:** Reuses `images/drone.atlas`, scaled up to be clearly distinguished from other drone variants.
+* **Physics:** Kinematic body, zero gravity. No movement component since position will be driven by camera-anchoring.
+* **Combat:** High health, kill-on-contact to be added.
+* **AI:** Empty `AITaskComponent` for future behaviours (e.g. spawns, lasers).
+
+### Planned
+* **Camera anchoring:** Boss tracks camera's left edge.
+* **Kill-on-contact:** Collision with boss will result in immediate player death (death screen & level restart).
+* **Attacks:** Laser shower triggers, ranged laser attack, minion spawns.
+
+See also: Boss Enemy (WIP) for implementation details.
