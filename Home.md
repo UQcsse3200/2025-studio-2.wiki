@@ -153,6 +153,5 @@ You can use the navigation bar on the right to find the page you're looking for.
     * [[Codex Terminal Entity | Codex Terminal Entity]]
 * Components
     * [[Codex Terminal Component | Codex Terminal Component]]
-    * [[Codex Tab Component | Codex Tab Component]]
 * [[Codex System Testing Plan | Codex System Testing Plan]]
 * [[Codex System UML Diagram | Codex System UML Diagram]]
