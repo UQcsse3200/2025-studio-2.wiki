@@ -53,8 +53,8 @@ for (CodexEntry entry : ServiceLocator.getCodexService().getEntries(true)) {
 #### `getEntry()`
 
 - Accesses the Codex Service's map with a specified key.
-- Returns the entry with the matching key.
-- Throws an `IllegalArgumentException` should the entry with specified key not exist.
+- Returns the entry with the matching key, or `null` if there is no entry with the key.
+- If attempting to access an invalid key, an error is logged to the console.
 
 **Example**:
 
