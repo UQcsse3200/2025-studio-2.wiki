@@ -76,6 +76,16 @@
 | **`inspect`** | Function | `(obj)` | Prints all public fields and methods of a Java object instance or a `Class` object. |
 | **`env`** | Function | `()` | Returns the `Environment` object, allowing you to see all current global and local variables. |
 | **`help`** | Constant | `String` | A pre-formatted string containing a summary of all commands. Use with `print(help);`. |
+
+### Cheat Commands
+| Name | Type | Signature | Description |
+| :--- | :--- | :--- | :--- |
+| **`godMode`** | Function | () | Grants the player entity 999999 health. |
+| **`spawnJetpack`** | Function | () | Spawns the jetpack upgrade at the player entity's world position. |
+| **`spawnGlider`** | Function | () | Spawns the glider upgrade at the player entity's world position. |
+| **`spawnDash`** | Function | () | Spawns the dash upgrade at the player entity's world position. |
+| **`spawnAllUpgrades`** | Function | () | Spawns all player upgrades at the player entity's world position. |
+| **`spawnDoorKey`** | Function | () | Spawns a door key at the player entity's world position. |
 ---
 
 ## Pitfalls
