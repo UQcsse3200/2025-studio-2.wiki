@@ -121,8 +121,11 @@ This required a minor changes to a couple of lines of code in the keyDown() and 
 
 The `KeyboardPlayerInputComponent.inFrontOfLadder()` private method was also re-written to calculate both the player and ladder's position by their centre pixel, not by their lower left corner, to better compare overlapping margins between the player and ladder segments.  This allowed the player's positioning against the ladder to be better controlled, removing a previous bug that had allowed the player to climb the ladder whilst standing outside the right handrail.  The code was also altered so that the player would recognise they were in front of ladder if they walked away from one but then returned.  
 
-## Platforms
-[coming soon...]
-
 ## Object Positioning
-[coming soon...]
+Minor changes were made to the position of objects in Level One to encourage exploration of the side areas.  
+
+The duplicate dash spawn was removed, and the single **dash** cube is now located under the set of non-moving platforms near the player's starting area. 
+
+The **door key** no longer spawns near the door.  Instead the player is required to navigate through the bat room on the left side of the screen to reach the key, after pressing the red button on the right side.
+
+The player upgrades **glide** and **jetpack** were removed from Level One.  
