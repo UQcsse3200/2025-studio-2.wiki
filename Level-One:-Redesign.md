@@ -10,12 +10,25 @@ Early playtests during the first two sprints showed that players could quickly t
 Brightness and contrast altered in image to increase object visibility
 
 ## Character movement
-[coming soon...]
+The character has access to a lot of movement abilities at the start of the game. Some of these increase the player's horizontal or vertical jump distance.<br>
+
+To allow the player to keep access to some of its movement abilities whilst preventing the player from skipping over critical parts of the content, the **ladders** in Level One were redesigned (see below) so that on the top parts of them initially spawn, requiring the player to interact with other areas of the map before each ladder can be traversed.  This also encourages the player to learn how to use the weighted box platform.  The player's jump distance was taken into account when deciding the initial starting height of the ladders.<br>
+
+The **glide** and **jetpack** player upgrades were removed from Level One to prevent the player accessing these higher-level upgrades that allow them to increase the horizontal and vertical movement distance.
+
+## Object Positioning
+Minor changes were made to the position of objects in Level One to encourage exploration of the side areas and interaction with the puzzles in the game. 
+
+The duplicate dash spawn was removed, and the single **dash** cube is now located under the set of non-moving platforms near the player's starting area. This provides the player with short bursts of speed when moving horizontally by using the Left-Shift key.
+
+The **door key** no longer spawns near the door.  Instead the player is required to navigate through the bat room on the left side of the screen to reach the key, after pressing the red button on the right side.
+
+And as mentioned above, the player upgrades **glide** and **jetpack** were removed from Level One.  
 
 ## Ladders
 The existing code spawned two stationary ladders in Level one.  These ladders either reached the ground level or a platform, allowing the player to climb them and traverse the map vertically, avoiding any interaction with side objects.  
 
-The above code was updated to only spawn the upper part of a ladder at the start of a level or when a level resets. 
+This code was updated to only spawn the upper part of a ladder at the start of a level or when a level resets. 
 Buttons that activate the ladder extensions were also added to the map.
 
 When an event occurs (independent to each ladder, such as a button press), the bottom part of a ladder then appears, rung by rung in a downwards direction to mimic the extending of a fire escape ladder to the ground.  This then allows the player to traverse up the ladder.  
@@ -121,11 +134,3 @@ This required a minor changes to a couple of lines of code in the keyDown() and 
 
 The `KeyboardPlayerInputComponent.inFrontOfLadder()` private method was also re-written to calculate both the player and ladder's position by their centre pixel, not by their lower left corner, to better compare overlapping margins between the player and ladder segments.  This allowed the player's positioning against the ladder to be better controlled, removing a previous bug that had allowed the player to climb the ladder whilst standing outside the right handrail.  The code was also altered so that the player would recognise they were in front of ladder if they walked away from one but then returned.  
 
-## Object Positioning
-Minor changes were made to the position of objects in Level One to encourage exploration of the side areas.  
-
-The duplicate dash spawn was removed, and the single **dash** cube is now located under the set of non-moving platforms near the player's starting area. 
-
-The **door key** no longer spawns near the door.  Instead the player is required to navigate through the bat room on the left side of the screen to reach the key, after pressing the red button on the right side.
-
-The player upgrades **glide** and **jetpack** were removed from Level One.  
