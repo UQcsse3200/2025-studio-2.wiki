@@ -34,7 +34,7 @@ This required a minor changes to a couple of lines of code in the keyDown() and 
 The `KeyboardPlayerInputComponent.inFrontOfLadder()` private method was also re-written to calculate both the player and ladder's position by their centre pixel, not by their lower left corner, to better compare overlapping margins between the player and ladder segments.  This allowed the player's positioning against the ladder to be better controlled, removing a previous bug that had allowed the player to climb the ladder whilst standing outside the right handrail.  The code was also altered so that the player would recognise they were in front of ladder if they walked away from one but then returned.  
 
 ## Ladders
-The existing code spawned two stationary ladders in Level one.  These ladders either reached the ground level or a platform, allowing the player to climb them and traverse the map vertically, avoiding any interaction with side objects.  
+The existing code spawned two stationary ladders in Level One.  These ladders either reached the ground level or a platform, allowing the player to climb them and traverse the map vertically, avoiding any interaction with side objects.  
 
 This code was updated to only spawn the upper part of a ladder at the start of a level or when a level resets. 
 Pressure plates activated by the player's weight or that of a box were also added to the map, one for each ladder. 
