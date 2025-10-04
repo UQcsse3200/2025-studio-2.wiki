@@ -9,13 +9,6 @@ Early playtests during the first two sprints showed that players could quickly t
 <img width="1629" height="991" alt="image" src="https://github.com/user-attachments/assets/1e035339-1c79-48bd-8c54-eeb0e3090b50" />  
 Brightness and contrast altered in image to increase object visibility
 
-## Character movement
-The character has access to a lot of movement abilities at the start of the game. Some of these increase the player's horizontal or vertical jump distance.<br>
-
-To allow the player to keep access to some of its movement abilities whilst preventing the player from skipping over critical parts of the content, the **ladders** in Level One were redesigned (see below) so that on the top parts of them initially spawn, requiring the player to interact with other areas of the map before each ladder can be traversed.  This also encourages the player to learn how to use the weighted box platform.  The player's jump distance was taken into account when deciding the initial starting height of the ladders.<br>
-
-The **glide** and **jetpack** player upgrades were removed from Level One to prevent the player accessing these higher-level upgrades that allow them to increase the horizontal and vertical movement distance.
-
 ## Object Positioning
 Minor changes were made to the position of objects in Level One to encourage exploration of the side areas and interaction with the puzzles in the game. 
 
@@ -23,114 +16,114 @@ The duplicate dash spawn was removed, and the single **dash** cube is now locate
 
 The **door key** no longer spawns near the door.  Instead the player is required to navigate through the bat room on the left side of the screen to reach the key, after pressing the red button on the right side.
 
-And as mentioned above, the player upgrades **glide** and **jetpack** were removed from Level One.  
+The player upgrades **glide** and **jetpack** were removed from Level One. 
+
+## Character movement
+The character has access to a lot of movement abilities at the start of the game. Some of these increase the player's horizontal or vertical jump distance.<br>
+
+To allow the player to keep access to some of its movement abilities whilst preventing the player from skipping over critical parts of the content, the **ladders** in Level One were redesigned (see below) so that only the top parts of them initially spawn, requiring the player to interact with other areas of the map before each ladder can be traversed.  This also encourages the player to learn how to use the weighted box platform.  The player's jump distance was taken into account when deciding the initial starting height of the ladders.<br>
+
+The **glide** and **jetpack** player upgrades were removed from Level One to prevent the player accessing higher-level upgrades that allow them to increase the horizontal and vertical movement distance.
+
+## Keyboard Player Input Component
+
+The `KeyboardPlayerInputComponent` was also updated to register all new ladders in the game after each extension had spawned, and only allow the player to climb a ladder extension after it had extended, and not when it had retracted.  (This prevents the player from climbing in thin air to reach the upper part of the ladder.)
+
+This required a minor changes to a couple of lines of code in the keyDown() and keyUp() methods, forcing this part of the code to call the `findLadders()` method, instead of changing the current `this.ladders` instance, before implementing the logic. 
+
+The `KeyboardPlayerInputComponent.inFrontOfLadder()` private method was also re-written to calculate both the player and ladder's position by their centre pixel, not by their lower left corner, to better compare overlapping margins between the player and ladder segments.  This allowed the player's positioning against the ladder to be better controlled, removing a previous bug that had allowed the player to climb the ladder whilst standing outside the right handrail.  The code was also altered so that the player would recognise they were in front of ladder if they walked away from one but then returned.  
 
 ## Ladders
 The existing code spawned two stationary ladders in Level one.  These ladders either reached the ground level or a platform, allowing the player to climb them and traverse the map vertically, avoiding any interaction with side objects.  
 
 This code was updated to only spawn the upper part of a ladder at the start of a level or when a level resets. 
-Buttons that activate the ladder extensions were also added to the map.
+Pressure plates activated by the player's weight or that of a box were also added to the map, one for each ladder. 
 
-When an event occurs (independent to each ladder, such as a button press), the bottom part of a ladder then appears, rung by rung in a downwards direction to mimic the extending of a fire escape ladder to the ground.  This then allows the player to traverse up the ladder.  
-The delay in displaying individual rungs was achieved by using the libGDX Timer methods to display each rung in a descending y position half a second after the previous rung. 
+When a weighted box is placed on the pressure plate, the bottom part of the nearby ladder appears, rung by rung in a downwards direction to mimic the extending of a fire escape ladder to the ground.  The player can also jump on the pressure plate to extend the ladder, but the ladder will retract when the player leaves the pressure plate.  This requires the player to place a weighted box on the pressure plate to climb the ladder.
+
+The delay in displaying individual rungs was achieved by using `Timer.schedule()` to spawn each rung in a descending y position half a second after the previous rung. 
 
 This forces the player to visit the outer right side of the map to press the ladder buttons before moving upwards. It also changes the static ladders into a moving object. 
 
+`Gdx.app.postRunnable()` ensures safe removal of rungs on retraction, avoiding physics engine conflicts.
+
+### UML Sequence Diagram
+<img width="984" height="947" alt="Ladders Sequence Diagram" src="https://github.com/user-attachments/assets/e8cfc63c-e4fa-4cf4-b45c-699aa4af3664" />
+
+### Code relating to one of the ladders in Level One
 ```java
-        // Upper Ladder dimensions
-    private final int upperLadderX = 59;
-    private final int upperLadderY = 36;
-    private final int upperLadderHeight = 16;
-    private final int upperLadderOffset = 11;
-    private boolean isUpperLadderExtended = true;
-    // Lower Ladder dimensions
     private final int lowerLadderX = 52;
     private final int lowerLadderY = 4;
     private final int lowerLadderHeight = 18;
     private final int lowerLadderOffset = 13;
-    private boolean isLowerLadderExtended = true;
+    private boolean isLowerLadderExtended = false;
+    private boolean isLowerLadderSpawning = false;
+    private final List<Entity> lowerLadderBottomSegments = new ArrayList<>();
 
     private void spawnLadders() {
-        // Upper ladder
-        isUpperLadderExtended = false;
-        for(int i = upperLadderOffset; i < upperLadderHeight; i++) {
-            GridPoint2 ladderPos = new GridPoint2(upperLadderX, (upperLadderY + i));
-            Entity ladder = LadderFactory.createStaticLadder();
-            ladder.setScale(1f, 1f);
-            spawnEntityAt(ladder, ladderPos, false, false);
-        }
-        // Lower ladder
         isLowerLadderExtended = false;
         for(int i = lowerLadderOffset; i < lowerLadderHeight; i++) {
             GridPoint2 ladderPosition = new GridPoint2(lowerLadderX, (lowerLadderY + i));
             Entity ladder = LadderFactory.createStaticLadder();
             ladder.setScale(1f, 1f);
             spawnEntityAt(ladder, ladderPosition, false, false);
-        }
-    }
-    private void spawnUpperLadderButton() {
-        int x = 63;
-        int y = 37;
-        GridPoint2 upperLadderButtonPosition = new GridPoint2(x, y);
-        Entity upperLadderButton = ButtonFactory.createButton(false, "upperLadder", "left");
-        upperLadderButton.addComponent(new TooltipSystem.TooltipComponent(
+            }
+
+    private void spawnLowerLadderPressurePlate() {
+        int x = 73;
+        int y = 4;
+        GridPoint2 lowerLadderPressurePlatePosition = new GridPoint2(x, y);
+        Entity lowerLadderPressurePlate = PressurePlateFactory.createBoxOnlyPlate();
+        lowerLadderPressurePlate.addComponent(new TooltipSystem.TooltipComponent(
                 "Push to release ladder",
                 TooltipSystem.TooltipStyle.DEFAULT ));
-        spawnEntityAt(upperLadderButton, upperLadderButtonPosition, true, true);
+        spawnEntityAt(lowerLadderPressurePlate, lowerLadderPressurePlatePosition, true, true);
 
-        // Ladder extends on first press (not reversible)
-        upperLadderButton.getEvents().addListener("buttonToggled", (Boolean isPressed) -> {
-            if (isPressed && !isUpperLadderExtended) {
-                isUpperLadderExtended = true;
-                for (int i = upperLadderOffset - 1; i >= 0; i--) {
-                    final int rung = i;
-                    Timer.schedule(new Timer.Task(){
-                        @Override
-                        public void run() {
-                            GridPoint2 upperLadderPosition = new GridPoint2(upperLadderX, (upperLadderY + rung));
-                            Entity upperLadder = LadderFactory.createStaticLadder();
-                            upperLadder.setScale(1f, 1f);
-                            spawnEntityAt(upperLadder, upperLadderPosition, false, false);
+        // Ladder extends and retracts when activating pressure plate
+        lowerLadderPressurePlate.getEvents().addListener("platePressed", () -> {
+            if (!isLowerLadderExtended && lowerLadderBottomSegments.isEmpty() && !isLowerLadderSpawning) {
+                isLowerLadderExtended = true;
+                isLowerLadderSpawning = true;
+
+                Timer.schedule(new Timer.Task() {
+                    int rung = lowerLadderOffset - 1;
+
+                    @Override
+                    public void run() {
+                        if (rung < 0) {
+                            this.cancel();
+                            isLowerLadderSpawning = false;
+                            return;
                         }
-                    }, 0.05f * (upperLadderOffset - 1 - i));
-                }
+                        GridPoint2 lowerLadderPosition = new GridPoint2(lowerLadderX, lowerLadderY + rung);
+                        Entity lowerLadderRung = LadderFactory.createStaticLadder();
+                        lowerLadderRung.setScale(1f, 1f);
+                        spawnEntityAt(lowerLadderRung, lowerLadderPosition, false, false);
+                        lowerLadderBottomSegments.add(lowerLadderRung);
+                        rung--;
+                    }
+                    // Initial delay, and delay between rungs (avoid partially spawned rungs)
+                }, 0.05f, 0.05f);
             }
         });
-    }
-    private void spawnLowerLadderButton() {
-        int x = 74;
-        int y = 5;
-        GridPoint2 lowerLadderButtonPosition = new GridPoint2(x, y);
-        Entity lowerLadderButton = ButtonFactory.createButton(false, "lowerLadder", "left");
-        lowerLadderButton.addComponent(new TooltipSystem.TooltipComponent(
-                "Push to release ladder",
-                TooltipSystem.TooltipStyle.DEFAULT ));
-        spawnEntityAt(lowerLadderButton, lowerLadderButtonPosition, true, true);
 
-        // Ladder extends on first press (not reversible)
-        lowerLadderButton.getEvents().addListener("buttonToggled", (Boolean isPressed) -> {
-            if (isPressed && !isLowerLadderExtended) {
-                isLowerLadderExtended = true;
-                for (int i = lowerLadderOffset - 1; i >= 0; i--) {
-                    final int rung = i;
-                    Timer.schedule(new Timer.Task(){
-                        @Override
-                        public void run() {
-                            GridPoint2 lowerLadderPosition = new GridPoint2(lowerLadderX, (lowerLadderY + rung));
-                            Entity ladder = LadderFactory.createStaticLadder();
-                            ladder.setScale(1f, 1f);
-                            spawnEntityAt(ladder, lowerLadderPosition, false, false);
-                        }
-                    }, 0.05f * (lowerLadderOffset - 1 - i));
-                }
+        lowerLadderPressurePlate.getEvents().addListener("plateReleased", () -> {
+            if (isLowerLadderExtended && !isLowerLadderSpawning) {
+                isLowerLadderExtended = false;
+
+                // Delays disposal of bottom ladder rungs until next frame to avoid physics engine lock
+                Gdx.app.postRunnable(() -> {
+                    for (Entity rung : lowerLadderBottomSegments) {
+                        rung.dispose();
+                        areaEntities.remove(rung);
+                    }
+                    isLowerLadderSpawning = false;
+                    isLowerLadderExtended = false;
+                    lowerLadderBottomSegments.clear();
+                });
             }
         });
     }
 ```
 
-The `KeyboardPlayerInputComponent` was also updated to register all new ladders in the game after each extension had spawned, and only allow the player to climb a ladder extension after it had extended, and not while it was not visible.  (This prevents the player from climbing in thin air to reach the upper part of the ladder.)
-
-This required a minor changes to a couple of lines of code in the keyDown() and keyUp() methods, forcing this part of the code to call the `findLadders()` method, instead of changing the current `this.ladders` instance, before implementing the logic. 
-
-The `KeyboardPlayerInputComponent.inFrontOfLadder()` private method was also re-written to calculate both the player and ladder's position by their centre pixel, not by their lower left corner, to better compare overlapping margins between the player and ladder segments.  This allowed the player's positioning against the ladder to be better controlled, removing a previous bug that had allowed the player to climb the ladder whilst standing outside the right handrail.  The code was also altered so that the player would recognise they were in front of ladder if they walked away from one but then returned.  
 
