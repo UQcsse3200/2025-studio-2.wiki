@@ -76,6 +76,7 @@
 | **`inspect`** | Function | `(obj)` | Prints all public fields and methods of a Java object instance or a `Class` object. |
 | **`env`** | Function | `()` | Returns the `Environment` object, allowing you to see all current global and local variables. |
 | **`help`** | Constant | `String` | A pre-formatted string containing a summary of all commands. Use with `print(help);`. |
+| **`debugRender`** | Function | `()` | Toggles the debug renderer, which visualises all colliders |
 
 ### Cheat Commands
 | Name | Type | Signature | Description |
