@@ -103,6 +103,34 @@ Entity bomberDrone = EnemyFactory.createBomberDrone(target, spawnPos, securityLi
     * Idle -> Bomb Chase -> Bomb Drop -> Cooldown -> Idle
     * Chase can pre-empt cooldown if target is detected again during reset
 
+## Design
+
+**Idle:**
+
+![idel](https://github.com/user-attachments/assets/5d0fe86d-3961-4982-bde7-c076c82101b6)
+
+**Chase:**
+
+![chase](https://github.com/user-attachments/assets/e95e092e-aeb0-493f-acc0-6c51cb25e8fb)
+
+**Drop Bomb:**
+
+![drop_bomb](https://github.com/user-attachments/assets/bfc459bd-4136-49cc-a240-0998b28c7d78)
+
+**Bomb:**
+
+![bomb](https://github.com/user-attachments/assets/46a60c47-076a-4a06-9c12-bd8f638a4ef9)
+
+**Bomb effect:**
+
+![bomb_effect](https://github.com/user-attachments/assets/2b95322b-095e-4689-af20-568505724cc2)
+
+**Teleport:**
+
+![teleport](https://github.com/user-attachments/assets/108b7bd4-2f7e-43b3-a28f-7c3df1e7119f)
+
+
+
 Explosives are created via `ProjectileFactory` and `ExplosionFactory`. 
 
 See also: [[Activation | Enemy Activation System]], [[ Patrols | Enemy Patrol Behaviour ]], Bombing System (Projectiles + Explosion)
