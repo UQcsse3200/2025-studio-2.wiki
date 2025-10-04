@@ -39,7 +39,7 @@ Creation of objectives is completed in `CollectableFactory` as shown below:
 
 ### Usage Example
 
-**Spawn Upgrade**
+**Spawn Objective**
 
 Creates a `Find the keycard` objective;
 
