@@ -50,3 +50,6 @@ These tests validate that the scripts in `Initializer.java` are executed correct
 -   **`and()` / `or()` / `not()`**: Verified logical operations by providing various truthy and falsey inputs and asserting the expected boolean outcome.
 -   **`eql()` / `isNull()`**: Verified object comparisons. Tests assert that `eql()` correctly compares different objects and that `isNull()` correctly identifies null and non-null values.
 -   **`tryCatch()`**: Verified error handling. One test forces an exception (e.g., by calling `Class.forName` with an invalid name) and asserts that the `catch` block is executed. Another test runs without an error.
+
+### Cheat Commands
+-  **`godMode()`**: testGodModeCommand() calls this function and verifies that the set health of the player entity is that set by the `godMode()` command
