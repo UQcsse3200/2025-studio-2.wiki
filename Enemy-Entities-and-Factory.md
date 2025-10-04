@@ -103,7 +103,7 @@ Entity bomberDrone = EnemyFactory.createBomberDrone(target, spawnPos, securityLi
     * Idle -> Bomb Chase -> Bomb Drop -> Cooldown -> Idle
     * Chase can pre-empt cooldown if target is detected again during reset
 
-## Design
+### Bomber Design
 
 **Idle:**
 
