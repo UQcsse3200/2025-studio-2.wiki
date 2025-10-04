@@ -86,6 +86,8 @@
 | **`spawnDash`** | Function | () | Spawns the dash upgrade at the player entity's world position. |
 | **`spawnAllUpgrades`** | Function | () | Spawns all player upgrades at the player entity's world position. |
 | **`spawnDoorKey`** | Function | () | Spawns a door key at the player entity's world position. |
+| **`getGameArea`** | Function | () | Returns the current game area. |
+| **`goNextLevel`** | Function | () | Switches the game area to the next level |
 ---
 
 ## Pitfalls
