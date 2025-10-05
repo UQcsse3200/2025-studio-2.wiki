@@ -11,8 +11,10 @@ StatsTracker - the logic behind updating, loading and saving statistics
 
 Here, most of the visual components can be verified by running the game and thus JUnit tests to make sure the stats page is opening or if the UI is correct would be unnecessary and overly complex. The most important aspects to test are the logic of statistics handling and therefore methods in the StatsTracker class are most important to test.
 
-Total Playtime Testing
+### Total Playtime Testing
 JUnit tests for playtime are difficult to write for testing suites since running a timer or timed entity in the background will slow down the entire testing suite. Instead playtime will be tested physicall and visually by playing and game and ensuring the playtime is being updated appropriately.
+
+### StatsTracker Tests
 
 `startSession`
 
