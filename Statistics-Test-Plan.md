@@ -1,5 +1,5 @@
 # Statistics Test Plan
-To fully test the StatsTracker class, relevant methods of the class need to be tested. Some fields are difficult to test using JUnit (primarily playtime and visual aspects regarding UI) and will have to be tested physically instead such as running and game and checking if the appropriate action occurred.
+To fully test the StatsTracker class, relevant methods of the class need to be tested. Some fields are difficult to test using JUnit (primarily playtime, visual aspects regarding UI and loading/saving) and will have to be tested physically instead such as running and game and checking if the appropriate action occurred.
 
 ## StatsTracker Class
 Statistics handling in the game is done through the coordination of many classes, these include:
@@ -12,6 +12,9 @@ StatsTracker - the logic behind updating, loading and saving statistics
 Here, most of the visual components can be verified by running the game and thus JUnit tests to make sure the stats page is opening or if the UI is correct would be unnecessary and overly complex. The most important aspects to test are the logic of statistics handling and therefore methods in the StatsTracker class are most important to test.
 
 ### Total Playtime Testing
+
+`getPlaytimeMinutes`
+
 JUnit tests for playtime are difficult to write for testing suites since running a timer or timed entity in the background will slow down the entire testing suite. Instead playtime will be tested physicall and visually by playing and game and ensuring the playtime is being updated appropriately.
 
 ### StatsTracker Tests
@@ -20,3 +23,32 @@ JUnit tests for playtime are difficult to write for testing suites since running
 
 This method triggers the start of a game session and is used for total playtime calculation. This field is difficult to test with JUnit so refer to total playtime testing.
 
+`endSession`
+
+This method triggers the end of a game session and is used for total playtime calculation. This field is difficult to test with JUnit so refer to total playtime testing.
+
+`resetSession`
+
+This method causes all fields to be reset to 0 and is called upon initialising a new StatsTracker class. This method is tested in the unit test `testResetSessionClearsStats` and checks if all fields have been initialised to 0 after the `resetSession` method is called.
+
+`addUpgrade`
+
+This method is tested in the unit test `testOnCollectIncrementsUpgrades` where a mock play entity, provided with a mock inventory component, is given an arbitrary upgrade component to collect. Here, check for if the component was collected and if the stats field for upgradesCollected has been updated by 1. Additionally, a check is made for if the upgrade is in the bag.
+
+`completeLevel`
+
+This method tested in the unit test `testCompleteLevl` starts by ensuring no levels have been completed on set-up. Then as the game switches through game areas, the number of levels completed should only increase after a level has been completed and NOT a cutscene.
+
+`addDeath`
+
+This method tested in the unit test
+
+`unlockAchievement`
+
+This method tested in the unit test
+
+### Loading and Saving Testing
+
+`saveStats` and `loadStats`
+
+Loading and Saving preserves data across sessions and thus will preserve data between tests. This makes testing difficult and loading/saving functionality will be tested physically by playing the game, closing it and verifying if the appropriate fields have been updated.
