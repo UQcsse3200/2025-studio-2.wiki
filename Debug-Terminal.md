@@ -89,6 +89,7 @@
 | **`spawnDoorKey`** | Function | () | Spawns a door key at the player entity's world position. |
 | **`getGameArea`** | Function | () | Returns the current game area. |
 | **`goNextLevel`** | Function | () | Switches the game area to the next level |
+| **`fly`** | Function | () | Toggles flight for the player, allowing them to move vertically. |
 ---
 
 ## Pitfalls
