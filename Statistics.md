@@ -64,7 +64,25 @@ private void switchAreaRunnable(Areas area, Entity player) {
 ```
 
 ## Death Counter
-
+This stat tracks how many times the player dies, this includes the player dying to enemies, traps and the environment. This triggers upon the player reaching 0 health when their previous health was >= 0. The following snippet belongs to the `CombatStatsComponent` class.
+```
+public void setHealth(int health) {
+    int oldHealth = this.health;
+    if (health >= 0) {
+      this.health = health;
+    } else {
+      this.health = 0;
+    }
+    if (entity != null) {
+      entity.getEvents().trigger("updateHealth", this.health);
+      // Trigger death event when health reaches 0 for the first time
+      if (oldHealth > 0 && this.health == 0) {
+        entity.getEvents().trigger("playerDied");
+        StatsTracker.addDeath();
+      }
+    }
+  }
+```
 
 ## Achievements Unlocked
 This stat tracks how many achievements the player has unlocked. An update to this counter is triggered when the player unlocks an achievement.
