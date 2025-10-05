@@ -1,5 +1,5 @@
 # Player Actions Test Plan
-To fully test the PlayerActions class, every method under the class needs to tested. To help with this several getter methods have been implemented to detect for relevant flags. Additional information such as vector directions may also be tested to ensure correctness.
+To fully test the PlayerActions class, every method under the class needs to be tested. To help with this several getter methods have been implemented to detect for relevant flags. Additional information such as vector directions may also be tested to ensure correctness.
 
 ## PlayerActions Class
 This class holds the logic for the player's entire action scope. This includes walking, stopping, jumping, landing, sprinting, dashing, interacting, crouching and auxiliary functionality such as updating speed and momentum.
