@@ -52,6 +52,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Security Cameras](Security-Cameras)
   * [Bats](Bats)
   * [Bat Cave (Level One Game Area)](Bat-Cave)
+  * [Pressure Plates](Pressure-Plates)
 
 * Test Plans
   * [Buttons Test Plan](Buttons-Test-Plan)
@@ -60,6 +61,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Keys Test Plan](Keys-Test-Plan)
   * [Collectables Test Plan](Collectables-Test-Plan)
   * [Security Camera Test Plan](Security-Cameras-Test-Plan)
+  * [Pressure Plates Test Plan](Pressure-Plates-Test-Plan)
 
 ## Platforms:
 * Entities and Components
