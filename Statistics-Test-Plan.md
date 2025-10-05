@@ -1,9 +1,20 @@
 # Statistics Test Plan
-To fully test the StatsTracker class, relevant methods of the class need to be tested. To help with this several getter methods have been implemented to detect for relevant flags. Additional information such as vector directions may also be tested to ensure correctness.
+To fully test the StatsTracker class, relevant methods of the class need to be tested. Some fields are difficult to test using JUnit (primarily playtime and visual aspects regarding UI) and will have to be tested physically instead such as running and game and checking if the appropriate action occurred.
 
-## PlayerActions Class
-This class holds the logic for the player's entire action scope. This includes walking, stopping, jumping, landing, sprinting, dashing, interacting, crouching and auxiliary functionality such as updating speed and momentum.
+## StatsTracker Class
+Statistics handling in the game is done through the coordination of many classes, these include:
+StatisticsScreen Class - the statistics page
+StatisticsActions Class - the actions that can be taken inside the statistics page
+StatsData - a wrapper class for StatsTracker
+StatisticsDisplay - the UI component in the statistics page
+StatsTracker - the logic behind updating, loading and saving statistics
 
-`create`
+Here, most of the visual components can be verified by running the game and thus JUnit tests to make sure the stats page is opening or if the UI is correct would be unnecessary and overly complex. The most important aspects to test are the logic of statistics handling and therefore methods in the StatsTracker class are most important to test.
 
-This method is purely an initialiser and holds the listeners for all other actions. This method's correctness can be ensured by testing all its subsidiary actions.
+Total Playtime Testing
+JUnit tests for playtime are difficult to write for testing suites since running a timer or timed entity in the background will slow down the entire testing suite. Instead playtime will be tested physicall and visually by playing and game and ensuring the playtime is being updated appropriately.
+
+`startSession`
+
+This method triggers the start of a game session and is used for total playtime calculation. This field is difficult to test with JUnit so refer to total playtime testing.
+
