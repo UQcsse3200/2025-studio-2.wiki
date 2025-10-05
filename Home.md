@@ -156,3 +156,10 @@ You can use the navigation bar on the right to find the page you're looking for.
     * [[Codex Terminal Component | Codex Terminal Component]]
 * [[Codex System Testing Plan | Codex System Testing Plan]]
 * [[Codex System UML Diagram | Codex System UML Diagram]]
+
+## Utilities
+* Features
+  * [Statistics](https://github.com/UQcsse3200/2025-studio-2/wiki/Upgrades)
+
+* Test Plans
+  * [Statistics Test Plan](https://github.com/UQcsse3200/2025-studio-2/wiki/Player-Actions-Test-Plan)
