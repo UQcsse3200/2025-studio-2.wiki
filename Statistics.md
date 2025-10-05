@@ -87,4 +87,42 @@ public void setHealth(int health) {
 ## Achievements Unlocked
 This stat tracks how many achievements the player has unlocked. An update to this counter is triggered when the player unlocks an achievement.
 
+## Loading and Saving
+Stats are tracked through saving and loading and thus will preserve even when the game is quit. Every time a stat is updated, it is also promptly saved to a JSON file. When the game is opened, the program checks for a `stats.json` and reads its values and uploads them to the stat tracker. If the `stats.json` file does not exist when saving, the program will make a new one with all fields set to 0.
+
+### Saving Logic
+```
+public static void saveStats() {
+        StatsData data = new StatsData();
+        data.playtime = playtime;
+        data.upgradesCollected = upgradesCollected;
+        data.levelsCompleted = levelsCompleted;
+        data.deathCount = deathCount;
+        data.achievementsUnlocked = achievementsUnlocked;
+
+        FileLoader.writeClass(data, FILE_PATH, FileLoader.Location.LOCAL);
+    }
+```
+
+### Loading Logic
+```
+public static void loadStats() {
+        StatsData data = FileLoader.readClass(StatsData.class, FILE_PATH,
+                FileLoader.Location.LOCAL);
+        if (data != null) {
+            playtime = data.playtime;
+            upgradesCollected = data.upgradesCollected;
+            levelsCompleted = data.levelsCompleted;
+            deathCount = data.deathCount;
+            achievementsUnlocked = data.achievementsUnlocked;
+        } else {
+            playtime = 0;
+            upgradesCollected = 0;
+            levelsCompleted = 0;
+            deathCount = 0;
+            achievementsUnlocked = 0;
+        }
+    }
+```
+
 ## Statistics Page UML Diagram
