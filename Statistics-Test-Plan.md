@@ -41,11 +41,11 @@ This method tested in the unit test `testCompleteLevl` starts by ensuring no lev
 
 `addDeath`
 
-This method tested in the unit test
+This method tested in the unit test `testAddDeathIncrementsCorrectly` where a mock player entity is provided with a mock `CombatStatsComponent`. When the player's health is set to 0 (dies) for the first time, the death counter is checked to increment to 1. Then the player's health is healed to 50 and set to 0 again. This should cause the death counter to increment to 2.
 
 `unlockAchievement`
 
-This method tested in the unit test
+This method tested in the unit test `testUnlockedAchievements`. Currently the logic for this method is incomplete. Temporary testing for this logic involves just incrementing the `achievementsUnlocked` field and checking if the field has been updated correctly.
 
 ### Loading and Saving Testing
 
