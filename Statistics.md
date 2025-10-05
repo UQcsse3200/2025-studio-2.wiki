@@ -1,1 +1,2 @@
 # Overview
+The statistics page aims to deliver useful, interesting and fun information for the player to view after each session. This feature is heavily inspired by the many games that come before this one that also implement a similar stats tracking feature. The stats that will be recorded are: total playtime (mins), upgrades collected, levelsCompleted, death count and achievements unlocked. More stats to track may be added in the future.
