@@ -77,6 +77,7 @@
 | **`env`** | Function | `()` | Returns the `Environment` object, allowing you to see all current global and local variables. |
 | **`help`** | Constant | `String` | A pre-formatted string containing a summary of all commands. Use with `print(help);`. |
 | **`debugRender`** | Function | `()` | Toggles the debug renderer, which visualises all colliders |
+| **`printInventory`** | Function | `()` | Prints all inventory contents from all bags to the terminal in a readable format. |
 
 ### Cheat Commands
 | Name | Type | Signature | Description |
