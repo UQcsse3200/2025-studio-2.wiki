@@ -90,6 +90,7 @@
 | **`getGameArea`** | Function | () | Returns the current game area. |
 | **`goNextLevel`** | Function | () | Switches the game area to the next level |
 | **`fly`** | Function | () | Toggles flight for the player, allowing them to move vertically. |
+| **`teleport`** | Function | (x, y) | Teleports the player to coordinates (x, y). |
 ---
 
 ## Pitfalls
