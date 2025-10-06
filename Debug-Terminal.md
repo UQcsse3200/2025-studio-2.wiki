@@ -93,6 +93,7 @@
 | **`fly`** | Function | `()` | Toggles flight for the player, allowing them to move vertically. |
 | **`teleport`** | Function | `(x, y)` | Teleports the player to coordinates (x, y). |
 | **`setSpeed`** | Function | `(x, y)` | Sets the horizontal and vertical speed of the player. |
+| **`setHealth`** | Function | `(amount)` | Sets the players health to amount. |
 ---
 
 ## Pitfalls
