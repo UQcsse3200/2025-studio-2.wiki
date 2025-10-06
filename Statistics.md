@@ -125,4 +125,5 @@ public static void loadStats() {
     }
 ```
 
-## Statistics Page UML Diagram
+## StatsTracker UML Diagram
+<img width="679" height="480" alt="image" src="https://github.com/user-attachments/assets/2d207449-b5b8-4e5e-93ff-671f1e87bced" />
