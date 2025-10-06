@@ -81,16 +81,17 @@
 ### Cheat Commands
 | Name | Type | Signature | Description |
 | :--- | :--- | :--- | :--- |
-| **`godMode`** | Function | () | Grants the player entity 999999 health. |
-| **`spawnJetpack`** | Function | () | Spawns the jetpack upgrade at the player entity's world position. |
-| **`spawnGlider`** | Function | () | Spawns the glider upgrade at the player entity's world position. |
-| **`spawnDash`** | Function | () | Spawns the dash upgrade at the player entity's world position. |
-| **`spawnAllUpgrades`** | Function | () | Spawns all player upgrades at the player entity's world position. |
-| **`spawnDoorKey`** | Function | () | Spawns a door key at the player entity's world position. |
-| **`getGameArea`** | Function | () | Returns the current game area. |
-| **`goNextLevel`** | Function | () | Switches the game area to the next level |
-| **`fly`** | Function | () | Toggles flight for the player, allowing them to move vertically. |
-| **`teleport`** | Function | (x, y) | Teleports the player to coordinates (x, y). |
+| **`godMode`** | Function | `()` | Grants the player entity 999999 health. |
+| **`spawnJetpack`** | Function | `()` | Spawns the jetpack upgrade at the player entity's world position. |
+| **`spawnGlider`** | Function | `()` | Spawns the glider upgrade at the player entity's world position. |
+| **`spawnDash`** | Function | `()` | Spawns the dash upgrade at the player entity's world position. |
+| **`spawnAllUpgrades`** | Function | `()` | Spawns all player upgrades at the player entity's world position. |
+| **`spawnDoorKey`** | Function | `()` | Spawns a door key at the player entity's world position. |
+| **`getGameArea`** | Function | `()` | Returns the current game area. |
+| **`goNextLevel`** | Function | `()` | Switches the game area to the next level |
+| **`fly`** | Function | `()` | Toggles flight for the player, allowing them to move vertically. |
+| **`teleport`** | Function | `(x, y)` | Teleports the player to coordinates (x, y). |
+| **`setSpeed`** | Function | `(x, y)` | Sets the horizontal and vertical speed of the player. |
 ---
 
 ## Pitfalls
