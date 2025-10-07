@@ -52,3 +52,9 @@ This method tested in the unit test `testUnlockedAchievements`. Currently the lo
 `saveStats` and `loadStats`
 
 Loading and Saving preserves data across sessions and thus will preserve data between tests. This makes testing difficult and loading/saving functionality will be tested physically by playing the game, closing it and verifying if the appropriate fields have been updated.
+
+### Reset Stats Testing
+
+`resetStatsFile`
+
+This functionality is very easily tested just by using it. By first preloading in some arbitrary stats and verifying that they're there, just hit the reset button and check if all fields have been reset to 0.
