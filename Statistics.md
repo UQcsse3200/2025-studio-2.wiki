@@ -10,7 +10,7 @@ To view the statistics page, simply click the 'stats' button on the main menu of
 
 Afterwards, the page will appear and look like so:
 
-<img width="679" height="382" alt="image" src="https://github.com/user-attachments/assets/47184a2a-5369-4960-9bc6-375c6be3eb31" />
+<img width="1356" height="760" alt="image" src="https://github.com/user-attachments/assets/e6a1f7d0-60ea-4029-9d82-9782779c0534" />
 
 ## Total Playtime
 This stat tracks how long the player has spent in game. This excludes time spent in menus  and is strictly when the player is in a level playing the game. The stats page tracks it as minutes and updates every time a session ends. The following snippet belongs to the `StatsTracker` class.
@@ -132,5 +132,4 @@ The user is given the ability to reset all their stats back to the default if th
 <img width="682" height="502" alt="image" src="https://github.com/user-attachments/assets/544817d9-29ec-4033-8206-7543688b4f0f" />
 
 ## StatisticsScreen UML Diagram
-<img width="903" height="567" alt="image" src="https://github.com/user-attachments/assets/fe580e99-484e-42a8-a757-4906ab5ee230" />
-
+<img width="899" height="567" alt="image" src="https://github.com/user-attachments/assets/e7a2c2b8-f6df-431d-9a5a-063ec9a6c066" />
