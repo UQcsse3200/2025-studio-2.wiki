@@ -125,8 +125,11 @@ public static void loadStats() {
     }
 ```
 
+## Resetting Stats Page
+The user is given the ability to reset all their stats back to the default if they would like. This can be done by pressing the reset button the bottom right of the statistics page.
+
 ## StatsTracker UML Diagram
-<img width="679" height="480" alt="image" src="https://github.com/user-attachments/assets/2d207449-b5b8-4e5e-93ff-671f1e87bced" />
+<img width="682" height="502" alt="image" src="https://github.com/user-attachments/assets/544817d9-29ec-4033-8206-7543688b4f0f" />
 
 ## StatisticsScreen UML Diagram
 <img width="903" height="567" alt="image" src="https://github.com/user-attachments/assets/fe580e99-484e-42a8-a757-4906ab5ee230" />
