@@ -10,7 +10,7 @@ To view the statistics page, simply click the 'stats' button on the main menu of
 
 Afterwards, the page will appear and look like so:
 
-<img width="1356" height="760" alt="image" src="https://github.com/user-attachments/assets/e6a1f7d0-60ea-4029-9d82-9782779c0534" />
+<img width="678" height="380" alt="image" src="https://github.com/user-attachments/assets/6ba83729-e203-4353-a2c1-52b071cc7753" />
 
 ## Total Playtime
 This stat tracks how long the player has spent in game. This excludes time spent in menus  and is strictly when the player is in a level playing the game. The stats page tracks it as minutes and updates every time a session ends. The following snippet belongs to the `StatsTracker` class.
