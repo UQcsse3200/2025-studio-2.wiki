@@ -2,7 +2,8 @@
 Levels define the playable game areas, each with its own layout, hazards, and traversal mechanics.  
 They are built according to the approved level design documents and serve as the foundation for adding team‑specific gameplay elements.
 
-<img width="1073" height="582" alt="image" src="https://github.com/user-attachments/assets/a0a71e4c-89ba-43ed-b079-7b7e07101448" />
+<img width="1902" height="876" alt="image" src="https://github.com/user-attachments/assets/96776f4e-ac43-4f32-8d68-25ff894bdff7" />
+
 
 ---
 
@@ -116,5 +117,8 @@ All levels extend the `GameArea` base class and follow a similar lifecycle:
 ![IMG_3345](https://github.com/user-attachments/assets/f52eb39d-d12c-4a28-ab4c-97521c8d3866)
 ### Level Two Sketch
 ![IMG_3346](https://github.com/user-attachments/assets/8fa9dfcf-093d-44a1-a206-a8bcbff5f12d)
+### Boss Level Sketch
+<img width="1673" height="1168" alt="image" src="https://github.com/user-attachments/assets/4991c17f-ec9b-42ef-b605-b33fadbb439d" />
 
-Both Designs were altered slightly from when they were designed to when they were implemented as some teams changed their ideas as they implemented certain section. However, this is the earliest design for the levels
+
+All Designs were altered slightly from when they were designed to when they were implemented as some teams changed their ideas as they implemented certain section. However, these are the earliest designs for the levels
