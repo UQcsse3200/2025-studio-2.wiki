@@ -76,7 +76,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Platform Test Plans](https://github.com/UQcsse3200/2025-studio-2/wiki/Platforms-Test-Plan) 
     - Moving Platform 
     - Button Triggered Platform
-    - [Volatile Platform Test Plan](Volatile-Platform-Test-Plan)
+    - [Volatile Platforms Test Plan](Volatile-Platforms-Test-Plan)
 
 * [Floors](Floor-System)
 
