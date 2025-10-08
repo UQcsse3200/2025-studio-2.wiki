@@ -1,5 +1,5 @@
-## What it is
-A simple in-game “are you human?” terminal. When the player interacts with a terminal entity, a full-screen overlay appears with a prompt, an image grid cut from a single spritesheet, and a Submit button. Selecting the correct tiles shows “VERIFIED.” and locks the grid. Wrong selections shake an error line.
+## Desciption
+A simple in-game Turing test. When the player interacts with a terminal entity, a full-screen overlay appears with a prompt, an image grid cut from a single spritesheet, and a Submit button. Selecting the correct tiles shows “VERIFIED.” and locks the grid. Wrong selections shake an error line.
 
 ## Main classes
 **ComputerTerminalFactory** creates the animated terminal world entity (monitor sprite, collider, tooltip, `ComputerTerminalComponent`).  
@@ -97,6 +97,3 @@ On success the UI writes “VERIFIED.”, disables further clicks, and keeps the
 
 ## Tests (headless)
 - `ComputerTerminalComponentTest` verifies in-range opens and out-of-range doesn’t.  
-- `TerminalUiComponentHeadlessTest` builds a 1×2 spritesheet, clicks the correct tile, submits, asserts the `CaptchaResult.success == true` and that the grid becomes untouchable.
-
-These tests run with a headless backend, mocked `Batch` for `Stage`, and mocked `ResourceService` and `RenderService` so no GL is needed.
