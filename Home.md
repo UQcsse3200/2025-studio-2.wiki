@@ -51,8 +51,10 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Collectables](Collectables)
   * [Security Cameras](Security-Cameras)
   * [Bats](Bats)
-  * [Bat Cave (Level One Game Area)](Bat-Cave)
   * [Pressure Plates](Pressure-Plates)
+  * [Bat Cave (Level One Game Area)](Bat-Cave)
+  * [Moving Traps (Level Two Game Area)](Moving-Traps)
+
 
 * Test Plans
   * [Buttons Test Plan](Buttons-Test-Plan)
@@ -69,11 +71,12 @@ You can use the navigation bar on the right to find the page you're looking for.
     - Static Platform Componenet
     - Dynamic Platform Component
     - Button Triggered Platform Component
-    - [Volatile Platforms](Volatile-Platforms)
+    - [Volatile Platform](Volatile-Platform)
 * Test Plans
   * [Platform Test Plans](https://github.com/UQcsse3200/2025-studio-2/wiki/Platforms-Test-Plan) 
     - Moving Platform 
     - Button Triggered Platform
+    - [Volatile Platform Test Plan](Volatile-Platform-Test-Plan)
 
 * [Floors](Floor-System)
 
@@ -143,10 +146,12 @@ You can use the navigation bar on the right to find the page you're looking for.
 * Entities and Components
     * [DeathZones](Death-Zones)
     * [Ladders](https://github.com/UQcsse3200/2025-studio-2/wiki/Ladders)
+    * [Signposts](Signposts)
 
 * Test Plans
     * [DeathZone Test Plan](Death-Zone-Test-Plan)
     * [Ladders test plan](https://github.com/UQcsse3200/2025-studio-2/wiki/Ladders-test-plan)
+    * [Signposts Test Plan](Signposts-Test-Plan)
 
 ## Codex System
 * [[Writing Codex Entries | Writing Codex Entries]]
