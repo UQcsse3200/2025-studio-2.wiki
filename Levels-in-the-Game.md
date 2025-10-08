@@ -104,7 +104,33 @@ All levels extend the `GameArea` base class and follow a similar lifecycle:
 - **MainGameScreenArea.switchArea()** – Central method for transitioning between levels.
 
 ---
+### Game Area Screenshots (Temporary Feature)
+Temporary implementation of a screenshot camera in the `Renderer` constructor to allow developers to take screenshots for the purpose of documenting parts of or whole game areas.    
+This code is left in a commented out state so it does not interfere with gameplay, but can be temporarily uncommented in a local copy of the codebase to easily zoom out on the game area and take a screenshot. 
+These lines can be removed from production code in the final sprint.
 
+```java
+  public Renderer(CameraComponent camera) {
+    SpriteBatch spriteBatch = new SpriteBatch();
+    DebugRenderer debugRenderer = new DebugRenderer();
+    debugRenderer.setActive(false);
+
+    init(
+        camera,
+        GAME_SCREEN_WIDTH,
+        spriteBatch,
+        new Stage(new ScreenViewport(), spriteBatch),
+        ServiceLocator.getRenderService(),
+        debugRenderer);
+
+    /* TODO: Remove prior to production
+    Temporary zoom adjustment for whole-level screenshots.  Meant for development/debugging only.
+    */
+//     OrthographicCamera screenshotCamera = (OrthographicCamera) this.camera.getCamera();
+//     screenshotCamera.zoom = 5f;
+  }
+```
+---
 ## Related Files
 - `core/src/main/java/com/csse3200/game/areas/LevelOneGameArea.java`
 - `core/src/main/java/com/csse3200/game/areas/LevelTwoGameArea.java`
