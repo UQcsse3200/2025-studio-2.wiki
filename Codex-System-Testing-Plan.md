@@ -21,34 +21,34 @@ The goal is to ensure the correct functionality of the Codex System in it's enti
 ### Test Cases
 
 - `getEntryReturnsCorrectEntry`
-    - **Purpose**:
-    - **Method**:
-    - **Expected Outcome**:
+    - **Purpose**: Verify that `getEntry()` with a valid ID returns a `CodexEntry` with correct parameters.
+    - **Method**: Load a mock file with details for one entry. Use `getEntry()` to get the `CodexEntry` object using the ID.
+    - **Expected Outcome**: The entry should not be null, and the title and text parameters should be equal to the values set in the mock file.
 
 - `getEntryReturnsNull`
-    - **Purpose**:
-    - **Method**:
-    - **Expected Outcome**:
+    - **Purpose**: Verify that calling `getEntry()` with an invalid ID returns `null`.
+    - **Method**: Load an empty mock file. Use `getEntry()` to try and get a `CodexEntry` object with a non-existent ID.
+    - **Expected Outcome**: The entry returned should be `null`.
 
 - `getEntriesReturnsUnlocked`
-    - **Purpose**:
-    - **Method**:
-    - **Expected Outcome**:
+    - **Purpose**: Verify that calling `getEntries(true)` returns a list of unlocked entries.
+    - **Method**: Load a mock file containing valid details for two entries. Set exactly one of the entries to be unlocked.
+    - **Expected Outcome**: Ensure the list returned is only of size 1, and that the entry which was set to be unlocked is present inside of it.
 
 - `getEntriesReturnsAll`
-    - **Purpose**:
-    - **Method**:
-    - **Expected Outcome**:
+    - **Purpose**: Verify that calling `getEntries(false)` returns a list of all entries.
+    - **Method**: Load a mock file containing valid details for two entries. Set exactly one of the entries to be unlocked.
+    - **Expected Outcome**: Ensure the list returned is only of size 2, and that each entry loaded is contained within it.
 
 - `disposeClearesEntries`
-    - **Purpose**:
-    - **Method**:
-    - **Expected Outcome**:
+    - **Purpose**: Verify calling `dispose()` clears the map containing all loaded entries.
+    - **Method**: Load a mock file containing valid details for two entries, and then dispose the service.
+    - **Expected Outcome**: Ensure the list returned by `getEntries()` is empty.
 
 - `ignoresIncorrectlyFormatted`
-    - **Purpose**:
-    - **Method**:
-    - **Expected Outcome**:
+    - **Purpose**: Ensure that an incorrectly formatted mock file (i.e. last entry is missing a required line) skips last entry
+    - **Method**: Load a mock file with one entry, but don't include a line for the text contents.
+    - **Expected Outcome**: Ensure the list returned by `getEntries()` is empty.
 
 - `ignoresMissingDetails`
     - **Purpose**:
