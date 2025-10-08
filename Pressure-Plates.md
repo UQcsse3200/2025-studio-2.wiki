@@ -68,7 +68,7 @@ spawnEntityAt(plate, new GridPoint2(24, 13), true, true);
 
 pressurePlatePlatform.getComponent(VolatilePlatformComponent.class).linkToPlate(plate);
 ```
-The final line links the pressure plate to the platform so it will automatically appear and disappear on pressure plate press and release (see [Volatile Platforms](https://github.com/UQcsse3200/2025-studio-2/wiki/Volatile-Platforms) for more information on how this works).
+The final line links the pressure plate to the platform so it will automatically appear and disappear on pressure plate press and release.
 
 ### **Listening for pressure plate events**
 To implement the pressure plate so you can use its press to trigger other events:
