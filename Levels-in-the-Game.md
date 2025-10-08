@@ -49,6 +49,31 @@ Second playable level, providing a base structure for further gameplay additions
 
 ---
 
+## Boss Level
+
+### Purpose
+A boss chase, combining very difficult platforming with outrunning a boss.
+
+### Key Features
+- Initial drop section involves accurate timing to avoid bats and the death zone and make it down
+- Timed button puzzle triggers removal of path-blocking lasers
+- Lasers and reflector box are implemented in precision-based section
+- Large button at end of level triggers (for now) Level 1 cutscene and transition back to Level 2
+
+### Flow
+- Drop down while avoiding bats
+- (Optional) Land on volatile platform, but jump off quickly to avoid falling in death pit
+- Go down into lower area
+- Boss pauses movement and spawns bomber drones
+- Solve timed button puzzle to turn off lasers before bomber drones destroy floor
+- Platform directly to exit or take moving platform up and traverse difficult bat-filled path to gap in gate
+- Pick up reflector box and use it to make it through the laser maze
+- Press comically large button to end game and win.
+
+See also: [Boss Level](https://github.com/UQcsse3200/2025-studio-2/wiki/Boss-Level)
+
+---
+
 ## Known Issues (from PR reviews)
 - Player can stick to the left edge of platforms and lose jump ability.
 - Player moves slowly when riding upward‑moving platforms (gravity vs. platform velocity).
@@ -83,6 +108,7 @@ All levels extend the `GameArea` base class and follow a similar lifecycle:
 - `core/src/main/java/com/csse3200/game/areas/LevelOneGameArea.java`
 - `core/src/main/java/com/csse3200/game/areas/LevelTwoGameArea.java`
 - `core/src/main/java/com/csse3200/game/areas/TemplateGameArea.java`
+- `core/src/main/java/com/csse3200/game/areas/BossLevelGameArea.java`
 - `core/src/main/java/com/csse3200/game/entities/factories/PlatformFactory.java`
 
 ## Low Fidelity Level sketches
