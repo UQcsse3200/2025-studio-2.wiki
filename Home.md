@@ -71,7 +71,7 @@ You can use the navigation bar on the right to find the page you're looking for.
     - Static Platform Componenet
     - Dynamic Platform Component
     - Button Triggered Platform Component
-    - [Volatile Platform](Volatile-Platform)
+    - [Volatile Platforms](Volatile-Platforms)
 * Test Plans
   * [Platform Test Plans](https://github.com/UQcsse3200/2025-studio-2/wiki/Platforms-Test-Plan) 
     - Moving Platform 
