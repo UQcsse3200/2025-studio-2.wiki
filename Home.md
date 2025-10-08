@@ -121,6 +121,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [[Enemy Variants | Enemy Variants]]
     * [[ Base Drone | Base Drone ]]
     * [[ Base Patrolling Drone | Base Patrolling Drone ]]
+    * [[Bomber Drone Variants | Bomber Drone Variants]] (cone light detector)
 * [Enemy Advanced Animations design](https://github.com/UQcsse3200/2025-studio-2/wiki/Enemy-Advanced-Animations-design)
 * AI Behaviour (Tasks and Activation)
     * [[Activation | Enemy Activation System]]
