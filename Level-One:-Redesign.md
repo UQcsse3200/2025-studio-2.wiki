@@ -47,6 +47,10 @@ This forces the player to visit the outer right side of the map to press the lad
 
 `Gdx.app.postRunnable()` ensures safe removal of rungs on retraction, avoiding physics engine conflicts.
 
+### Ladders Video
+
+https://github.com/user-attachments/assets/4752b631-0ba1-4899-8cb6-4f23ede0e501
+
 ### UML Sequence Diagram
 <img width="984" height="947" alt="Ladders Sequence Diagram" src="https://github.com/user-attachments/assets/e8cfc63c-e4fa-4cf4-b45c-699aa4af3664" />
 
