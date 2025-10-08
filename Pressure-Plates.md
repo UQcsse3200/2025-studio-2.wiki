@@ -28,7 +28,7 @@ The textures are pixel art pngs of a pressure plate and a corresponding pressed 
 <img width="210" height="80" alt="plate-pressed" src="https://github.com/user-attachments/assets/8393207e-5574-4f80-b13b-25d85de1a751" />
 
 
-Each plate uses a scaled static body collider to ensure that only entities directly above (within a small horizontal range) can activate it. Internally, BoxPressurePlateComponent checks that the pressing entity is above the plate and horizontally aligned (deltaX < 0.75) so that it can only be pressed from the red activation area, and not from the legs of the plate. Only then will it toggle the pressed state and trigger the corresponding event.
+Each plate uses a scaled static body collider to ensure that only entities directly above (within a small horizontal range) can activate it. Internally, BoxPressurePlateComponent checks that the pressing entity is above the plate and horizontally aligned so that it can only be pressed from the red activation area, and not from the legs of the plate. Only then will it toggle the pressed state and trigger the corresponding event.
 
 ## Expected Behaviour
 Players will encounter box-only pressure plates throughout the level that are connected to puzzle elements (volatile platforms and ladders).
