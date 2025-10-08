@@ -53,7 +53,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Bats](Bats)
   * [Pressure Plates](Pressure-Plates)
   * [Bat Cave (Level One Game Area)](Bat-Cave)
-  * [Moving Traps (Level Two Game Area)](Moving-Traps)
+  * [Moving Traps (Level Two Game Area)](Moving-Traps-(Level-2-Game-Area))
 
 
 * Test Plans
