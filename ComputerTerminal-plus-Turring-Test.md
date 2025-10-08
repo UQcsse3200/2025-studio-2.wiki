@@ -49,55 +49,6 @@ Ensure the Non-Bot Verification flow works end-to-end:
 
 ---
 
-## `TerminalUiComponent` (logic/UI behaviour)
-
-### Dependencies
-- `RenderService` with a real `Stage`
-- `ResourceService` (mocked) returning:
-  - `images/terminal_bg.png`, `images/terminal_bg_blue.png`
-  - a fake spritesheet `Texture` of known size (e.g., 800×800 for 4×4; 600×300 for 1×2)
-- `SimpleCaptchaBank` with one `SpritesheetSpec`
-- `Entity` to act as the current terminal
-
-### Test Cases
-
-- `open_buildsGrid_expectedTileCount`  
-  **Purpose:** Grid renders correct number of tiles.  
-  **Method:** Open with 4×4 spec.  
-  **Expected Outcome:** 16 selectable tiles exist.
-
-- `tileClick_togglesSelectionAndBorder`  
-  **Purpose:** Verify toggle visuals/state.  
-  **Method:** Click same tile twice.  
-  **Expected Outcome:** First click selected + border visible; second click deselected + border hidden.
-
-- `submit_incorrect_showsError_doesNotLock`  
-  **Purpose:** Wrong answers don’t lock the grid.  
-  **Method:** Select wrong set; click submit.  
-  **Expected Outcome:** Error label contains “That’s not quite right”; `gridTable.getTouchable()==Touchable.enabled`.
-
-- `submit_correct_showsVerified_andLocks`  
-  **Purpose:** Success path feedback + lock.  
-  **Method:** Select exact `correct` set; submit.  
-  **Expected Outcome:** Label reads “VERIFIED.”; `gridTable.getTouchable()==Touchable.disabled`.
-
-- `submit_emitsCaptchaResult`  
-  **Purpose:** Result event contains truth and selections.  
-  **Method:** Attach listener to the terminal for `"terminal:captchaResult"`, submit wrong then right.  
-  **Expected Outcome:** Two events: first `success=false`, second `success=true`; `selected` matches user choice; `correct` matches spec.
-
-- `reopen_resetsState`  
-  **Purpose:** New puzzle starts clean.  
-  **Method:** Achieve success, close, open.  
-  **Expected Outcome:** `verified=false`, selections cleared, label empty, grid touchable.
-
-- `spritesheet_1x2_preservesAspect_noWarp`  
-  **Purpose:** Ensure non-square sheets don’t stretch.  
-  **Method:** Use 600×300 (1×2) sheet; inspect image actors’ width/height ratio via `getPrefWidth/Height`.  
-  **Expected Outcome:** Ratios match source aspect within tolerance.
-
----
-
 ## `ComputerTerminalService`
 
 ### Dependencies
