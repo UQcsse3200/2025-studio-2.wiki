@@ -64,6 +64,7 @@ The goal is to ensure the correct functionality of the Codex System in it's enti
 - `PhysicsService`: The entity requires the `PhysicsService` be loaded for the collision component attached to it to not throw an error.
 - `LightingService`: The entity requires the `LightingService` be loaded for the cone light attached to it to not throw an error. This is mocked as a stub as direct functionality is not tested.
 - `ResourceService`: The entity requires the `ResourceService` be loaded for the texture attached to it to not throw an error. This is mocked as direct functionality is not tested.
+- `CodexEntry`: All terminal entities must store a reference to a `CodexEntry` object.
 
 #### Before Each Test:
 
@@ -72,14 +73,14 @@ A PhysicsService instance is registered with the `ServiceLocator`, and the mocke
 ### Test Cases
 
 - `createAddsComponents`
-    - **Purpose**: 
-    - **Method**: 
-    - **Expected Outcome**: 
+    - **Purpose**: Ensure that creating an instance of the terminal entry has all relevant components attached (`TextureRenderComponent`, `PhysicsComponent`, `ColliderComponent`, `CodexTerminalComponent`, `TooltipComponent`, `ConeLightComponent`).
+    - **Method**: Create a terminal with a `CodexEntry` instance.
+    - **Expected Outcome**: Ensure that `null` is not returned when using `getComponent()` for all components that should be present.
 
 - `holdsCodexEntry`
-    - **Purpose**: 
-    - **Method**: 
-    - **Expected Outcome**: 
+    - **Purpose**: Ensure the correct `CodexEntry` is returned when creating a terminal with a given `CodexEntry` instance.
+    - **Method**: Create a terminal with a `CodexEntry` instance.
+    - **Expected Outcome**: Ensure the terminal has a `CodexTerminalComponent` and ensure that the codex entry held by this component is not null, and shares the same title and text as the one used to create the entity.
 
 ## `CodexTerminalComponent`
 
