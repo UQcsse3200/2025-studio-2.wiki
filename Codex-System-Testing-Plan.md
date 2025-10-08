@@ -106,16 +106,16 @@ A PhysicsService instance is registered with the `ServiceLocator`, and the mocke
 ### Test Cases
 
 - `interactingUnlocksEntryChangesState`
-    - **Purpose**: 
-    - **Method**: 
-    - **Expected Outcome**: 
+    - **Purpose**: Ensures that interacting with the terminal, when in range, unlocks the `CodexEntry` stored by the component and changes state of other components in the entity.
+    - **Method**: A player entity is mocked, placed at the terminal's position and created. The player is set to be in range and the `"interact"` event is triggered.
+    - **Expected Outcome**: The `CodexEntry` stored should have it's flag for unlock status (`isUnlocked`) be set to `true`. Additionally, Mockito is used to verify the a call to update the texture was made, and that the light and tooltip had their `dispose()` functions invoked.
 
 - `interactingOutOfRangeDoesNothing`
-    - **Purpose**: 
-    - **Method**: 
-    - **Expected Outcome**: 
+    - **Purpose**: Ensures that interacting with the terminal, when out of range, doesn't do anything.
+    - **Method**: A player entity is mocked, placed far away from the terminal's position and created. The player is set to be out of range and the "`interact`" event is triggered.
+    - **Expected Outcome**: The `CodexEntry` stored should have it's flag for unlock status (`isUnlocked`) be set to `false`. Additionally, Mockito is used to verify that no calls to update the texture were made, and that the light and tooltip have not been disposed.
 
 - `interactingMultipleTimesDoesNothing`
-    - **Purpose**: 
-    - **Method**: 
-    - **Expected Outcome**: 
+    - **Purpose**: Ensures that, after exactly one valid valid interaction, interacting with the terminal within range doesn't do anything.
+    - **Method**: A player entity is mocked, placed at the terminal's position and created. The player is set to be in range and the "`interact`" event is triggered once. Then, the "`interact`" event is triggered once more.
+    - **Expected Outcome**: After the first interaction, it is verified that the referenced `CodexEntry` has been unlocked. Mockito is ued to verify that the calls to update the texture and dispose the light and tooltip were called exactly once.
