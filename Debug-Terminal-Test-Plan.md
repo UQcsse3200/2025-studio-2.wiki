@@ -54,3 +54,12 @@ These tests validate that the scripts in `Initializer.java` are executed correct
 ### Cheat Commands
 -  **`godMode()`**: testGodModeCommand() calls this function and verifies that the set health of the player entity is that set by the `godMode()` command
 - **`spawnJetpack()`**: testSpawnJetpackCommand() calls this function and verifies that the jetpack entity is registered with the entity service the correct number of times. 
+- **`spawnDash()`**: testSpawnDashCommand() calls this function and verifies that the dash upgrade entity is registered with the entity service the correct number of times.
+- **`spawnGlider()`**: testSpawnGliderCommand() calls this function and verifies that the glider entity is registered with the entity service the correct number of times.
+- **`spawnAllUpgrades()`**: testSpawnAllUpgrades calls this function and verifies that the upgrade entities are registered with the entity service the correct number of times.
+- **`spawnDoorKey()`**: testSpawnDoorKey() calls this function and verifies that the key entity is registered with the entity service the correct number of times.
+- **`getGameArea()`**: testGetGameArea() calls this function and verifies that the set up mock game area matches the area obtained through this function. 
+- **`goNextLevel()`**: 
+- **`fly()`**: testFlyCommand() 
+- **`teleport()`**: testTeleportCommand()
+-**`printInventory()`**: This function was visually tested to make sure the string to terminal matches the contents of the players inventory
