@@ -53,3 +53,4 @@ These tests validate that the scripts in `Initializer.java` are executed correct
 
 ### Cheat Commands
 -  **`godMode()`**: testGodModeCommand() calls this function and verifies that the set health of the player entity is that set by the `godMode()` command
+- **`spawnJetpack()`**: testSpawnJetpackCommand() calls this function and verifies that the jetpack entity is registered with the entity service the correct number of times. 
