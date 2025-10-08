@@ -1,17 +1,34 @@
 # Overview
-The `EnemyFactory` defines a standard way to create AI-driven enemy NPCs in the game. Each factory method assembles an enemy with the correct configuration, core components and AI tasks.
+Enemy entities are AI-driven NPCs created in the `EnemyFactory`. The factory standardises how all enemies are built, starting from a shared base entity and layering on variant-specific components, animations and AI tasks that define their behaviour.
 
-All enemies share a common baseline with physics, movement, collider, combat and AI Task components. Enemy variants are constructed via different `createX()` methods that add additional components, event listeners and AI tasks dictating in-game behaviour.
+## Assembly ##
+The `createBaseEnemy()` method provides the core components used by all enemy variants. These include physics, collision, hit box, movement and an empty `AITaskComponent`. It also sets up default properties like zero gravity scale and collider scaling.
+
+Subsequent `create` methods handle the addition of variant-specific components, animations and AI tasks, as well as wiring event listeners for activation.
+
+The baseline components are listed in Table 1:
+
+| Component |
+| -------- |
+| `PhysicsComponent` |
+| `PhysicsMovementComponent` |
+| `ColliderComponent` |
+| `HitboxComponent (NPC)` |
+| `TouchAttackComponent (player)`|
+| `AITaskComponent`|
+| `DeathOnTrapComponent` |
+
+_Default settings:_ Physics body gravity = 0, maxSpeed = 1.4f, collider = (1 x 1)
 
 ## Design
 
 **Idle:**
 
-![idle](https://github.com/user-attachments/assets/3f704bcb-68ca-436d-9c42-57eb4028b8f0)
+![idle](https://github.com/user-attachments/assets/3f704bcb-68ca-436d-9c42-57eb4028b8f0) 
 
 **Chase:**
 
-![chase](https://github.com/user-attachments/assets/80be5346-87de-4274-b86b-6f7a39f0bf8a)
+
 
 **Scan:**
 
