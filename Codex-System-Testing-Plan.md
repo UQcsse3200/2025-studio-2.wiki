@@ -51,9 +51,9 @@ The goal is to ensure the correct functionality of the Codex System in it's enti
     - **Expected Outcome**: Ensure the list returned by `getEntries()` is empty.
 
 - `ignoresMissingDetails`
-    - **Purpose**:
-    - **Method**:
-    - **Expected Outcome**:
+    - **Purpose**: Ensure that a mock file with an empty title/ID line causes the corresponding entry to be skipped.
+    - **Method**: Load a mock file with three entries. One valid, one having an empty line for the title, and one having an empty line for the ID.
+    - **Expected Outcome**: Verify the list returned by `getEntries()` is of size 1, and that only the valid entry was loaded.
 
 ## `CodexTerminalFactory`
 
@@ -61,9 +61,25 @@ The goal is to ensure the correct functionality of the Codex System in it's enti
 
 #### Dependencies:
 
+- `PhysicsService`: The entity requires the `PhysicsService` be loaded for the collision component attached to it to not throw an error.
+- `LightingService`: The entity requires the `LightingService` be loaded for the cone light attached to it to not throw an error. This is mocked as a stub as direct functionality is not tested.
+- `ResourceService`: The entity requires the `ResourceService` be loaded for the texture attached to it to not throw an error. This is mocked as direct functionality is not tested.
+
 #### Before Each Test:
 
+A PhysicsService instance is registered with the `ServiceLocator`, and the mocked `LightingService` and `ResoruceService` are also registered.
+
 ### Test Cases
+
+- `createAddsComponents`
+    - **Purpose**: 
+    - **Method**: 
+    - **Expected Outcome**: 
+
+- `holdsCodexEntry`
+    - **Purpose**: 
+    - **Method**: 
+    - **Expected Outcome**: 
 
 ## `CodexTerminalComponent`
 
