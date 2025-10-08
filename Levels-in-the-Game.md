@@ -105,9 +105,11 @@ All levels extend the `GameArea` base class and follow a similar lifecycle:
 
 ---
 ### Game Area Screenshots (Temporary Feature)
-Temporary implementation of a screenshot camera in the `Renderer` constructor to allow developers to take screenshots for the purpose of documenting parts of or whole game areas.    
-This code is left in a commented out state so it does not interfere with gameplay, but can be temporarily uncommented in a local copy of the codebase to easily zoom out on the game area and take a screenshot. 
-These lines can be removed from production code in the final sprint.
+This is a temporary implementation in the `Renderer` constructor that allows developers to capture screenshots for documenting specific sections or entire game areas. This feature uses the OrthographicCamera to take screenshots.
+
+The code is commented out by default to avoid interfering with normal gameplay but can be temporarily uncommented in a local environment to zoom out and capture the desired area.  The zoom value can also be modified.
+
+These lines should be removed from the production code before the final sprint.
 
 ```java
   public Renderer(CameraComponent camera) {
