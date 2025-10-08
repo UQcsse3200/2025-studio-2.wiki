@@ -59,7 +59,7 @@ These tests validate that the scripts in `Initializer.java` are executed correct
 - **`spawnAllUpgrades()`**: testSpawnAllUpgrades calls this function and verifies that the upgrade entities are registered with the entity service the correct number of times.
 - **`spawnDoorKey()`**: testSpawnDoorKey() calls this function and verifies that the key entity is registered with the entity service the correct number of times.
 - **`getGameArea()`**: testGetGameArea() calls this function and verifies that the set up mock game area matches the area obtained through this function. 
-- **`goNextLevel()`**: 
-- **`fly()`**: testFlyCommand() 
-- **`teleport()`**: testTeleportCommand()
--**`printInventory()`**: This function was visually tested to make sure the string to terminal matches the contents of the players inventory
+- **`goNextLevel()`**: goNextLevel() was visually tested to ensure the player entity went to the next game area when called
+- **`fly()`**: fly() was visually tested to ensure the player is able to move vertically when enabled. 
+- **`teleport()`**: teleport(x, y) was visually tested to ensure the player could teleport to the desired location after calling this.
+- **`printInventory()`**: This function was visually tested to make sure the string to terminal matches the contents of the players inventory
