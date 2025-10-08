@@ -12,7 +12,7 @@ Brightness and contrast altered in image to increase object visibility
 ## Object Positioning
 Minor changes were made to the position of objects in Level One to encourage exploration of the side areas and interaction with the puzzles in the game. 
 
-The duplicate dash spawn was removed, and the single **dash** cube is now located under the set of non-moving platforms near the player's starting area. This provides the player with short bursts of speed when moving horizontally by using the Left-Shift key.
+The duplicate dash spawn was removed, and the single **dash** upgrade is now located under the set of non-moving platforms near the player's starting area. This provides the player with short bursts of speed when moving horizontally by using the Left-Shift key.
 
 The **door key** no longer spawns near the door.  Instead the player is required to navigate through the bat room on the left side of the screen to reach the key, after pressing the red button on the right side.
 
