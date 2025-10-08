@@ -118,7 +118,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [[Light Entities Test Plan | Lighting-Entities-Test-Plan]]
 
 ## Enemies
-* [[Enemy Entities | Enemy Entities and Factory]]
+* [[Enemy Variants | Enemy Variants]]
 * [Enemy Advanced Animations design](https://github.com/UQcsse3200/2025-studio-2/wiki/Enemy-Advanced-Animations-design)
 * AI Behaviour (Tasks and Activation)
     * [[Activation | Enemy Activation System]]
