@@ -65,6 +65,7 @@ The goal is to ensure the correct functionality of the Codex System in it's enti
 - `LightingService`: The entity requires the `LightingService` be loaded for the cone light attached to it to not throw an error. This is mocked as a stub as direct functionality is not tested.
 - `ResourceService`: The entity requires the `ResourceService` be loaded for the texture attached to it to not throw an error. This is mocked as direct functionality is not tested.
 - `CodexEntry`: All terminal entities must store a reference to a `CodexEntry` object.
+- `Entity`: An entity instance that represents the terminal. This is what is being tested.
 
 #### Before Each Test:
 
@@ -88,6 +89,33 @@ A PhysicsService instance is registered with the `ServiceLocator`, and the mocke
 
 #### Dependencies:
 
+- `Entity`: An entity representing the terminal the `CodexTerminalComponent` is attached to.
+- `CodexTerminalComponent`: The component itself, which is being tested.
+- `CodexEntry`: The entry that is held by the component and it's associated entity.
+- `TexureRenderComponent`: The texture of the entity. Required since we need to test whether interaction with the entity, enabled by this component, causes a change in texture.
+- `ConeLightComponent`: The light emitted from the entity. Required since we need to test whether interaction with the entity, enabled by this component, causes this light to be disposed.
+- `TooltipComponent`: The tooltip displayed when in proximity to the entity. Required since we need to test whether interaction with the entity, enabled by this component, causes this tooltip to be disposed.
+
 #### Before Each Test:
 
+1. A generic `CodexEntry` instance is created, and checked to ensure it is locked (not strictly mandatory since, by default, they are locked).
+2. An instance of a `CodexTerminalComponent` is created.
+3. Instances of a `TextureRenderComponent`, `ConeLightComponent` and `TooltipComponent` are mocked.
+4. An entity representing the terminal with each of these components is created.
+
 ### Test Cases
+
+- `interactingUnlocksEntryChangesState`
+    - **Purpose**: 
+    - **Method**: 
+    - **Expected Outcome**: 
+
+- `interactingOutOfRangeDoesNothing`
+    - **Purpose**: 
+    - **Method**: 
+    - **Expected Outcome**: 
+
+- `interactingMultipleTimesDoesNothing`
+    - **Purpose**: 
+    - **Method**: 
+    - **Expected Outcome**: 
