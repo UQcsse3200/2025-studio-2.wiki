@@ -21,4 +21,4 @@ To enter and exit the boss level:
 <img width="1071" height="558" alt="image" src="https://github.com/user-attachments/assets/185c56f5-1a55-462e-8997-c866b0369c80" />
 
 ## Class Diagram
-See: [Levels in the Game](https://github.com/UQcsse3200/2025-studio-2/wiki/Levels-in-the-Game/3361274d85a03f10189af5fb2839aeca7864520f)
+See: [Levels in the Game](https://github.com/UQcsse3200/2025-studio-2/wiki/Levels-in-the-Game)
