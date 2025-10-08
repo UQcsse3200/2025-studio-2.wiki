@@ -1,12 +1,12 @@
 # Overview
 Enemy entities are AI-driven NPCs created in the `EnemyFactory`. The factory standardises how all enemies are built, starting from a shared base entity and layering on variant-specific components, animations and AI tasks that define their behaviour.
 
-## Assembly ##
+### Assembly ###
 The `createBaseEnemy()` method provides the core components used by all enemy variants. These include physics, collision, hit box, movement and an empty `AITaskComponent`. It also sets up default properties like zero gravity scale and collider scaling.
 
 Subsequent `create` methods handle the addition of variant-specific components, animations and AI tasks, as well as wiring event listeners for activation.
 
-The baseline components are listed in Table 1:
+The baseline components of all enemies are listed in Table 1:
 
 | Component |
 | -------- |
@@ -19,6 +19,79 @@ The baseline components are listed in Table 1:
 | `DeathOnTrapComponent` |
 
 _Default settings:_ Physics body gravity = 0, maxSpeed = 1.4f, collider = (1 x 1)
+
+## Enemy Variants
+
+### 1. Baseline Drone
+
+The simplest enemy variant is a base drone which stays idle at its spawn position until activated by an external security camera. Once activated, it chases the target.
+
+```
+Entity baseDrone = EnemyFactory.createDrone(target, spawnPos);
+```
+Adds:
+* `SpawnPositionComponent(spawnPos)`
+* `AnimationRenderComponent (drone.atlas)`
+* `DroneAnimationController`
+* `CombatStatsComponent`
+
+AI Tasks:
+* `ChaseTask` for pursuit behaviour
+* `CooldownTask` for delay before reset
+* Tasks activated on `enemyActivated` event.
+
+Behaviour Loop: Idle -> Chase -> Cooldown -> Idle
+
+## 2. Patrolling Drone
+The patrolling drone extends the base drone by adding waypoint-based movement. It reuses the same activation, chase and cooldown logic, but inserts a `PatrolTask` so the drone roams a pre-defined path when not chasing.
+
+```
+Entity patrolDrone = EnemyFactory.createPatrollingDrone(target, route, securityLight);
+```
+Extends `createDrone` with:
+* `PatrolRouteComponent(route)`
+* `PatrolTask`
+
+Behaviour Loop: Patrol <-> Chase <-> Cooldown <-> Patrol
+
+## 3. Bomber Drone (Cone Light)
+The bomber drone variant hovers above targets, detects player via an attached cone light, and drops explosives.
+
+Adds:
+* `BombTrackerComponent`
+* `ConeLightComponent` - downward facing light
+* `ConeDetectorComponent`
+* `AnimationRenderComponent (drone.atlas)
+* `DroneAnimationController`
+
+AI Tasks:
+* BombDropTask(target, 15, 2f, 3f, 0.5f) – drop bombs when aligned
+* BombChaseTask(target, 10, 8f, 3f, 0.5f) – maintain hover offset
+* CooldownTask(3f, "teleBomber") – reset phase
+
+(Priorities: Drop > Chase > Cooldown)
+
+Events:
+* targetDetected → set red light, activate chase
+* targetLost → revert blue light, activate cooldown
+
+Behaviour Loop: Idle -> Detection -> Chase/Bomb Drop -> Cooldown (teleport) → Idle
+
+## 4. Patrolling Bomber Drone
+This variant patrols a route and drops bombs when detection triggers.
+Adds:
+* `PatrolRouteComponent(route)`
+* `BombPatrolTask`
+
+It inherits the full Bomber setup (light, detection, tasks).
+
+Behaviour Loop: Patrol -> Detection -> Chase/Bomb Drop -> Cooldown (teleport) -> Patrol
+
+## 5. Auto-Bomber Drone
+Automatically drops bombs while patrolling, with no activation control.
+Adds:
+* `SpawnPositionComponent(route[0])
+* `PatrolRouteComponent`
 
 ## Design
 
@@ -43,57 +116,7 @@ _Default settings:_ Physics body gravity = 0, maxSpeed = 1.4f, collider = (1 x 1
 ![death](https://github.com/user-attachments/assets/1db1af57-70ac-4900-99c3-732a86967fd0)
 
 
-## Base Drone Variant
-The simplest enemy variant is a base drone which stays idle at its spawn position until activated by an external trigger (security light) or proximity. Once activated, it chases the target.
 
-```
-Entity baseDrone = EnemyFactory.createDrone(target, spawnPos, securityLight);
-```
-### Core Components and AI Tasks
-* `SpawnPositionComponent(spawnPos)`: Store spawn position information for resets
-* `ChaseTask`: Pursue the target
-* `CooldownTask`: Return to spawn after chase ends
-* Inherits all baseline components (physics, collision, combat, rendering, AI container)
-
-### Expected Behaviour
-1. Idle: Drone starts at its spawn point with an idle `"float"` animation
-2. Activation: When a security light fires `"targetDetected"` the factory-wired listener calls `chaseTask.activate()` / `ChaseTask` proximity-based activation
-3. Chase: Drone pursues player until chase conditions fail (distance/line of sight). Fires `"chaseStart"` and `"chaseEnd"` events. 
-4. Cooldown: `CooldownTask` activates on `"chaseEnd"`. The drone waits briefly then returns to spawn position. Fires `"cooldownStart"` and `"cooldownEnd"` events.
-5. Loop:
-    * Idle -> Chase -> Cooldown -> Idle
-    * Chase can pre-empt  cooldown if target is detected again during reset
-
-More details: [[Activation | Enemy Activation System]]
-
-## Patrolling Drone Variant
-The patrolling drone extends the base drone by adding waypoint-based movement. It reuses the same activation, chase and cooldown logic, but inserts a `PatrolTask` so the drone roams a pre-defined path when not chasing.
-
-```
-Entity patrolDrone = EnemyFactory.createPatrollingDrone(target, route, securityLight);
-```
-### Core Components and AI Tasks
-* `PatrolRouteComponent(route)`: Stores the ordered set of waypoints that drone traverses
-* `SpawnPositionComponent(route[0])`: Spawn position stored as first waypoint
-* `ChaseTask`: Pursue the target
-* `CooldownTask`: Return to spawn after chase ends
-* Inherits all baseline components (physics, collision, combat, rendering, AI container)
-
-* `PatrolTask(wait=1f)`: Moves between waypoints with short pauses
-* `ChaseTask`: Pursues the target when activated
-* `CooldownTask`: Returns the drone to last waypoint after chase ends
-* Inherits all baseline components (physics, collision, combat, rendering, AI container)
-
-### Expected Behaviour
-1. Patrol: Drone follows its waypoint `route` with ping-pong behaviour at ends. Pauses at waypoints.
-2. Activation: Same as base drone: security light (`"targetDetected"`) or proximity triggers `ChaseTask`.
-3. Chase: Pursues the player until chase conditions fail. Fires `"chaseStart"` and `"chaseEnd"`.
-4. Cooldown / Return: `CooldownTask` activated on `"chaseEnd"`. Drone waits briefly then teleports back to last waypoint, resuming patrol.
-5. Loop:
-    * Patrol -> Activation -> Chase -> Cooldown -> Patrol
-    * If player is detected again during cooldown, chase can pre-empt the reset
-
-More details: [[Activation | Enemy Activation System]], [[ Patrols | Enemy Patrol Behaviour ]]
 
 ## Bomber Drone Variant
 The bomber drone is an attack-focused enemy that diverges from the base drone by using bombing AI tasks and custom animations. Instead of a simple chase, it hovers above the player and drops explosives before resetting.
