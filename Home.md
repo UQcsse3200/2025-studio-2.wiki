@@ -123,7 +123,7 @@ You can use the navigation bar on the right to find the page you're looking for.
     * [[ Base Patrolling Drone | Base Patrolling Drone ]]
     * [[Bomber Drone Variants | Bomber Drone Variants]] (cone light detector)
     * [[Automatic Bomber Drone | Automatic Bomber Drone ]]
-    * [[Self-Destruct Drone|Self-Destruct Drone]]
+    * [Self-Destruct Drone](Self-Destruct-Drone)
 
 * [Enemy Advanced Animations design](https://github.com/UQcsse3200/2025-studio-2/wiki/Enemy-Advanced-Animations-design)
 * AI Behaviour (Tasks and Activation)
