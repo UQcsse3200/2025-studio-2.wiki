@@ -43,7 +43,6 @@ They are sized via their collider box and can cover entire map edges or small, s
 - **Events:** Fire custom events on collision (e.g., log death count, trigger sounds).
 
 ## Example Usage
-[running-6358.mp3](https://github.com/user-attachments/files/22761937/running-6358.mp3)
 
 ### Spawn Death Zone
 
