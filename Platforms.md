@@ -187,6 +187,29 @@ Entity platform = PlatformFactory.createVolatilePlatform(2f, 5f);
 spawnEntityAt(platform, new Vector2(10f, 3f), false);
 ````
 ---
+#### Reflective Platform
+- **Purpose:** A static platform that can also reflect lasers.
+
+- **Factory:**
+  - `PlatformFactory.createReflectivePlatform()`
+    
+  - **create():**
+    - Sets `TiledPlatformComponent` (Texture), `PhysicsComponent`, and `ColliderComponent` (as in Static Platform)
+    - Adds ConeLightComponent to reflect lasers."
+
+- **Physics:**
+    - Body type: `StaticBody`
+    - Collider: `LASER_REFLECTOR` layer
+
+- **Rendering:**
+  - Default texture: `"images/mirror-cube-off.png"`
+
+**Example usage:**
+```java
+Entity platform = PlatformFactory.createReflectivePlatform();
+spawnEntityAt(platform, new GridPoint2(10f, 3f), false, false);
+````
+---
 #### Testing summary
 - **Approach:** Mockito‑based unit tests isolate physics without running Box2D.
 
