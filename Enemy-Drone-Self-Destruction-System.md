@@ -1,45 +1,31 @@
-The enemy Self-Destruction System enables certain drones to pursue targets and explode on proximity, dealing damage and triggering visual effects. It integrates AI, Physics, animation, and combat components to create dynamic and reactive enemy behavior. The system is modular, allowing different drone types to use self-destruction alongside other AI behaviours such as patrolling and chasing.
+The self destruction system enables certain drones to pursue targets and explode on proximity, dealing damage and triggering visual and audio effects. It integrates AI, physics, animation, and combat components to create dynamic and reactive enemy behaviour. 
+
+The `selfDestructComponent` can be attached to any enemy that needs explosive behaviour, working alongside AI tasks like patrolling or chasing.
 
 ## Components
-### Destruction drone Component 
-* adds self-destruction behaviour to a drone.
-* checks target proximity every frame(`update()` method)
-* triggers `explode()` when the drone is near the target.
-* Explosion Behaviour: Applies damage using `CombatStatsComponent`—Player's bomb_effect` animation. Triggers `destroy` event for cleanup. Removes the component after 0.5 seconds.
-* uses a boolean `exploded` flag to prevent multiple explosions
+**`SelfDestructComponent`**
+* Checks target proximity each update tick
+* Calls `explode()` when within collision radius or when target moves beyond a maximum range
+* On explosion, deals damage through `CombatStatsComponent`, plays `"bomb_effect"` animation and triggers a `"selfExplosion"` event
+* Listens for `"bomb_effect"` end to disable the entity cleanly by deactivating its physics body and stopping animations
+* Plays `sounds/explosion.mp3` effect
+* Uses an internal `exploded` flag to prevent multiple triggers
 
-### combatStatsComponent
-* Handles health and attack interaction, by `SelfDestructComponent` to apply damage to the target.
+**`CombatStatsComponent`**
+* Provides health and attack for both drone and target (i.e. entity damaged by blast)
 
-### AnimationRenderComponent
-* Controls the drone animation.
-* plays `bomb_effect` on explosion.
-* Scales and manages drone animation such as `float` and `angry float`
+**`AnimationRenderComponent`**
+* Controls animation state, scaling and timing
+* Handles visual transition from idle to aggressive to explosion
 
-## Enemyfactory integration
-Creates a drone that pursues a target and explodes when near.
-*Components added: CombatStatsComponent, AnimationRenderComponent, DroneAnimationController, SelfDestructComponent (if a target is specified)
-* AI Tasks: ChaseTask activated immediately to follow the target.
-* Physics: Dynamic body type ensured, Max speed set to 1.8f.
-* Animations: float, angry_float, bomb_effect.
-
-### Base Enemy Creation
-`createBaseEnemy()` provides core components for all drones:
-* Physics, movement, collider, hitbox, touch attack, AI task holder, death on trap, disposal.
-* Sets gravity scale to 0 for flying behavior.
-* Applies scaled collider and movement speed (1.8f).
-
-## System Behavior
-* Activation: When spawned, drones either start idle or pursue a target. Self-destruction drones immediately activate chase behavior if a target is present.
-* Proximity Detection: SelfDestructComponent constantly checks the distance to the target.Explodes if within a threshold.
-* Explosion Sequence: Damage applied to the target. Animation triggered (`bomb_effect`). Component removal scheduled after 0.5 seconds.
-* AI Integration: Tasks are priority-based: chase > self-destruction.Compatible with other behaviors like patrolling or bombing.
+See [[Self Destruct Drone || Self Destruct Drone ]] for details on factory integration and expected drone behaviour.
 
 ## Events
-* `destroy`: Signals the game to clean up the drone after explosion.
-* `enemyActivated`: Can trigger chase or other tasks.
+* `selfExplosion`: Signals explosion trigger
+* `bomb_effectEnd`: Triggers entity disabled
+* `enemyActivated` starts chase and cooldown tasks
 
 ## Animations
 * `float`: Idle hover.
 * `angry_float`: Aggressive state.
-* `bomb_effect`Explosion animation triggered on self-destruction.
+* `bomb_effect` explosion animation triggered on self-destruction
