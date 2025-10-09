@@ -2,7 +2,11 @@
 
 Dr. Gordon Freeman is the final boss entity, implemented as an AI-driven enemy with camera-fixed positioning and multi-phase attack patterns. The boss operates as a composite entity built upon the base enemy framework, extending it with specialised components for drone spawn management, positional anchoring, and instant-kill mechanics.
 
-**Related:**  Boss Enemy Creation #173 && Enemy Boss Type - Dr. Gordon Freeman #198
+**Related:**  
+
+Boss Enemy Creation #173 (https://github.com/UQcsse3200/2025-studio-2/issues/173)
+
+Enemy Boss Type - Dr. Gordon Freeman #198 (https://github.com/UQcsse3200/2025-studio-2/issues/198)
 
 ## Implementation
 Boss creation is handled in `EnemyFactory.createBoss()`. This method builds upon the shared base entity defined in `EnemyFactory.createBaseEnemy()`, which provides the core physics, movement, collider, hitbox, and AI task infrastructure.
