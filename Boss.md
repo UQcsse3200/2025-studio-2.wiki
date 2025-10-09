@@ -76,7 +76,7 @@ Generate Drone | boss_generate_drone | (Insert)
 
 ## Example Usage
 Spawn the boss in the boss level game area. Drone spawning is automatically managed by the `BossSpawnerComponent` based on the provided triggers.
-`// In BossLevel game area
+```// In BossLevel game area
 public void spawnBoss() {
     Vector2 p(int x, int y) return terrain.tileToWorldPosition(new GridPoint2(x, y));
 
@@ -94,7 +94,7 @@ public void spawnBoss() {
 
     spawnEntityAt(boss, new GridPoint2(5, 8), true, true);
 
-`
+```
 Check the boss's collider and instantly kill if the player's physics layer is touched. Then create a black hole effect to terminate the player's life.
 `
 }
