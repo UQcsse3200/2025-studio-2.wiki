@@ -24,6 +24,17 @@ entity.addComponent(new PhysicsComponent().setBodyType(BodyDef.BodyType.StaticBo
       .addComponent(new DoorComponent(target, area, level));
 ```
 
+**Constructor**
+
+```java
+DoorComponent(String keyId, String levelId, boolean isStatic, String target)
+```
+
+* `keyId`: Identifier of the key required to open this door.
+* `levelId`: The identifier of the target game area this door leads to (if applicable)
+* `isStatic`: If true, the door acts as a static barrier and never transitions.
+* `target`: Optional target identifier (used for linking or in-area transitions).
+
 ### Expected Behaviour
 
 1. A door is spawned into the world with a `target` string (e.g. `"pink-key"`).
