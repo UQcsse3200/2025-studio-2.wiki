@@ -1,82 +1,94 @@
-# Hover Logic
+# HoverEffectHelper Wiki
 
 ## Overview
-The **Hover Logic** system provides interactive feedback when the player hovers over UI elements or in‑game objects. It improves user experience by giving contextual information, highlighting interactive areas, and preventing user confusion. This feature is designed to be lightweight, modular, and easily extendable to new UI components.
 
----
+HoverEffectHelper is a utility for LibGDX Scene2D UI, providing animated effects for menu and dialog buttons. These effects improve menu responsiveness and user feedback, supporting more engaging game interfaces.
 
-## Motivation
-- Enhance **player feedback** by showing highlights, or animations when hovering.  
-- Reduce **user frustration** by making it clear which elements are interactive.  
-- Provide a **consistent interaction model** across different UI components (inventory, HUD, menus).  
+## Features
 
----
+- Animated hover scale and group effects
+- Idle pulse and color transitions
+- Smooth fade-ins for reveals
+- Shake/jitter feedback
+- Gentle pulsing animation
+- Slinky wave/group effect
+- Interruptible pulse with hover-aware logic
 
-## Design Goals
-- **Modularity**: Hover logic is encapsulated in its own component so it can be attached to any entity or UI element.  
-- **Reusability**: The same hover behavior can be reused across multiple screens or game areas.  
-- **Extensibility**: Developers can easily add new hover effects (e.g., glow, tooltip, sound).  
-- **Performance**: Lightweight checks to avoid unnecessary overhead during rendering.  
 
----
+## Quick Start
 
-## Architecture
-The Hover Logic is implemented as a **component** that listens for pointer events and triggers visual or functional responses.
-
-### Key Classes
-- **`HoverLogicComponent`**  
-  - Core class that detects when the mouse or pointer enters/exits a UI element.  
-  - Exposes events: `onHoverEnter`, `onHoverExit`.  
-
-- **`TooltipDisplay` (optional)**  
-  - Subscribes to hover events and shows contextual text/tooltips.  
-
-- **`HighlightEffect` (optional)**  
-  - Subscribes to hover events and applies a visual highlight (e.g., border, glow).  
-
----
-
-## Usage
-### Attaching Hover Logic
 ```java
-Entity button = new Entity()
-    .addComponent(new HoverLogicComponent())
-    .addComponent(new TooltipDisplay("Click to start"))
-    .addComponent(new HighlightEffect());
+List<TextButton> buttons = Arrays.asList(restartButton, mainMenuButton, exitButton);
+
+// Group hover and scaling
+HoverEffectHelper.applyHoverEffects(buttons);
+
+// Slinky menu entry animation
+HoverEffectHelper.applySlinkyEffect(buttons, 1.2f, 0.3f, 0.2f);
+
+// Idle pulse with hover interruption
+for (TextButton btn : buttons) {
+    HoverEffectHelper.applyHoverInterruptiblePulse(btn, 1.05f, 0.6f);
+}
 ```
 
-- When the player hovers over the button:
-  - `HoverLogicComponent` detects the event.  
-  - `TooltipDisplay` shows the tooltip.  
-  - `HighlightEffect` applies a glow.  
 
----
+## API Reference
 
-## Event Flow
-1. **Pointer enters** element → `onHoverEnter` triggered.  
-2. Subscribed components (tooltip, highlight, sound) respond.  
-3. **Pointer exits** element → `onHoverExit` triggered.  
-4. Subscribed components hide tooltip, remove highlight, etc.  
+| Method | Description | Use Case |
+| :-- | :-- | :-- |
+| `applyHoverEffects(List<TextButton>)` | Shrink all, enlarge hovered | Main menu, grouped navigation |
+| `applyIdlePulse(TextButton, Color, Color, float)` | Color pulse | Death or highlight screen |
+| `applyFadeIn(TextButton, float, float)` | Delayed fade-in | UI transitions |
+| `applyJitter(TextButton, float, float)` | Shake | Alert/warning |
+| `applySubtlePulse(TextButton, float, float)` | Scale pulse | Gentle highlight |
+| `applySlinkyEffect(List<TextButton>, float, float, float)` | Sequential wave effect | Death Screen |
+| `applyHoverInterruptiblePulse(TextButton, float, float)` | Idle pulse, scale on hover | Death Screen usage |
 
----
+## Function Descriptions
 
-## Example Scenarios
-- **Inventory Items**: Show item name and stats when hovered.  
-- **HUD Buttons**: Highlight buttons when hovered to indicate interactivity.  
-- **Map/Minimap**: Display location names or objectives when hovered.  
+### applyHoverEffects
 
----
+Adds listeners to a group of TextButtons; all buttons shrink while the hovered one enlarges for clear feedback.
 
-## Future Improvements
-- Add **sound effects** on hover. (already on Main Menu)
-- Support **controller/keyboard focus** as a hover equivalent.  
-- Allow **custom animations** (e.g., scaling, pulsing).  
+### applyIdlePulse
 
----
+Applies a continuous color transition (loop) between two colors. Great for prominent buttons or "try again" prompts.
 
-## Related Components
-- `PlayerStatsDisplay`  
-- `MinimapDisplay`  
-- `GameAreaDisplay`  
-- `MainGameScreen` (wires hover logic into UI creation)  
+### applyFadeIn
+
+Smoothly fades in a TextButton after a set delay; useful for dramatic UI reveals or stepwise interfaces.
+
+### applyJitter
+
+Quickly moves the button left-right for urgent feedback or warning states.
+
+### applySubtlePulse
+
+Gently scales button up and down in a loop. Recommended for soft attention-cues or attractimodes.
+
+### applySlinkyEffect
+
+Animates a sequential "wave" effect through a group of buttons, perfect for animated menus or progressive reveals.
+
+### applyHoverInterruptiblePulse
+
+Idles with a pulse until hovered, then scales up for feedback, and resumes pulsing on exit.
+
+## Testing
+
+JUnit tests verify:
+
+- Pulse and fade effects add looping actions.
+- Alpha initializes to zero for fade-in.
+- Subtle pulse functions properly.
+- Hover interruptible pulse attaches listeners and actions.
+
+
+## Integration Tips
+
+- Apply effects after button layout is complete.
+- Combine slinky for menu entry and subtle pulse for idle periods.
+- Works with all LibGDX Scene2D UI elements. Extend for custom widgets as needed.
+
 <img width="1312" height="833" alt="image" src="https://github.com/user-attachments/assets/443f0b2e-13ca-4f19-bfb6-b7b34a5082d5" />
