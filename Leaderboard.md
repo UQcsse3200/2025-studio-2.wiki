@@ -87,3 +87,17 @@ public void writeData(HashMap<String, Long> map) {
         return this.converter.jsonToHashMap(sb.toString());
     }
 ```
+### LeaderboardEntryDisplay (UI Entry Screen)
+
+When a player completes a level, the `LeaderboardEntryDisplay` UI component is shown.  
+This screen prompts the player to enter their name, confirm their score, or skip entry.
+
+- Displays the **completion time** in a formatted `mm:ss.ms` style.  
+- Provides a **TextField** for name entry.  
+- Includes **Confirm** and **Skip** buttons:
+  - **Confirm** → Saves the name and time via `LeaderboardComponent`.  
+  - **Skip** → Ignores entry and continues without saving.  
+- Once an option is chosen, the UI disables further input and triggers the event:
+  ```java
+  entity.getEvents().trigger("leaderboardEntryComplete");
+<img width="1920" height="1080" alt="Screenshot 2025-10-10 014924" src="https://github.com/user-attachments/assets/7d5f204c-0047-4147-9c75-83c86d357872" />
