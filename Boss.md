@@ -1,0 +1,67 @@
+# Overview
+
+Dr. Gordon Freeman is the final boss entity, implemented as an AI-driven enemy with camera-fixed positioning and multi-phase attack patterns. The boss operates as a composite entity built upon the base enemy framework, extending it with specialised components for drone spawn management, positional anchoring, and instant-kill mechanics.
+
+Related: Boss Enemy Creation (#173)
+
+## Implementation
+Boss creation is handled in `EnemyFactory.createBoss()`. This method builds upon the shared base entity defined in `EnemyFactory.createBaseEnemy()`, which provides the core physics, movement, collider, hitbox, and AI task infrastructure.
+
+`public static Entity createBoss(Entity target, Vector2 spawnPos) { ... }`
+
+The Boss adds several key components on top of the base enemy:
+* `BossAnchorComponent` to lock its position to the left side of the camera.
+* `BossSpawnerComponent` to manage the spawning of self-destruct drones based on player position triggers.
+* `BossTouchKillComponent` to instantly defeat the player on collision, triggering a black hole effect.
+* `CombatStatsComponent` with significantly higher health and damage values.
+* `BossAnimationController` to handle complex animation states (Chase, Laser, Generate Drone, Touch Kill).
+
+## Task and Priorities
+
+The Boss's core behaviour is a persistent `ChaseTask`, but the mechanics are driven by the added components:
+
+`BossAnchorComponent`: Overrides standard AI movement, pinning the boss to the camera.
+
+`BossSpawnerComponent`: Manages the drone spawning lifecycle (Idle -> Triggered -> Spawning -> Cooldown).
+
+`BossTouchKillComponent`: Listens for collisions and triggers the instant-kill sequence.
+
+## Expected Behaviour
+The boss operates through several systems:
+* Persistent Chase & Camera Lock: The boss is always active and moves in sync with the camera on the Y-axis, maintaining a fixed position on the left side of the screen.
+* Trigger-Based Drone Spawning:
+* * Idle: The boss lies in wait.
+* * Trigger: The player's X position reaches a predefined trigger point in the level.
+* * Spawning Phase: The boss enters a spawning state, summoning up to 3 self-destruct drones at a configured interval. The "`generateDroneStart"` animation event is triggered.
+* Cooldown/Completion: After the maximum drones are spawned for that phase, the system resets, waiting for the next trigger.
+* Touch Death: If the player collides with the boss, a black hole is created at the point of contact. The player is disabled and, after a 1.5-second delay, receives lethal damage.
+* Laser Attacks: The boss will periodically use ranged laser attacks, aimed at the player's current position (configurable cooldown).
+
+## Design
+Behaviour | Animation State | Visual Effect
+-- | -- | --
+Idle/Chase | boss_chase | (Insert)
+Touch Kill | boss_touch_kill | (Insert Black Hole)
+Laser Shoot | boss_laser | (Insert Laser)
+Generate Drone | boss_generate_drone | (Insert)
+
+## Example Usage
+Spawn the boss in the boss level game area. Drone spawning is automatically managed by the `BossSpawnerComponent` based on the provided triggers.
+```// In BossLevel game area
+public void spawnBoss() {
+    Vector2 p(int x, int y) return terrain.tileToWorldPosition(new GridPoint2(x, y));
+
+    Entity boss = EnemyFactory.createBoss(player, p(5, 8));
+
+    // Define player X positions that will trigger drone spawns
+    List<Vector2> spawnTriggers = Arrays.asList(
+        new Vector2(15f, 0),  // Spawn phase 1 when player.x >= 15
+        new Vector2(30f, 0),  // Spawn phase 2 when player.x >= 30
+        new Vector2(45f, 0)   // Spawn phase 3 when player.x >= 45
+    );
+    
+    // Add the spawner component with triggers and a 4-second spawn interval
+    boss.addComponent(new BossSpawnerComponent(spawnTriggers, 4.0f));
+
+    spawnEntityAt(boss, new GridPoint2(5, 8), true, true);
+}```
