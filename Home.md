@@ -55,6 +55,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Pressure Plates](Pressure-Plates)
   * [Bat Cave (Level One Game Area)](Bat-Cave)
   * [Moving Traps (Level Two Game Area)](Moving-Traps-(Level-2-Game-Area))
+  * [[Lasers! | Lasers!]]
 
 
 * Test Plans
@@ -65,6 +66,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Collectables Test Plan](Collectables-Test-Plan)
   * [Security Camera Test Plan](Security-Cameras-Test-Plan)
   * [Pressure Plates Test Plan](Pressure-Plates-Test-Plan)
+  * [[Lasers Test Plan | Lasers Test Plan]]
 
 ## Platforms:
 * Entities and Components
