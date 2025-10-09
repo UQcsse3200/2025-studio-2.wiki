@@ -6,7 +6,7 @@ The **Hover Logic** system provides interactive feedback when the player hovers 
 ---
 
 ## Motivation
-- Enhance **player feedback** by showing tooltips, highlights, or animations when hovering.  
+- Enhance **player feedback** by showing highlights, or animations when hovering.  
 - Reduce **user frustration** by making it clear which elements are interactive.  
 - Provide a **consistent interaction model** across different UI components (inventory, HUD, menus).  
 
