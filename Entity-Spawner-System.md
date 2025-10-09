@@ -1,6 +1,3 @@
-# Entity Spawner System  
-
-## Overview  
 The **Entity Spawner System** is a data-driven framework for instantiating game entities. Entities are defined in **JSON configuration files** and created dynamically at runtime using the **Spawner** and **SpawnRegistry**.  
 
 This approach reduces hard-coded dependencies, simplifies maintenance, and empowers designers to modify game content without modifying source code.  
