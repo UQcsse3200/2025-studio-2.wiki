@@ -59,6 +59,10 @@ For each segment it:
 * draws core layer with fixed thickness
 * finally resets batch colour to white
 
+The following tests were run to ensure functionality:
+<p>
+
+
 * **`draw_shouldDrawCoreProperly()`**, two-point path (diagonal). Verifies:
   * `flush()` (happens at least once)
   * batch colour is set to beam colour for core
