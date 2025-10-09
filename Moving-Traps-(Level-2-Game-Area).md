@@ -9,6 +9,7 @@ The player must go through and complete this puzzle area to progress further in 
 
 The moving traps are created by attaching a trap to a moving platform, in the LevelTwoGameArea, through the PositionSyncComponent.
 
+_Currently waiting for the PositionSyncComponent to be pushed to main by the person who wrote it, then the moving traps will appear. Video displays area working in personal branch_
 ## Video of Area
 https://github.com/user-attachments/assets/1eb5f87b-970a-498b-a778-8d6b906a7bc8
 
