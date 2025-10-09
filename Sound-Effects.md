@@ -7,7 +7,7 @@ File: core/assets/sounds/thudsound.mp3
 
 **Triggered When:** The player collides with the ground or a hard surface after jumping.
 
-**Implemented In:** 
+**Implemented In:** PlayerActions
 
 
 ## Door Open Sound
@@ -25,7 +25,7 @@ File: core/assets/sounds/jetpacksound.mp3
 
 **Triggered When:** Player activates and uses the jetpack upgrade.
 
-**Implemented In:**
+**Implemented In:** PlayerActions
 
 
 ## Walking Sound
@@ -34,7 +34,7 @@ File: core/assets/sounds/walksound.mp3
 
 **Triggered When:** Player walks left or right on foot along a platform.
 
-**Implemented In: **
+**Implemented In:** PlayerActions
 
 
 ## Dash Sound
@@ -43,7 +43,7 @@ File: core/assets/sounds/dashsound.mp3
 
 **Triggered When:** Player performs a dash action.
 
-**Implemented In: **
+**Implemented In:** PlayerActions
 
 
 ## Death Sound
@@ -52,7 +52,7 @@ File: core/assets/sounds/deathsound.mp3
 
 **Triggered When:** Player health reaches zero and they die.
 
-**Implemented In: **
+**Implemented In:** DeathScreenDisplay
 
 
 ## Damage Sound
@@ -61,7 +61,7 @@ File: core/assets/sounds/damagesound.mp3
 
 **Triggered When:** Player takes damage but survives.
 
-**Implemented In: **
+**Implemented In:** PlayerAnimationController
 
 
 ## Button Click Sound
@@ -70,7 +70,7 @@ File: core/assets/sounds/buttonsound.mp3
 
 **Triggered When:** Player clicks a button in any UI screen
 
-**Implemented In:** 
+**Implemented In:** DeathScreenDisplay, MainMenuDisplay, SettingsMenuDisplay, CutsceneDisplay, SettingsTab, PauseMenuDisplay
 
 
 ## Interact/Pickup Sound
@@ -79,7 +79,7 @@ File: core/assets/sounds/pickupsound.mp3
 
 **Triggered When:** Player interacts with or collects an item.
 
-**Implemented In:** 
+**Implemented In:** PlayerActions
 
 
 ## Ladder Extending Sound
@@ -88,4 +88,4 @@ File: core/assets/sounds/laddersound.mp3
 
 **Triggered When:** Player deploys a ladder to extend it.
 
-**Implemented In: **
+**Implemented In: ** LevelOneGameArea
