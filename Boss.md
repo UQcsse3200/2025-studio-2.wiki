@@ -96,8 +96,9 @@ public void spawnBoss() {
 
 ```
 Check the boss's collider and instantly kill if the player's physics layer is touched. Then create a black hole effect to terminate the player's life.
-`
-}
+
+
+```}
 private void createBlackHole() {
     EntityService entityService = ServiceLocator.getEntityService();
     if (entityService == null) {
@@ -123,5 +124,5 @@ private void createBlackHole() {
     } catch (Exception e) {
     }
   }
-`
+```
 
