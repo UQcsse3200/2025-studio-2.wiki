@@ -18,7 +18,7 @@ The `selfDestructComponent` can be attached to any enemy that needs explosive be
 * Controls animation state, scaling and timing
 * Handles visual transition from idle to aggressive to explosion
 
-See [[Self Destruct Drone || Self Destruct Drone ]] for details on factory integration and expected drone behaviour.
+See [Self Destruct Drone](Self-Destruct-Drone) for details on factory integration and expected drone behaviour.
 
 ## Events
 * `selfExplosion`: Signals explosion trigger
