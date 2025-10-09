@@ -111,6 +111,7 @@ sequenceDiagram
     participant Texture as TextureRenderComponent
     participant Physics as PhysicsComponent
     participant Collider as ColliderComponent
+    participant TimerFactory as TimerSignFactory
 
     GameArea->>+Manager: new ButtonManagerComponent()
     GameArea->>+Factory: createPuzzleButton(isPressed=false, type="nothing", direction="right", ButtonComponentManager=manager)
@@ -127,12 +128,13 @@ sequenceDiagram
 
     Player->>Button: interact 'E'
 
-
     alt Player in range and facing correct direction
         Button->>Button: toggleButton()
         alt Button pressed
             Button->>Button: trigger "buttonToggled" true
             Button->>Manager: onButtonPressed()
+            Manager->>TimerFactory: createTimer(PUZZLE_TIME_LIMIT, buttonPos)
+            TimerFactory-->>Manager: return TimerSign
         else Button unpressed
             Button->>Button: trigger "buttonToggled" false
         end
