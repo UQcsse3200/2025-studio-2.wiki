@@ -98,7 +98,35 @@ public void spawnBoss() {
 Check the boss's collider and instantly kill if the player's physics layer is touched. Then create a black hole effect to terminate the player's life.
 
 
-```}
+```
+private void onCollisionStart(Fixture me, Fixture other) {
+    if (hitboxComponent.getFixture() != me) {
+      // Not triggered by hitbox, ignore
+      return;
+    }
+
+    if (!PhysicsLayer.contains(targetLayer, other.getFilterData().categoryBits)) {
+      // Doesn't match our target layer, ignore
+      return;
+    }
+
+    // Try to attack target.
+    Entity target = ((BodyUserData) other.getBody().getUserData()).entity;
+    CombatStatsComponent targetStats = target.getComponent(CombatStatsComponent.class);
+
+    entity.getEvents().trigger("touchKillStart");
+    createBlackHole();
+    target.setEnabled(false);
+
+    if (targetStats != null) {
+      Timer.schedule(new Timer.Task() {
+        @Override public void run() {
+          targetStats.hit(combatStats);
+        }
+      }, 1.5f);
+    }
+  }
+
 private void createBlackHole() {
     EntityService entityService = ServiceLocator.getEntityService();
     if (entityService == null) {
