@@ -1,0 +1,91 @@
+This page documents all custom sound effects added to the game, including where each is implemented and a brief description of what event triggers them. These sound effects enhance player feedback and immersion across various gameplay systems such as movement, interaction, and UI.
+
+
+## Thud Sound
+
+File: core/assets/sounds/thudsound.mp3
+
+**Triggered When:** The player collides with the ground or a hard surface after jumping.
+
+**Implemented In:** 
+
+
+## Door Open Sound
+
+File: core/assets/sounds/doorsound.mp3
+
+**Triggered When:** A locked door successfully unlocks and opens.
+
+**Implemented In:** DoorComponent
+
+
+## Jetpack Sound
+
+File: core/assets/sounds/jetpacksound.mp3
+
+**Triggered When:** Player activates and uses the jetpack upgrade.
+
+**Implemented In:**
+
+
+## Walking Sound
+
+File: core/assets/sounds/walksound.mp3
+
+**Triggered When:** Player walks left or right on foot along a platform.
+
+**Implemented In: **
+
+
+## Dash Sound
+
+File: core/assets/sounds/dashsound.mp3
+
+**Triggered When:** Player performs a dash action.
+
+**Implemented In: **
+
+
+## Death Sound
+
+File: core/assets/sounds/deathsound.mp3
+
+**Triggered When:** Player health reaches zero and they die.
+
+**Implemented In: **
+
+
+## Damage Sound
+
+File: core/assets/sounds/damagesound.mp3
+
+**Triggered When:** Player takes damage but survives.
+
+**Implemented In: **
+
+
+## Button Click Sound
+
+File: core/assets/sounds/buttonsound.mp3
+
+**Triggered When:** Player clicks a button in any UI screen
+
+**Implemented In:** 
+
+
+## Interact/Pickup Sound
+
+File: core/assets/sounds/pickupsound.mp3
+
+**Triggered When:** Player interacts with or collects an item.
+
+**Implemented In:** 
+
+
+## Ladder Extending Sound
+
+File: core/assets/sounds/laddersound.mp3
+
+**Triggered When:** Player deploys a ladder to extend it.
+
+**Implemented In: **
