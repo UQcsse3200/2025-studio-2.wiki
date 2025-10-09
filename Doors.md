@@ -72,14 +72,14 @@ Doors are paired to keys via the `target` string, which follows the `thing:descr
 **Spawn Door**
 
 ```java
-Entity door = ObstacleFactory.createDoor("pink-key", area, "forest");
+Entity door = ObstacleFactory.createDoor("pink-key", area, false,"forest");
 spawnEntityAt(door, new GridPoint2(3, 10), true, true);
 ```
 
 **Trigger Collision Manually**
 
 ```java
-Entity door = ObstacleFactory.createDoor("pink-key", area, "forest");
+Entity door = ObstacleFactory.createDoor("pink-key", area, true, "forest");
 Entity player = PlayerFactory.createPlayer();
 door.getEvents().trigger("onCollisionStart", player);
 ```
