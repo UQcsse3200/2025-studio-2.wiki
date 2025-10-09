@@ -15,6 +15,7 @@ The Boss adds several key components on top of the base enemy:
 * `BossTouchKillComponent` to instantly defeat the player on collision, triggering a black hole effect.
 * `CombatStatsComponent` with significantly higher health and damage values.
 * `BossAnimationController` to handle complex animation states (Chase, Laser, Generate Drone, Touch Kill).
+* `BossLaserAttackComponent` to shoot a laser and deal damage to the target.
 
 ## Task and Priorities
 
@@ -25,6 +26,8 @@ The Boss's core behaviour is a persistent `ChaseTask`, but the mechanics are dri
 `BossSpawnerComponent`: Manages the drone spawning lifecycle (Idle -> Triggered -> Spawning -> Cooldown).
 
 `BossTouchKillComponent`: Listens for collisions and triggers the instant-kill sequence.
+
+`BossLaserAttackComponent`: Manages the laser attack with a three-second Cooldown.
 
 ## Expected Behaviour
 The boss operates through several systems:
@@ -44,6 +47,32 @@ Idle/Chase | boss_chase | (Insert)
 Touch Kill | boss_touch_kill | (Insert Black Hole)
 Laser Shoot | boss_laser | (Insert Laser)
 Generate Drone | boss_generate_drone | (Insert)
+
+## **Design Example**
+
+- **Idle:**
+
+![Image](https://github.com/user-attachments/assets/792b2659-7e5b-4446-b767-25f4ff8427b6)
+
+- **Chase:**
+
+![Image](https://github.com/user-attachments/assets/6c49bc55-251b-4eac-a171-931a88bf3a08)
+
+- **Touch Kill:**
+
+![Image](https://github.com/user-attachments/assets/95776d6a-0ffa-470f-bd51-2b65711970ba)
+
+- **Laser Shoot:**
+
+![Image](https://github.com/user-attachments/assets/28aaed63-e049-4cf4-8400-6f7ee89b6af0)
+
+- **Generate Drone:**
+
+![Image](https://github.com/user-attachments/assets/cffcaec7-7860-4724-bf4d-1d3920dcefbe)
+
+- **Black Hole Effect:**
+
+![Image](https://github.com/user-attachments/assets/adea7b58-96a0-4051-897c-f8fb6bb3ac37)
 
 ## Example Usage
 Spawn the boss in the boss level game area. Drone spawning is automatically managed by the `BossSpawnerComponent` based on the provided triggers.
