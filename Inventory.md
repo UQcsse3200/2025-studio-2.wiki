@@ -25,9 +25,15 @@ void addItems(Bag bag, String itemId, int amount); // throws IllegalArgumentExce
 
 **Query**
 ```java
-Map<String, Integer> getInventory();     // Read-only view
-Map<String, Integer> getUpgrades();      // Read-only view
-Map<String, Integer> getObjectives();    // Read-only view
+Map<String, Integer> getInventory();                 // Read-only view
+Map<String, Integer> getUpgrades();                  // Read-only view
+Map<String, Integer> getObjectives();                // Read-only view
+
+Map<String, Integer> getInventoryCopy();             // Copy getter
+Map<String, Integer> getUpgradesCopy();              // Copy getter
+
+void setInventory(Map<String, Integer> inventory);   // Setter
+void setUpgrades(Map<String, Integer> upgrades);     // Setter
 
 boolean hasItem(Bag bag, String itemId); // true iff item present in the bag
 int getItemCount(Bag bag, String itemId);// 0 if absent
