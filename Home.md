@@ -128,7 +128,6 @@ You can use the navigation bar on the right to find the page you're looking for.
     * [[Chase | Enemy Chase Behaviour]]
     * [[Cooldown | Enemy Cooldown Behaviour]]
 * [[Boss | Boss]]
-    * [[Boss AI | LaserShoot & Deploy Drone System]]
 * Enemy Attack Behaviour
     * [[Bomber AI | Bomber AI & Bombing System]]
     * [[Projectiles & Explosions | Projectiles & Explosions]]
