@@ -1,19 +1,20 @@
 # Overview
-Timed buttons are a special type of button used in puzzles that add a complete puzzle to the game. They require the player to press down all the buttons that are a part of the puzzle in 15 seconds to complete the puzzle and spawn a player upgrade, otherwise they are all un-pressed simultaneously after the 15 seconds runs out. The timed puzzle buttons are managed by a ButtonManagerComponent which tracks their state and puzzle completion or failure.
+Timed buttons are a special type of button used in puzzles that add a complete puzzle to the game. They require the player to press down all the buttons that are a part of the puzzle in 15 seconds to complete the puzzle and spawn a player upgrade, otherwise they are all un-pressed simultaneously after the 15 seconds runs out. The time left on the puzzle can be seen through a timer sign animation that plays after the first button is pressed, and displays above whichever button is pressed first in the puzzle. The timed puzzle buttons are managed by a ButtonManagerComponent which tracks their state and puzzle completion or failure, as well as spawning the timer entity through the TimerSignFactory.
 
 Each timed button:
 - Uses the white button texture so its easier for the player to understand what they must do
 - Automatically unpresses after 15 seconds if puzzle not completed
 - Belongs to a ButtonManagerComponent that manages button puzzle group logic and triggering events on completion/failure
 - Has all regular button attributes and events
+- Sign Entity displayed above if it is the first button in the puzzle pressed
 
 These timed buttons increase the gameplay by adding an extra puzzle and trigger the spawning of player upgrades that also further the player through the game.
 
 ## Design
+**Timed Buttons**
+
 The textures are the same as regular timed buttons, to indicate that they are buttons that un-press automatically
 The textures are pixel art pngs of a button and a pushed button. The art was created in pixel art and slightly darker colours to be aligned with the agreed design style of the overall game.
-
-**Timed Buttons**
 
 <img width="100" height="125" alt="button" src="https://github.com/user-attachments/assets/16888ac0-b7e0-4a84-b9a1-4dfa2e189f23" />
 <img width="100" height="125" alt="button_pushed" src="https://github.com/user-attachments/assets/e97e69fe-93d9-4244-a79c-34d781777f6d" />
@@ -21,18 +22,23 @@ The textures are pixel art pngs of a button and a pushed button. The art was cre
 
 Like all other buttons they have a rotation variable in their creation (if none specified, it will be left facing) that changes the rotation of the entity so that it can be placed on either sides of walls, and on the roof and floor.
 
+**Timer Sign**
+
+The animation was created in pixel art and made to be brighter so it contrasts the dark background and can definitely be seen by the player. The bar animation indicates the time left as determined by the ButtonManagerComponent.
+
+<img src="https://github.com/user-attachments/assets/6c46742a-7871-4b95-8950-06d993a41f95" alt="sign_timer" width="250" height="280">
+
 ## Expected Behaviour
 Players will encounter groups of white buttons that they can tell are part of the timed button puzzle through the tooltip text displaying this information (including the time they have and the amount they must press). When the player collides with the button from the direction of the press part and presses the button 'E' the button gets visually pushed in. 
-- Pressing one of the buttons starts the countdown
+- Pressing one of the buttons starts the countdown and the timer sign displays, and beings going down
 - All buttons must be found and pressed before the timer expires
-- If successful (i.e. all pressed), a player upgrade is spawned
-- If unsuccessful, the player must try again. The buttons pushed in are reset to un-pressed and the timer stops
+- If successful (i.e. all pressed), a player upgrade is spawned and timer sign stops moving
+- If unsuccessful, the player must try again. The buttons pushed in are reset to un-pressed and the timer stops, the timer sign disappearing
 - Pressing any of the buttons again restarts the puzzle and it can be retried
+
 ### Video
 
-
-https://github.com/user-attachments/assets/d0ace0d7-220a-4bd4-9fd0-a4d917b73b3a
-
+https://github.com/user-attachments/assets/bcc0a124-c650-4695-9e59-2952d4ad0ca0
 
 
 ## Example Usages
