@@ -68,7 +68,7 @@ Entity button = new Entity()
 ---
 
 ## Future Improvements
-- Add **sound effects** on hover.  
+- Add **sound effects** on hover. (already on Main Menu)
 - Support **controller/keyboard focus** as a hover equivalent.  
 - Allow **custom animations** (e.g., scaling, pulsing).  
 
@@ -79,3 +79,4 @@ Entity button = new Entity()
 - `MinimapDisplay`  
 - `GameAreaDisplay`  
 - `MainGameScreen` (wires hover logic into UI creation)  
+<img width="1312" height="833" alt="image" src="https://github.com/user-attachments/assets/443f0b2e-13ca-4f19-bfb6-b7b34a5082d5" />
