@@ -50,6 +50,41 @@ Second playable level, providing a base structure for further gameplay additions
 
 ---
 
+## Level Three
+
+### Purpose  
+Third playable level of the game. Focused on **timing and puzzle mechanics** rather than classic platforming. Designed as a **vertical ascent** that prepares the player for the upcoming boss encounter by testing spatial awareness, timing precision, and trigger-based puzzles.  
+
+### Key Features  
+- **Vertical Layout** – level flow is upward rather than horizontal, emphasizing climbing and timing.  
+- **Pressure Plate Puzzles** – plates linked to platforms and collectables; players must activate to get key so as to progress.  
+- **Timed Moving Platforms** – horizontal paths with defined `speed` and `range`, requiring precise toggle on and off.  
+- **Hidden/Triggered Collectables** – upgrades and keys revealed only when puzzle conditions are met.  
+- **Transition Doors with `levelId`** – leads directly toward the boss arena; progression gates ensure the player cannot skip puzzle sections.  
+- **Enemy Interference** – patrolling drones positioned to disrupt puzzle solving and platform timing.  
+
+### Flow  
+1. **Spawn** – player enters at the base of the vertical play.  
+2. **Early Section** – pressure plates reveal hidden key collectables; the player must figure out how to place a box on a moving pressure plate to progress.  
+3. **Mid Section** – moving platforms and drones force the player to balance combat with precise timing.  
+4. **Laser Chamber** – player must manipulate platforms to redirect beams and unlock the hidden jetpack to continue climbing.  
+5. **Upper Section** – enemies patrol narrow paths; the player must avoid them and press a button to shut off a blocking laser barrier.  
+6. **Exit** – reaching the top transition door triggers a `doorEntered` event that loads the boss entry level via `switchArea(levelId, player)`.  
+  
+### Testing Notes  
+- Testing deferred to next sprint due to resource constraints.  
+- Priority checks:  
+  - Plate ↔ platform/collectable linking logic.  
+  - Timed movement of platforms.  
+  - Door transition to boss level.  
+  - Balance of puzzle timing vs. combat difficulty.  
+
+**See also:**  
+- [Spawner System](Spawner-System)  
+- [DoorComponent](DoorComponent)  
+
+---
+
 ## Boss Level
 
 ### Purpose
