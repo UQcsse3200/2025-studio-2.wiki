@@ -46,6 +46,18 @@ Validated that configs containing different effect types (e.g., `heal`, `buff_sp
 
 Confirmed stability when the same effect type appears multiple times. For example, three identical `count` effects resulted in three handler invocations, with no missed or merged calls.
 
+### Read-only getters
+
+Confirmed that if any write operations are performed on the returned `UnmodifiableMap<>` object, an `UnsupportedOperationException` is thrown.
+
+### Copy getters
+
+Confirmed that the `Map<>` objects returned are copies, with changes applied to them not affecting the original bags.
+
+### Setters
+
+Confirmed that setting the inventory/upgrades to a given map _copies_ all of the values, with the `InventoryComponents` fields remaining independent from the passed argument Maps.
+
 ## Pending / Future Tests
 
 Negative or invalid inputs (e.g., negative quantities, null or blank IDs) have not been asserted in these tests; behaviour should be specified and validated (reject, throw, or no-op) to lock down the contract. If serialization or event emission exists for inventory changes, additional tests should confirm event payloads and that serialization round-trips preserve counts. If a `clear()` method is available, a test should confirm all counts reset to zero and presence is cleared.Negative or invalid input handling (e.g., `effect.type == null`, malformed `EffectConfig` values) has not been asserted; behaviour should be specified and locked down (treat as unknown, throw, or no-op). If `applyEffects` is extended in future to emit events or log output, additional tests should confirm the payloads and side effects.
