@@ -42,10 +42,12 @@ Drone animations reflect the current AI behaviour.
 ## Example Usage
 ```
 // In game area
-Vector2 p(int x, int y) return terrain.tileToWorldPosition(new GridPoint2(x, y));
+public void spawnDrone() {
+    Vector2 p(int x, int y) return terrain.tileToWorldPosition(new GridPoint2(x, y));
 
-Entity drone = EnemyFactory.createDrone(player, p(2, 11));
-drone.addComponent(new ActivationComponent("securityCamId");
+    Entity drone = EnemyFactory.createDrone(player, p(2, 11));
+    drone.addComponent(new ActivationComponent("securityCamId");
 
-spawnEntityAt(drone, new GridPoint2(2, 11), true, true);
+    spawnEntityAt(drone, new GridPoint2(2, 11), true, true);
+}
 ```
