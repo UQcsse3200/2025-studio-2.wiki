@@ -88,4 +88,4 @@ This page documents all custom sound effects added to the game, including where 
 
 **Triggered When:** Player deploys a ladder to extend it.
 
-**Implemented In: ** LevelOneGameArea
+**Implemented In:** LevelOneGameArea
