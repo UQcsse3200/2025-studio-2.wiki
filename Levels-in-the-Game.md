@@ -136,6 +136,7 @@ These lines should be removed from the production code before the final sprint.
 ## Related Files
 - `core/src/main/java/com/csse3200/game/areas/LevelOneGameArea.java`
 - `core/src/main/java/com/csse3200/game/areas/LevelTwoGameArea.java`
+- `core/src/main/java/com/csse3200/game/areas/LevelThreeGameArea.java`
 - `core/src/main/java/com/csse3200/game/areas/TemplateGameArea.java`
 - `core/src/main/java/com/csse3200/game/areas/BossLevelGameArea.java`
 - `core/src/main/java/com/csse3200/game/entities/factories/PlatformFactory.java`
