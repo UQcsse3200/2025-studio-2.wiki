@@ -2,7 +2,9 @@
 
 A **door** is a locked component that blocks player progression until it is opened with the correct **key**. Doors are paired with keys via a shared `target` string: the player must hold a matching key in their [`Inventory`](Inventory) to unlock the door on collision. See [`Keys`](Keys) for details on key collection, and [`Collectables`](Collectables) for the general pickup framework.
 
-Additionally, doors carry a `levelId` to indicate the target game area they lead to. When door is open and the player enters, the door triggers a transition event so the game can switch areas.
+The `DoorComponent` now supports both static doors (barriers that never transition areas) and transition doors (doors that move the player into another game area when opened). Switch and door logic has been consolidated into the component for easier maintenance.
+
+The `levelId` field indicates the target game area that a door leads to. When the door is open and the player enters, the component triggers a `doorEntered` transition event so the game can handle switching areas.
 
 ### Implementation
 
