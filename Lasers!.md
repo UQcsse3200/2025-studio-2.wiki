@@ -61,7 +61,7 @@ laserDetector.getEvents().addListener("detectingStart", /* -- RUN CODE -- */);
 laserDetector.getEvents().addListener("detectingStop", /* -- RUN CODE -- */);
 ```
 
-# Laser Emitter Summary
+# Laser Emitter Summary (nerd stuff)
 
 The laser emitter essentially is responsible for generating a list of ordered points where at which the laser beam collides with a surface. It then determines if the surface is a reflector or a blocking physics layer and either runs the calculation again or simply stops and finalises the positions list. Here is a more in-depth description of the process:
 
