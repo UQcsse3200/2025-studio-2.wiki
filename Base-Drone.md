@@ -40,6 +40,8 @@ Drone animations reflect the current AI behaviour.
 | ![idle](https://github.com/user-attachments/assets/3f704bcb-68ca-436d-9c42-57eb4028b8f0) | (Insert) | (Insert) |
 
 ## Example Usage
+Spawn drones in game areas with activation component.
+
 ```
 // In game area
 public void spawnDrone() {
@@ -51,3 +53,7 @@ public void spawnDrone() {
     spawnEntityAt(drone, new GridPoint2(2, 11), true, true);
 }
 ```
+
+High Level Sequence Diagram:
+
+<img width="1116" height="942" alt="image" src="https://github.com/user-attachments/assets/ad2916e0-1cb2-4208-96c4-d416eccb7ec8" />
