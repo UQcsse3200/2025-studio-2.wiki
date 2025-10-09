@@ -18,7 +18,6 @@ Unit tests focus on the core spawning logic without requiring complex physics or
 * `handlesEmptyTriggerList()` - Ensures handling of empty trigger configurations
 
 ### Trigger Activation Logic
-* `activatesTriggerWhenPlayerReachesPosition()` - Validates trigger activation when player X ≥ trigger X
 * `doesNotActivateTriggerWhenPlayerNotAtPosition()` - Confirms no activation when player hasn't reached threshold
 
 ### Reset & Cleanup
