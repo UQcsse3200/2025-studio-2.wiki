@@ -50,5 +50,40 @@ Throughout these tests;
 
 ### `draw`
 
+For each segment it:
+* computes `len` and `angleDeg` via `atan2`
+* flushes the batch
+* switches to additive blending
+* draws glow layers from outer to inner (descending `s`), each with thicker `t` to lower alpha
+* flushes, restores normal blending
+* draws core layer with fixed thickness
+* finally resets batch colour to white
+
+* **`draw_shouldDrawCoreProperly()`**, two-point path (diagonal). Verifies:
+  * `flush()` (happens at least once)
+  * batch colour is set to beam colour for core
+  * a `draw()` call with the expected origin, size (`len * THICKNESS`), and rotation (`angleDeg`)
+  * colour is reset to (`1, 1, 1, 1`) after rendering
+
+* **`draw_shouldDoGlowPassBeforeCore()`**, verifies strict call order for one segment. Confirms glow-first, additive blending, and the correct per-step thickness/alpha math:
+  * `flush()`
+  * `setBlendFunction(SRC_ALPHA, ONE)`
+  * [loop of `setColor(glow)` and `draw()` `GLOW_STEPS` times]
+  * `flush()`
+  * `setBlendFunction(SRC_ALPHA, ONE_MINUS_SRC_ALPHA)`
+  * (core draw happens later and not asserted here)
+ 
+* **`draw_shouldDoMultipleCoreDraws()`**, three points (two segments). Verifies:
+  * `flush()` twice per segment (pre-glow and pre-core draws), so 4 total
+  * per-segment core draw order (in order verification)
+  * correct `draw()` parameters for each core,
+  * final reset to white
+
+# Visual Checks
+
+Laser were tested and checked extensively through visual inspection and play testing to ensure there were no unexpected bugs and that laser performed smoothly while still looking good.
+
+
+
 
 
