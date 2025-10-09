@@ -131,7 +131,7 @@ You can use the navigation bar on the right to find the page you're looking for.
     * [[Bomber AI | Bomber AI & Bombing System]]
     * [[Projectiles & Explosions | Projectiles & Explosions]]
     * [Self Destruction](https://github.com/UQcsse3200/2025-studio-2/wiki/Enemy-Drone-Self-Destruction-System)
-    * [[Boss AI | LaserShoot & Deploy Drone System]]
+
 
 
 * Test Plans
