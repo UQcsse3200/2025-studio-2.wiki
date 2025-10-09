@@ -1,3 +1,9 @@
+# Leaderboard Test Plan
+To fully test the Leaderboard class I examined the three main methods (and their overloads) and brainstormed both smoke tests and boundary tests which would cover the main and edge test cases. This included adding names and times to the leaderboard, reading and writing the data correctly. Ensuring that times weren't overwritten if they were slower, and other similar tests. These were also verified manually by inspecting both the leaderboard.json file and the in game Leaderboard display.
+
+# Leaderboard Display
+The leaderboard display was manually verified to be working through numerous tests. It consists of the LeaderboardDisplay, LeaderboardActions and LeaderboardScreen. LeaderboardScreen instantiates LeaderboardDisplay and LeaderboardActions which respectively create the screen which displays the times of each player and enable the exit button functionality
+
 `public HashMap<String, Long> readData()`
 
 To be tested in: `public void testReadData()`. This will test whether the data is correctly read from the file after being written and that the data is equivalent to what was written. Also tested in `public void testHashMapSize()` which asserts that the correct amount of data was read.
