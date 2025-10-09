@@ -77,31 +77,35 @@ laser.getEvents().trigger("shootLaser");
 ```java
 public void render(float delta) {
     if (!paused) {
-        updateCameraFollow();
-        physicsEngine.update();
-        ServiceLocator.getEntityService().update();
+      // Update camera position to follow player
+      updateCameraFollow();
 
-        // Jump-based laser activation for Level 1 & 2
-        if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
-            if (gameArea instanceof LevelOneGameArea levelOneArea) {
-                levelOneArea.laserShowerChecker(delta);
-            } else if (gameArea instanceof LevelTwoGameArea levelTwoArea) {
-                levelTwoArea.laserShowerChecker(delta);
-            }
-        }
+          physicsEngine.update();
+          ServiceLocator.getEntityService().update();
+          if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) {
+              jumpCount++;
+              if (gameArea instanceof LevelOneGameArea levelOneArea && jumpCount == 30) {
+                  levelOneArea.laserShowerChecker(delta);  //call laserShowerChecker when game Area id Level 1 and when jump count is 30
+                  jumpCount = 0;
+              }else if (gameArea instanceof LevelTwoGameArea levelTwoArea&& jumpCount == 20) {
+                  levelTwoArea.laserShowerChecker(delta);  //call laserShowerChecker when game Area id Level 2 and when jump count is 20
 
-        // Timed laser spawn for Boss Level
-        laserTimer += delta;
-        if (laserTimer >= 50f) {
-            if (gameArea instanceof BossLevelGameArea bossLevel) {
-                bossLevel.spawnLaserShower(); // spawn lasers
-            }
-            laserTimer = 0f; // reset timer
-        }
-    }
+                  jumpCount = 0;
+              }
+          }
+          laserTimer += delta;
 
-    renderer.render(lightingEngine); // render dynamic lights
-}
+          // Check if 50 seconds have passed
+          if (laserTimer >= 50f) {
+              if (gameArea instanceof BossLevelGameArea bossLevel) {
+                  bossLevel.spawnLaserShower(); // spawn lasers
+              }
+              laserTimer = 0f; // reset timer
+          }
+
+      }
+      renderer.render(lightingEngine);  // new render flow used to render lights in the game screen only.
+  }
 ```
 
 ## key Points
