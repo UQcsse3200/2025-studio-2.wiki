@@ -93,4 +93,33 @@ public void spawnBoss() {
     boss.addComponent(new BossSpawnerComponent(spawnTriggers, 4.0f));
 
     spawnEntityAt(boss, new GridPoint2(5, 8), true, true);
+
+Check the boss's collider and instantly kill if the player's physics layer is touched. Then create a black hole effect to terminate the player's life.
 }```
+private void createBlackHole() {
+    EntityService entityService = ServiceLocator.getEntityService();
+    if (entityService == null) {
+      return;
+    }
+
+    try {
+      final Vector2 pos = entity.getCenterPosition().cpy();
+      final float r = 20f;
+
+      Entity blackhole = ExplosionFactory.createBlackHole(pos, r);
+      if (blackhole != null) {
+        entityService.register(blackhole);
+
+        Timer.schedule(new Timer.Task() {
+          @Override public void run() {
+            if (blackhole != null) {
+              blackhole.dispose();
+            }
+          }
+        }, 5f);
+      }
+    } catch (Exception e) {
+    }
+  }
+``
+
