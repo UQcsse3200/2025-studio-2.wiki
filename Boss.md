@@ -154,3 +154,33 @@ private void createBlackHole() {
   }
 ```
 
+Detected the player's position and shot a laser to that position; the laser deals damage and knocks back the target for a bit.
+```
+private void spawnBossLaser() {
+        Vector2 bossPosition = entity.getCenterPosition().cpy();
+        Vector2 playerPosition = target.getCenterPosition().cpy();
+        // Calculate the angle from boss to player
+        Vector2 direction = playerPosition.sub(bossPosition);
+        float angleRadians = direction.angleRad();
+        float angleDegrees = direction.angleDeg();
+        entity.getEvents().trigger("shootLaserStart");
+
+        Timer.schedule(new Timer.Task() {
+            @Override
+            public void run() {
+                Entity laser = BossLaserFactory.createBossLaser(target,angleDegrees-10f);
+                laser.setScale(7f,500f);
+                laser.setPosition(bossPosition.x+0.8f, bossPosition.y+0.5f);
+                ServiceLocator.getEntityService().register(laser);
+
+                Timer.schedule(new Timer.Task() {
+                    @Override
+                    public void run() {
+                        laser.dispose();
+                    }
+                }, 1f);
+            }
+        }, 0.8f);
+    }
+```
+
