@@ -149,74 +149,103 @@ Entities can reference each other through `id` and `linked`.
 
 ## Diagrams  
 
-### 1. System Flow  
+**UML**
 
 ```mermaid
-flowchart LR
-    A[Config JSON] --> B[Spawner]
-    B --> C[SpawnRegistry]
-    C --> D[Factory Method]
-    D --> E[Entity]
-    E --> F[EntityService]
-    F --> G[Game World]
+classDiagram
+    direction LR
 
-    E -.-> H[Linking System (id/linked)]
-    H --> E
+    class LevelConfig {
+      +name: String
+      +mapSize: int[2]
+      +playerSpawn: int[2]
+      +miniMap: String
+      +entities: List<E>
+    }
+
+    class E {
+      +type: EntityType
+      +subtype: Subtype
+      +id: String
+      +linked: String
+      +target: String
+      +levelId: String
+      +tooltip: String
+      +extra: String
+      +direction: String
+      +x: int
+      +y: int
+      +sx: float
+      +sy: float
+      +speed: float
+      +range: float
+      +rotation: float
+      +dx: float
+      +dy: float
+      +safeX: float
+      +safeY: float
+      +centerX: boolean
+      +centerY: boolean
+    }
+
+    class EntityType {
+      <<enum>>
+    }
+
+    class Subtype {
+      <<enum>>
+    }
+
+    class Spawner {
+      +spawnAll(cfg: LevelConfig): void
+      -linkEntities(): void
+      -addIdentifier(e: Entity, id: String): void
+    }
+
+    class SpawnRegistry {
+      +register(type: EntityType, factory: EntityFactory): void
+      +create(e: E): Entity
+      -factories: Map
+    }
+
+    class EntityFactory {
+      <<interface>>
+      +create(e: E): Entity
+    }
+
+    class DoorFactory
+    class CollectableFactory
+    class PlatformFactory
+    class EnemyFactory
+    class ObstacleFactory
+
+    class Entity
+    class EntityService {
+      +register(e: Entity): void
+      +unregister(e: Entity): void
+      -entities: List
+    }
+
+    %% relationships
+    LevelConfig o-- E
+    E --> EntityType
+    E --> Subtype
+
+    Spawner --> LevelConfig
+    Spawner --> SpawnRegistry
+    Spawner --> EntityService
+    Spawner --> Entity : spawns
+
+    SpawnRegistry o-- EntityFactory
+    DoorFactory ..|> EntityFactory
+    CollectableFactory ..|> EntityFactory
+    PlatformFactory ..|> EntityFactory
+    EnemyFactory ..|> EntityFactory
+    ObstacleFactory ..|> EntityFactory
+
+    EntityService --> Entity : registers
+
 ```
-
-### 2. Class Diagram  
-
-```plantuml
-@startuml
-class EntityArgs {
-  +String type
-  +String subtype
-  +String id
-  +String linked
-  +String levelId
-  +String target
-  +float x, y
-  +float sx, sy
-  +float dx, dy
-  +float speed
-  +float range
-  +float rotation
-  +String extra
-  +boolean centerX, centerY
-  +float safeX, safeY
-}
-
-class Spawner {
-  +spawn(args: EntityArgs): Entity
-}
-
-class SpawnRegistry {
-  +register(type: String, factory: Function<EntityArgs, Entity>)
-  +create(args: EntityArgs): Entity
-}
-
-class Entity
-class EntityService {
-  +register(e: Entity)
-}
-
-Spawner --> SpawnRegistry
-SpawnRegistry --> Entity
-Spawner --> EntityArgs
-EntityService --> Entity
-@enduml
-```
-
-### 3. Linking Example  
-
-```mermaid
-graph TD
-    Plate[PressurePlate (linked: movingPlatform1)]
-    Platform[Platform (id: movingPlatform1)]
-
-    Plate -- triggers --> Platform
-```
-
 ## Benefits  
 
 - **Data-driven**: Entities defined in JSON, not hardcoded.  
