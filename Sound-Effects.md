@@ -3,7 +3,7 @@ This page documents all custom sound effects added to the game, including where 
 
 ## Thud Sound
 
-File: core/assets/sounds/thudsound.mp3
+**File:** core/assets/sounds/thudsound.mp3
 
 **Triggered When:** The player collides with the ground or a hard surface after jumping.
 
@@ -12,7 +12,7 @@ File: core/assets/sounds/thudsound.mp3
 
 ## Door Open Sound
 
-File: core/assets/sounds/doorsound.mp3
+**File:** core/assets/sounds/doorsound.mp3
 
 **Triggered When:** A locked door successfully unlocks and opens.
 
@@ -21,7 +21,7 @@ File: core/assets/sounds/doorsound.mp3
 
 ## Jetpack Sound
 
-File: core/assets/sounds/jetpacksound.mp3
+**File:** core/assets/sounds/jetpacksound.mp3
 
 **Triggered When:** Player activates and uses the jetpack upgrade.
 
@@ -30,7 +30,7 @@ File: core/assets/sounds/jetpacksound.mp3
 
 ## Walking Sound
 
-File: core/assets/sounds/walksound.mp3
+**File:** core/assets/sounds/walksound.mp3
 
 **Triggered When:** Player walks left or right on foot along a platform.
 
@@ -39,7 +39,7 @@ File: core/assets/sounds/walksound.mp3
 
 ## Dash Sound
 
-File: core/assets/sounds/dashsound.mp3
+**File:** core/assets/sounds/dashsound.mp3
 
 **Triggered When:** Player performs a dash action.
 
@@ -48,7 +48,7 @@ File: core/assets/sounds/dashsound.mp3
 
 ## Death Sound
 
-File: core/assets/sounds/deathsound.mp3
+**File:** core/assets/sounds/deathsound.mp3
 
 **Triggered When:** Player health reaches zero and they die.
 
@@ -57,7 +57,7 @@ File: core/assets/sounds/deathsound.mp3
 
 ## Damage Sound
 
-File: core/assets/sounds/damagesound.mp3
+**File:** core/assets/sounds/damagesound.mp3
 
 **Triggered When:** Player takes damage but survives.
 
@@ -66,7 +66,7 @@ File: core/assets/sounds/damagesound.mp3
 
 ## Button Click Sound
 
-File: core/assets/sounds/buttonsound.mp3
+**File:** core/assets/sounds/buttonsound.mp3
 
 **Triggered When:** Player clicks a button in any UI screen
 
@@ -75,7 +75,7 @@ File: core/assets/sounds/buttonsound.mp3
 
 ## Interact/Pickup Sound
 
-File: core/assets/sounds/pickupsound.mp3
+**File:** core/assets/sounds/pickupsound.mp3
 
 **Triggered When:** Player interacts with or collects an item.
 
@@ -84,7 +84,7 @@ File: core/assets/sounds/pickupsound.mp3
 
 ## Ladder Extending Sound
 
-File: core/assets/sounds/laddersound.mp3
+**File:** core/assets/sounds/laddersound.mp3
 
 **Triggered When:** Player deploys a ladder to extend it.
 
