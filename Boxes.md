@@ -2,44 +2,36 @@
 Boxes are static or moveable objects that can be found in various locations on the game map. They may be used in puzzles or for other tasks.
 
 The type or behaviour of a box can be easily distinguished by its colour.  This allows a player to quickly recognise and interact with it while traversing the map.   
-Image | Box Type   | Box Colour | Purpose                                                                                  |
-------|------------|------------|------------------------------------------------------------------------------------------|  
-![white_box](https://github.com/user-attachments/assets/e483a260-c432-4f97-af1a-756393c082b9)| Static     | White      | Stationary box used as a stable step, to block movement, or to hide from security lights |
-![blue_box](https://github.com/user-attachments/assets/0cbda8d7-b325-4db8-8847-b5da74c55bd8)| Moveable   | Blue       | Moveable box that can be pushed or lifted by the player |
-![orange_box](https://github.com/user-attachments/assets/fb10b0a3-ddd5-4748-9e54-5f1c81978fcf)| Autonomous | Orange | Box that automatically moves along a predefined path  (See also [Bats](https://github.com/UQcsse3200/2025-studio-2.wiki.git)) |
-![red_box](https://github.com/user-attachments/assets/5f2e9871-b23f-4aff-b7f5-8949e78859c7)| Explodable | Red        | Careful!  These are known to explode  (not yet implemented) |
-
-## Video
-<a href="https://youtu.be/Sn-CMdhg2zw">
-  <img src="https://github.com/user-attachments/assets/2ba85203-0ed0-4f29-8f53-f0f9cd284aa8" width="200" height="220" alt="Box demo" />
-</a>
+Image | Box Type   | Purpose                                                                                  |
+------|------------|------------------------------------------------------------------------------------------|  
+<img width="32" height="32" alt="cube" src="https://github.com/user-attachments/assets/695b7264-640e-411c-8e48-e112eafe5811" />| Moveable   | Moveable box that can be pushed or lifted by the player |
+<img width="32" height="32" alt="heavy-cube" src="https://github.com/user-attachments/assets/22ab698a-ce1c-4fbc-95d2-651f73103486" />| Weighted | Moveable box which has a slightly higher gravity and can be used on pressure plates|
+<img width="32" height="32" alt="mirror-cube-off" src="https://github.com/user-attachments/assets/ba6e86c5-b9d2-4169-b121-b4f79d172020" />| Reflector | Moveable box which has the ability to reflect [[Lasers!]]
+![orange_box](https://github.com/user-attachments/assets/fb10b0a3-ddd5-4748-9e54-5f1c81978fcf)| Autonomous | Box that automatically moves along a predefined path  (See also [Bats](https://github.com/UQcsse3200/2025-studio-2.wiki.git)) |
 
 ## Implementation Details
 All box entities are created in the `BoxFactory` class and rendered using a 2d pixel image in .pgn format.  
 All boxes are scaled to half a world unit.
 
-**Static Box**  
-* Physics body type:  StaticBody  
-* Collider layer:  OBSTACLE    
-* Cannot be moved by the player.  
-* Player can hide behind box from the security light.  
-* This box is not yet positioned in the new Level One map area, because other map features and objects will likely perform this function.
-
 **Moveable Box**  
 * Physics body type: DynamicBody  
-* Collider layer:  OBSTACLE, with density, friction and restitution configured in preparation for gravity / falling mechanics  
-* Player can push box automatically with their body (no interaction other than collision required).  
-* Player can lift or drop the box by interacting with it (pressing 'E').
-* Once lifted, the box is carried by the player until dropped by the player.
-* Can be used by the player as moveable puzzle pieces or to access hard-to-reach areas. 
-* This box is not yet positioned in the new Level One map area. 
+* Collider layer: `OBSTACLE`, with density, friction and restitution configured in preparation for gravity / falling mechanics  
+* Player can push box automatically with their body (no interaction other than collision required)
+* Player can lift or drop the box by interacting with it (pressing 'E')
+* Once lifted, the box is carried around the player until dropped by the player
+* Can be used by the player as moveable puzzle pieces or to access hard-to-reach areas 
+* When lifting the box it moves around the player in the direction of the mouse cursor
+* When dropped off of the map the box returns to its original position
 
-**Autonomous Box**   
-* Physics body type: KinematicBody  
-* Collider layer: OBSTACLE  
-* Movement: Moves automatically along a predefined path, reversing direction upon reaching either boundary.  
-* Not affected by gravity or collision with the player or other objects.    
-* Can be used in the game as moveable obstacles that the player has to avoid or navigate around.<br>
+**Weighted Box**
+* Similar to a normal moveable box but with a higher gravity
+* Can be used to press down pressure plates
+* Otherwise as all the same settings/interactions as a regular box
+
+**Reflector Box**
+* Similar to the other moveable box types
+* Has the physics layer: `LASER_REFLECTOR`, which is able to reflect the laser beams
+* The box is semi-transparent in the middle and glows when touching a laser
 
 **New Autonomous Box - Updated in Sprint 2**<br>
 Now fully configurable via new **AutonomousBoxBuilder** in BoxFactory (uses the _**Builder Pattern**_):<br>  
@@ -81,7 +73,14 @@ The `ObjectContactListener` class is responsible for detecting collisions betwee
 When a player moves within range of a moveable (blue) box, the listener notifies the box via the `MoveableBoxComponent.setPlayerInRangeOfBox()` method. A player can only interact with the box (pressing 'E' to lift/drop) when they are within the required range for that interaction.  
 _Code in ObjectContactListener has been updated from initial code (ButtonContactListener) written by Alice (Team 3)_
 
-## How to Spawn Boxes During Development
-Boxes can be manually set to spawn at various coordinates at the start of the game, via the `ForestGameArea.spawnBoxes()` method.  
-Boxes are spawned for demonstration purposes at the moment.  Their final placement in the game will change.  
-The call to `spawnBoxes()` can be commented out to remove the boxes from the game screen during development. 
+## How to Spawn Boxes 
+Boxes can be spawned in using the `BoxFactory`. All different boxes have a different creation method, an example of these can be seen below:
+
+```java
+// to spawn the normal boxes
+Entity normalBox = BoxFactory.createMoveableBox();
+// to spawn the weighted boxes
+Entity weightedBox = BoxFactory.createWeightedBox();
+// to spawn the reflector boxes
+Entity reflectorBox = BoxFactory.createReflectorBox();
+```
