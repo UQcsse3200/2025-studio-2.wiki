@@ -13,7 +13,7 @@ Simple diagram of enemy factory with variant branches
 | Variant | Description |
 | -------- | ------- |
 | [Base Drone](Base-Drone) | Minimal enemy that chases player on activation. |
-| [[Patrolling Drone | Base Patrolling Drone]] | Extends base drone with default waypoint-based movement |
-| [[Bomber Drones | Bomber Drone Variants ]] | Equipped with cone light detection; hovers above target and drops bombs. |
-| [[Auto-Bomber Drone | Automatic Bomber Drone ]] | Patrols continuously and drops bombs at fixed intervals without activation. |
+| [Patrolling Drone](Base-Patrolling-Drone) | Extends base drone with default waypoint-based movement |
+| [Bomber Drones](Bomber-Drone-Variants) | Equipped with cone light detection; hovers above target and drops bombs. |
+| [Auto-Bomber Drone](Automatic-Bomber-Drone) | Patrols continuously and drops bombs at fixed intervals without activation. |
 | [Self-Destruct Drone](Self-Destruct-Drone) | Chases the player and detonates on proximity. |
