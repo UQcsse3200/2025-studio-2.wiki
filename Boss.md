@@ -2,8 +2,10 @@
 
 Dr. Gordon Freeman is the final boss entity, implemented as an AI-driven enemy with camera-fixed positioning and multi-phase attack patterns. The boss operates as a composite entity built upon the base enemy framework, extending it with specialised components for drone spawn management, positional anchoring, and instant-kill mechanics.
 
-Related: 
+**Related:** 
+
 Boss Enemy Creation #173
+
 Enemy Boss Type - Dr. Gordon Freeman #198
 
 ## Implementation
