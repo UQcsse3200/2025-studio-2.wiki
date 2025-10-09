@@ -38,11 +38,16 @@ Drone animations reflect the current AI behaviour.
 ## Example Usage
 ```
 // In game area
-Vector2 p(int x, int y) return terrain.tileToWorldPosition(new GridPoint2(x, y));
-Vector2[] route = { p(4, 11), p(8, 11), p(8, 13), p(4, 13) };
+public void spawnPatrollingDrone() {
+    Vector2 p(int x, int y) return terrain.tileToWorldPosition(new GridPoint2(x, y));
+    Vector2[] route = { p(4, 11), p(8, 11), p(8, 13), p(4, 13) };
 
-Entity drone = EnemyFactory.createPatrollingDrone(player, route);
-drone.addComponent(new ActivationComponent("securityCamId");
+    Entity drone = EnemyFactory.createPatrollingDrone(player, route);
+    drone.addComponent(new ActivationComponent("securityCamId");
 
-spawnEntityAt(drone, new GridPoint2(4, 11), true, true);
+    spawnEntityAt(drone, new GridPoint2(4, 11), true, true);
+}
 ```
+
+<img width="932" height="944" alt="PatrollingDroneSequence" src="https://github.com/user-attachments/assets/9be90094-775b-446f-a52d-5588161fb206" />
+
