@@ -147,7 +147,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [Death Screen](Death-Screen)
 
 ## World
-@ [Entity Spawner Syste](Entity-Spawner-System)
+* [Entity Spawner System](Entity-Spawner-System)
 * [Levels in the game](Levels-in-the-Game)
 * [Sound Effects](Sound-Effects)
 * Entities and Components
