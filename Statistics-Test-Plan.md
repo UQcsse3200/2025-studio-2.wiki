@@ -45,7 +45,7 @@ This method tested in the unit test `testAddDeathIncrementsCorrectly` where a mo
 
 `unlockAchievement`
 
-This method tested in the unit test `testUnlockedAchievements`. Currently the logic for this method is incomplete. Temporary testing for this logic involves just incrementing the `achievementsUnlocked` field and checking if the field has been updated correctly.
+This method tested in the unit test `testUnlockedAchievements` where an AchievementService object and AchievementListener are mocked to assist with testing. First, call level started and then level completed on level 1. Then check if the `LEVEL_1_COMPLETE` and `STAMINA_MASTER` achievements have been unlocked since the previous calls mock level 1 being completed. The `STAMINA_MASTER` achievement involving completing level 1 without depleting the stamina bar should be unlocked as well since stamina was never mocked to be depleted. Then finally check if the achievements unlocked counter is at 2.
 
 ### Loading and Saving Testing
 
