@@ -18,6 +18,15 @@ The **door key** no longer spawns near the door.  Instead the player is required
 
 The player upgrades **glide** and **jetpack** were removed from Level One. 
 
+## Further Object Changes (Sprint 4)
+Existing objects were moved and new objects were introducted in Level 4 to polish the appearance and playability of Level One, as follows: 
+- The **Jump Tutorial** image was placed in the pit, which is the first object the player should single-jump over).
+- The **Codex Terminal** was moved to the left of the player's spawn position.
+- The **Box-activated Pressure Plate** near the start of Level One was repositioned on **new Platforms** in the top right corner of Level One. 
+- The **pressurePlatePlatform** near the start of Level One was repositioned in the top right corner, and a second pressurePlatePlatform was also created.  Both of these pressurePlatePlatforms are activated by the repositioned box-activated Pressure Plate. 
+- A **new weighted box** was spawned to activate the pressure plate in the top right corner.
+- A **new Platform** was spawned underneath the doorway, and the **Computer Terminal** is now situated on this new terminal
+
 ## Character movement
 The character has access to a lot of movement abilities at the start of the game. Some of these increase the player's horizontal or vertical jump distance.<br>
 
