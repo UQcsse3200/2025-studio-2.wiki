@@ -85,7 +85,62 @@ public void setHealth(int health) {
 ```
 
 ## Achievements Unlocked
-This stat tracks how many achievements the player has unlocked. An update to this counter is triggered when the player unlocks an achievement.
+This stat tracks how many achievements the player has unlocked. An update to this counter is triggered when the player unlocks an achievement. The following snippet belongs to the `AchievementService` class.
+```
+private void unlock(AchievementId id, String title, String description) {
+        unlocked.put(id, true);
+        save(); // persist immediately
+        for (Listener l : listeners) {
+            l.onUnlocked(id, title, description);
+        }
+        StatsTracker.unlockAchievement();
+    }
+```
+
+## Jump Counter
+This stat tracks how many times the player has jumped throughout all sessions. This counter is only updated when the player actually moves upwards and is not tied to a key press (i.e. can't mash jump for extra jumps). The following code snippet belongs to the `PlayerActions` class.
+```
+public void jump() {
+    if (isJumping && isDoubleJump) return;
+    if(isJumping) isDoubleJump = true;
+    Body body = physicsComponent.getBody();
+    Vector2 vel = body.getLinearVelocity();
+
+    if (vel.y != 0) {
+      body.setLinearVelocity(vel.x, 0f);
+    }
+      float impulseY = body.getMass() * JUMP_IMPULSE_FACTOR;
+      body.applyLinearImpulse(new Vector2(0f, impulseY), body.getWorldCenter(), true);
+      StatsTracker.addJump();
+      isJumping = true;
+  }
+```
+
+## Codex Entries Read
+Throughout the game, the player can interact with codex entries which will mark them as read. The tracker for this stat updates as soon as the player interacts with a codex terminal. The following code snippet belongs to the `CodexTerminalComponent` class.
+```
+private void onPlayerInteract() {
+
+        // Should the player be in range...
+        if (dx < 0.8f && dy < 0.8f) {
+            // Update the texture of the terminal
+            entity.getComponent(TextureRenderComponent.class).setTexture("images/terminal_off.png");
+
+            // Disable light component
+            entity.getComponent(ConeLightComponent.class).dispose();
+            // Disable tooltip component
+            entity.getComponent(TooltipSystem.TooltipComponent.class).dispose();
+
+            // Set the codex entry to be unlocked
+            codexEntry.setUnlocked();
+
+            // Prevent player from interacting after first interaction
+            interactedWith = true;
+            StatsTracker.addCodex();
+        }
+    }
+```
+
 
 ## Loading and Saving
 Stats are tracked through saving and loading and thus will preserve even when the game is quit. Every time a stat is updated, it is also promptly saved to a JSON file. When the game is opened, the program checks for a `stats.json` and reads its values and uploads them to the stat tracker. If the `stats.json` file does not exist when saving, the program will make a new one with all fields set to 0.
