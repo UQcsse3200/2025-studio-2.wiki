@@ -11,7 +11,6 @@ The leaderboard display was manually verified to be working through numerous tes
 - **Data Update Logic**:
 	- Updating an existing player's score if the new score is better (lower).
 	- Ignoring an update if the new score is worse (higher).
-	- Forcing an update regardless of the new score.
 
 ## Tests
 - **`testWriteData()`**: Verifies parsing of leaderboard data.
@@ -19,4 +18,3 @@ The leaderboard display was manually verified to be working through numerous tes
 - **`testHashMapSize()`**: Verifies that the number of leaderboard entries read matches the number written.
 - **`testTimeSaves()`**: Verifies that a new score correctly overwrites an existing score for a player if it is better (lower time).
 - **`testTimeTooBig()`**: Verifies that a worse score (higher time) does not overwrite a better score.
-- **`testTimeSavesByForce()`**: Verifies that the `force` parameter correctly overwrites an existing score.
