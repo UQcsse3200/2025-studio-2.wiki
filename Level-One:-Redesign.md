@@ -25,7 +25,7 @@ Existing objects were moved and new objects were introducted in Level 4 to polis
 - The **Box-activated Pressure Plate** near the start of Level One was repositioned on **new Platforms** in the top right corner of Level One. 
 - The **pressurePlatePlatform** near the start of Level One was repositioned in the top right corner, and a second pressurePlatePlatform was also created.  Both of these pressurePlatePlatforms are activated by the repositioned box-activated Pressure Plate. 
 - A **new weighted box** was spawned to activate the pressure plate in the top right corner.
-- A **new Platform** was spawned underneath the doorway, and the **Computer Terminal** is now situated on this new terminal
+- Initially a **new Platform** was spawned underneath the doorway, and the **Computer Terminal** is now situated on this new terminal.  This has now been removed as the Computer Terminal will feature in the Boss Level.
 
 ## Character movement
 The character has access to a lot of movement abilities at the start of the game. Some of these increase the player's horizontal or vertical jump distance.<br>
