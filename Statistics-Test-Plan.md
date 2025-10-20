@@ -47,6 +47,14 @@ This method tested in the unit test `testAddDeathIncrementsCorrectly` where a mo
 
 This method tested in the unit test `testUnlockedAchievements` where an AchievementService object and AchievementListener are mocked to assist with testing. First, call level started and then level completed on level 1. Then check if the `LEVEL_1_COMPLETE` and `STAMINA_MASTER` achievements have been unlocked since the previous calls mock level 1 being completed. The `STAMINA_MASTER` achievement involving completing level 1 without depleting the stamina bar should be unlocked as well since stamina was never mocked to be depleted. Then finally check if the achievements unlocked counter is at 2.
 
+`addJump`
+
+This method is tested in the unit test `testJumpCounter` where the `addJump` method is called five times. Before these calls, verify that the `jumpCount` is 0 and afterwards 5. This is quite a rudimentary test, but further verification needed can be achieved by playing the game and viewing the stats page.
+
+`addCodex`
+
+This method is tested in the unit test `testCodexReads` where the `addCodex` method is called five times. Before these calls, verify that the `codexReads` is 0 and afterwards 5. This is quite a rudimentary test, but further verification needed can be achieved by playing the game and viewing the stats page.
+
 ### Loading and Saving Testing
 
 `saveStats` and `loadStats`
