@@ -4,6 +4,9 @@ The Settings Tab is a component of the pause menu that allows players to adjust 
 
 ## Features
 
+### Brightness Control
+- **Brightness Slider**: Slider to control in-game brightness. This setting is saved between sessions
+
 ### Volume Controls
 
 - **Master Volume**: Controls overall game volume
