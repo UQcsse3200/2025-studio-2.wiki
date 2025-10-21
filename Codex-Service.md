@@ -39,6 +39,7 @@ The Codex Service provides methods for safely accessing it's map of all entries 
 - This converts the map to an `ArrayList` of `CodexEntry` objects.
 - This method is used to display all unlocked entries in the player's codex.
 - The entry takes a `boolean` named `unlockedEntry` for determining if locked entries should be filtered.
+- The returned array is always sorted by the order in which a player has unlocked codex entries.
 
 **Example**:
 
