@@ -1,2 +1,2 @@
 # Codex System UML Diagram
-<img alt="CodexUML" src="https://github.com/user-attachments/assets/754bee6a-50bf-4c8b-93dc-37caf76c6ae1" />
+<img alt="CodexUML2" src="https://github.com/user-attachments/assets/c656fd81-cd47-4f20-8e2f-a340de95673a" />
