@@ -119,3 +119,13 @@ A PhysicsService instance is registered with the `ServiceLocator`, and the mocke
     - **Purpose**: Ensures that, after exactly one valid valid interaction, interacting with the terminal within range doesn't do anything.
     - **Method**: A player entity is mocked, placed at the terminal's position and created. The player is set to be in range and the "`interact`" event is triggered once. Then, the "`interact`" event is triggered once more.
     - **Expected Outcome**: After the first interaction, it is verified that the referenced `CodexEntry` has been unlocked. Mockito is ued to verify that the calls to update the texture and dispose the light and tooltip were called exactly once.
+
+## `CodexTab`
+
+### Setup
+
+#### Dependencies:
+
+#### Before Each Test:
+
+### Test Cases
