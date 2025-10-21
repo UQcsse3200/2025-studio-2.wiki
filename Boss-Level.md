@@ -19,7 +19,7 @@ A boss chase, combining very difficult platforming with outrunning a boss.
 
 ## Level layout
 Screenshot taken using Whole-Level Screenshot Debugging Function
-<img width="1210" height="538" alt="image" src="https://github.com/user-attachments/assets/05dfef25-4581-411c-877b-f61976ada55f" />
+<img width="1139" height="458" alt="image" src="https://github.com/user-attachments/assets/bd98267d-db12-48dc-8cbb-5d4303c4bfa3" />
 
 
 ## Sequence Diagram
