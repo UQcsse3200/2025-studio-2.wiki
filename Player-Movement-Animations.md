@@ -14,6 +14,12 @@ Each animation has a seperate function like `animateDash` which plays the correc
 Credits to author AU_pixel
 https://au-pixel.itch.io/robotbasepack
 
+## Newly Updated Animation Assets
+<img width="1024" height="256" alt="PLAYER" src="https://github.com/user-attachments/assets/173d7d5b-9f06-422d-9f93-b8564a73ba38" />
+
+Credits to author craftpix.net
+https://free-game-assets.itch.io/11-free-pixel-art-explosion-sprites?download#google_vignette
+
 ## PlayerAnimationController UML
 <img width="492" height="694" alt="image" src="https://github.com/user-attachments/assets/32a33c75-fe9d-47ff-b1b5-d91fe0511589" />
 
