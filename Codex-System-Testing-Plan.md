@@ -125,7 +125,32 @@ A PhysicsService instance is registered with the `ServiceLocator`, and the mocke
 ### Setup
 
 #### Dependencies:
+- `Stage`: An entity representing a mocked stage in which actors are drawn to.
+- `CodexService`: A mocked `CodexService` that returns a collection of codex entries.
+- `CodexTab`: The UI tab that contains the actors for the codex, which is being tested.
+- `Skin`: The UI skin for the entire UI. Needs to be configured somewhat.
+- `PauseMenuDisplay`: The display component that the Codex tab is contained within. Needs to be mocked.
 
 #### Before Each Test:
+1. Mock an instance of the `PauseMenuDisplay` class.
+2. Mock an instance of the `Stage` class.
+3. Mock an instance of the `CodexService` class.
+4. Return the mocked stage whenever the `getStage()` method is called from the mocked `PauseMenuDisplay` instance.
+5. Create a bare-bones configuration for the UI skin.
+6. Instantiate the codex tab class being tested.
 
 ### Test Cases
+- `buildWithUnlocked`
+    - **Purpose**: Test to see whether the codex tab is rendered with the correct widgets containing the correct values. Also verify the existence of widgets containing codex entry information for those that have been unlocked, assuming some are unlocked.
+    - **Method**: Iterate through all tables in the returned `Table` object and check verify the existence of each label. Before this, add several entries to the codex service and marked them as unlocked.
+    - **Expected Outcome**: Entries are present in correct order and all other UI has been rendered correctly.
+
+- `buildNoUnlocked`
+    - **Purpose**: Test to see whether the codex tab is rendered with the correct widgets containing the correct values. Also verify no codex entries were loaded, assuming none have been unlocked, and that a special text label saying to collect more is present
+    - **Method**: Iterate through all tables in the returned `Table` object and check verify the existence of each label. Before this, add several entries to the codex service but do not mark them as unlocked.
+    - **Expected Outcome**: No entries are present and all other UI has been rendered correctly. The presence of a special text label saying to collect some codex entries is present.
+
+- `disposeNoError`
+    - **Purpose**: Check that all UI elements created have been correctly disposed of after calling `dispose()` on the `CodexTab` instance.
+    - **Method**: Build the `CodexTab` with `build()` and then call `dispose()`.
+    - **Expected Outcome**: No exceptions were thrown after calling `dispose()`.
