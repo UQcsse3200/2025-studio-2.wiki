@@ -8,7 +8,7 @@ Like any other service, the Codex Service can be accessed globally in any other 
 
 ## Codex Entry
 
-Entries in the codex are handled as a record-type class named `CodexEntry`. They have three parameters: a title for the entry (`String`), the text content of the entry (`String`) and a flag determining if it's unlocked (`boolean`).
+Entries in the codex are handled as a record-type class named `CodexEntry`. They have four parameters: a title for the entry (`String`), the text content of the entry (`String`), a flag determining if it's unlocked (`boolean`), and a index representing how many entries have been collected prior to it (`Int`). This index is specifically important for encoding the order in which entries have been collected.
 
 There are also some getter/setter methods for safely managing these parameters, which you may see in the [UML Diagram](../wiki/Codex-System-UML-Diagram) depicting the Codex System.
 
