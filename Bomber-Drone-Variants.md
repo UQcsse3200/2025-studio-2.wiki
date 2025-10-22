@@ -92,5 +92,6 @@ Entity patrolBomber = EnemyFactory.createPatrollingBomberDrone(player, route, "b
 spawnEntityAt(patrolBomber, new GridPoint2(2, 10), true, true);
 ```
 
+### Sequence Diagram: Patrolling Bomber Drone Assembly and Creation
 <img width="1335" height="1355" alt="BomberSequence" src="https://github.com/user-attachments/assets/84565686-fef2-4505-8706-863f24ae0ea2" />
 
