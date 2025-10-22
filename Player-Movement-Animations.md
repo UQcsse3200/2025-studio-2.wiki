@@ -31,5 +31,8 @@ https://free-game-assets.itch.io/11-free-pixel-art-explosion-sprites?download#go
 <img width="875" height="340" alt="Screenshot 2025-09-18 at 9 36 33 am" src="https://github.com/user-attachments/assets/df4aeefb-062e-44c5-bd8e-231c1b71dc7c" />
 
 ### Dash/Jump/Hurt
-
 <img width="880" height="308" alt="Screenshot 2025-09-18 at 9 41 22 am" src="https://github.com/user-attachments/assets/508d7885-7cb2-4af2-8b1c-afd920ef55b7" />
+
+### Revert Animation (Called after Dash/Jump/Hurt)
+<img width="1439" height="381" alt="Screenshot 2025-10-20 at 9 06 54 pm" src="https://github.com/user-attachments/assets/dde849ab-e257-4991-9707-de1a37b68a20" />
+
