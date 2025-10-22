@@ -138,7 +138,6 @@ The **Computer Terminal** uses its own full-screen overlay UI (separate componen
 - Uses **E** to close the overlay.
 - Emits a single result event upon submit (success/failure plus the selected set).
 
-> The Terminal has its own dedicated page (coming soon). For now, know that it **coexists** with the Pause Menu but runs as an independent overlay with its own input capture and visibility rules.
 
 ---
 
