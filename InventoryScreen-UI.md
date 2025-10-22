@@ -1,161 +1,140 @@
-# Inventory UI
+# InventoryScreen UI
 
 ## Overview
-The Inventory UI is rendered as part of the **Pause Menu**. It supports 4 tabs:
+The **Inventory UI** is rendered inside the **Pause Menu** and currently provides five tabs:
 
-- **Inventory** — shows the inventory background and a 4×4 grid of slots. Empty slots render as a textured frame; filled slots render a blank spacer (until items have icons).
-- **Upgrades** — displays an “upgrades-selected” background (no additional widgets yet).
-- **Map** — displays a “map-selected” background (no additional widgets yet).
-- **Settings** — in‑game quick settings (master/music volume, key binding viewer+rebinder).
+- **Inventory** — 4×4 item grid layered over the inventory background.
+- **Upgrades** — shows player upgrade visuals (e.g., jetpack, glider, dash) and related hotspots.
+- **Objectives** — lists collected/active objectives as banner rows.
+- **Settings** — quick in-game settings (volume, brightness, key rebinding).
+- **Codex** — unlocked lore entries (scrollable reader with progress counter).
 
-All tabs scale to the window with a fixed rule: **the UI canvas uses 2/3 of screen height**, and the **width is derived from the art’s aspect ratio**. The canvas is **centered**
+> **Conceptual split:**  
+> **Inventory, Upgrades, Objectives** are **gameplay-linked** tabs (driven by player state in the current save: inventory items, upgrade bags, objectives).  
+> **Settings and Codex** are **meta/system tabs**: they aren’t tied to the player’s inventory contents. **Settings** changes game options; **Codex** surfaces player-wide lore/info the team wants accessible from pause. Treat them as separate from the gameplay inventory model.
+
+---
+
+## Layout & Sizing
+All tabs follow a consistent canvas rule:
+- **Canvas height** = `2/3` of the screen height.
+- **Canvas width** derived from the background art’s **aspect ratio**.
+- Canvas is **centered** on screen.
+- Clickable regions use **PixelPerfectPlacer** for **pixel-accurate** hotspots that scale with the canvas.
 
 ---
 
 ## Assets
-Place these under `source/core/assets/inventory-screen/`:
+Place under `core/assets/inventory-screen/` (plus images referenced by each tab):
 
-- `inventory-selected.png` — background for Inventory tab
-- `upgrades-selected.png` — background for Upgrades tab
-- `map-selected.png` — background for Map tab
-- `empty_item.png` — empty slot frame used in the grid
----
-
-## InventoryTab — Layout & Sizing
-**File:** `ui/inventoryscreen/InventoryTab.java`
-
-The Inventory tab uses a `PixelPerfectPlacer` to layer a background image and an overlay `Table` containing the slot grid.
-
-- **Canvas size**: `canvasH = screenH * 2/3`; `canvasW = canvasH * BASE_ASPECT`. The canvas is centered on the screen.
-- **Grid Placement**: The grid is positioned over the background using: `GRID_PX = new Rect(371, 247, 586, 661);`
-- **Grid**: 4 rows × 4 cols with `10f` padding between slots.
-- **Close & Tab Buttons**: Transparent buttons are placed over the background to handle closing the UI and switching between tabs.
-
-**Population rule:**
-- The grid is populated based on list of items from the player's `InventoryComponent`.
-- **Filled slots** are rendered as a `Stack` containing an `item-slot.png` border and an icon for the item.
-- **Empty slots** are rendered as an `Image` using `empty-item.png`.
-- **Selection Highlight**: When keyboard navigation is active, a yellow border is rendered on top of the currently selected slot (filled or empty) to indicate selection.
-
-> The `InventoryTab` now has `getItemAt(index)` and `getItemDescriptionAt(index)` to support the `InventoryNavigationComponent` for tooltips and selection logic.
+- `inventory-selected.png` — inventory background.
+- `upgrades-selected.png` — upgrades background.
+- `objectives-selected.png` — objectives background.
+- `empty-item.png` — empty grid slot frame.
+- (Per-tab additional art: player/pack/glider/dash textures, objectives banners, etc.)
 
 ---
 
-## Wiring the Player (Inventory data source)
+## Tabs
 
-### GameArea exposes a player getter
+### Gameplay-linked tabs
+
+#### InventoryTab
+- **Grid**: 4×4, `10f` cell padding.
+- **Placement**: grid overlaid at `Rect(371, 247, 586, 661)` in background pixels.
+- **Population rule**: flattens the player’s `InventoryComponent.getInventory()` multiset into per-instance slots (capped at 16).  
+  - **Filled**: draw slot border + item icon (if available).  
+  - **Empty**: draw `empty-item.png`.  
+- **Selection highlight**: when keyboard navigation is enabled, a semi-transparent yellow border overlays the selected cell.
+- **Hotspots**: invisible buttons for **Close**, **Upgrades**, **Objectives** (switch tabs without unpausing).
+- **APIs for navigation/tooltip**:
+  - `getItemAt(int index)` → item id or `null`.
+  - `getItemDescriptionAt(int index)` → human-readable description or “Empty Slot…”.
+
+#### UpgradesTab
+- Background via `PixelPerfectPlacer`.
+- Shows the player sprite centered; conditionally underlays **jetpack** or **glider** (jetpack wins if both present), and **dash** overlay if owned.
+- Renders a small stacked “acquired upgrades” list with hover tooltips.
+- Hotspots for **Close**, **Inventory**, **Objectives**.
+
+#### ObjectivesTab
+- Background via `PixelPerfectPlacer`.
+- Reads the `OBJECTIVES` bag and lays out one **banner** per instance (scaled rows with fixed gap).
+- Hotspots for **Close**, **Inventory**, **Upgrades**.
+
+### Meta/system tabs
+
+#### SettingsTab (separate from gameplay inventory)
+- **Not** backed by `InventoryComponent`. It’s a **system tab**:
+  - **Audio**: master/music sliders (live update).
+  - **Brightness**: slider updates ambient lighting immediately.
+  - **Key Bindings**: click to rebind → capture next key → mark pending (“*”) → **Apply** persists to `UserSettings` and `Keymap`.  
+- Provides a temporary **rebinding input listener** attached to the stage; cancels on ESC or when done.
+
+#### CodexTab (separate from gameplay inventory)
+- **Not** backed by `InventoryComponent`. It’s a **lore/info tab**:
+  - Scrollable list of **unlocked entries** with titles and body text.
+  - Displays **unlocked/total** counter.
+  - Gives scroll focus to the `ScrollPane` for immediate wheel/arrow use.
+
+> Keeping **Settings** and **Codex** “side-by-side” with gameplay tabs in the Pause Menu improves discoverability, but they don’t participate in inventory/grid logic or player item bags.
+
+---
+
+## Pause Menu Integration
+`PauseMenuDisplay` hosts the tabs and coordinates:
+- **Overlay** stack: dimmed background + `tabContent` + top tab bar + bottom action row.
+- **Visibility**: showing the pause menu hides HUD (minimap, health, stamina, etc.) and disables player movement input.
+- **Navigation**:
+  - `InventoryNavigationComponent` is **enabled only on Inventory**.
+  - `PauseMenuNavigationComponent` is **enabled on non-Settings** tabs (to avoid stealing input from Settings controls).
+- **Bottom buttons**: context-aware **Settings**/**Codex** shortcuts (hidden when already on that tab), plus **Save**, **Restart**, **Exit to Main Menu**, **Exit to Desktop**.
+
+---
+
+## Data Sources at a Glance
+- **Inventory / Upgrades / Objectives** → player entity’s `InventoryComponent` bags/maps.
+- **Settings** → `UserSettings` + `Keymap` (+ live audio/lighting updates).
+- **Codex** → `ServiceLocator.getCodexService()` (unlocked entries list and counts).
+
+---
+
+## Usage Snippets
+
+### Show Inventory tab
 ```java
-public Entity getPlayer() { return player; }
+pauseMenu.setVisible(true);
+pauseMenu.setTab(PauseMenuDisplay.Tab.INVENTORY);
 ```
 
-In `MainGameScreen` (after `currentArea.create()`):
+### Switch to Settings (meta tab; not inventory-driven)
 ```java
-// current area is currently not implement in the code yet
-// But should be added after more levels are added
-GameArea currentArea = new ForestGameArea(terrainFactory);
-currentArea.create();
-Entity player = currentArea.getPlayer();
-
-pauseMenuDisplay = new PauseMenuDisplay(this, /* pass player to InventoryTab */);
+pauseMenu.setTab(PauseMenuDisplay.Tab.SETTINGS);
 ```
 
----
-
-## PauseMenuDisplay — Hooking Tabs
-**File:** `components/pausemenu/PauseMenuDisplay.java`
-
-The pause menu builds a stacked overlay with:
-
-- a semi-transparent backdrop,
-- a **tab bar** at the top,
-- bottom action buttons,
-- a centered `tabContent` area where the selected tab places its widget.
-
-To show the Inventory tab UI, call:
+### Build an Inventory tab actor (inside PauseMenuDisplay)
 ```java
 Actor ui = inventoryTab.build(skin);
 tabContent.clear();
-tabContent.add(ui).center(); // no expand/fill
+tabContent.add(ui).expand().fill();
 ```
 
-Switching tabs updates `tabContent` accordingly.
-
----
-
-## UpgradesTab, ObjectivesTab & SettingsTab
-These tabs follow a similar structure, using `PixelPerfectPlacer` to align their UI elements with.
-
-- **UpgradesTab**: Displays the player sprite and underlays equipped items like the jetpack or glider.
-- **ObjectivesTab**: Renders a list of collected objective instances.
-- **SettingsTab**: Provides in-game settings for volume and key rebinding.
-
-> Keep the same sizing/centering policy so all tabs align perfectly when switching.
-
----
-
-## SettingsTab — Features
-**File:** `ui/inventoryscreen/SettingsTab.java`
-
-- **Master volume** & **Music volume** sliders with live % labels.
-- **Key Bindings** viewer with click-to-rebind flow:
-  - Click a binding button → shows “Press Key” → next key press assigns a pending binding (marked with `*`).
-  - **Apply** applies the pending bindings: updates `Keymap`, writes into `UserSettings`, and saves (`UserSettings.set(settings, true)`).
----
-
-## Unit Tests
-### InventoryTab grid population
-We test that the correct number of **empty slot images** appears given `getTotalItemCount()` on the inventory.
-
-Key idea: filled slots render **blank**, empties render an **Image** backed by `empty_item.png`.
-
-- **Empty inventory**: 16 empty images
-- **5 items**: 11 empty images
-- **Overflow (e.g., 100)**: 0 empty images
-- **Null inventory**: 16 empty images
-
-Example test scaffold (uses in-memory textures to avoid file IO):
+### Refresh Inventory highlight when navigation changes
 ```java
-@Test
-    @DisplayName("Partial inventory")
-    void partiallyFilledInventoryCountsCorrectly() throws Exception {
-        when(inventory.getTotalItemCount()).thenReturn(5); // 5 filled, 11 empty
+entity.getEvents().trigger("refreshInventoryGrid");
+```
 
-        InventoryTab tab = new InventoryTab(player);
-        replacePrivateTextures(tab, fakeBg, fakeSlot);
+---
 
-        Actor root = tab.build(null);
+## Testing Notes
+- **Inventory grid population**: assert filled vs. empty slot counts based on `InventoryComponent` multiset (capped to 16).  
+  Empties render the `empty-item.png` image; filled slots may render border-only if no icon is available.
+- **Navigation highlight**: ensure selected row/col overlays the yellow border on either filled or empty slots.
+- **Upgrades/Goals**: verify visibility of jetpack/glider/dash textures based on upgrade bag; objectives banner count matches the multiset.
+- **Settings**: simulate rebinding flow (button → “Press Key” → next key captured → pending “*” → Apply saves to `UserSettings`).
+- **Codex**: unlocked/total counter reflects `CodexService` and entries scroll properly; stage scroll focus set to the `ScrollPane`.
 
-        int emptyImages = countImagesUsingTexture(root, fakeSlot);
-        assertEquals(11, emptyImages, "Empty image count should be TOTAL - filled");
-    }
+---
 
-    @Test
-    @DisplayName("Full or overflow inventory")
-    void fullInventoryShowsNoEmptySlots() throws Exception {
-        when(inventory.getTotalItemCount()).thenReturn(100); // clamped to 16
-
-        InventoryTab tab = new InventoryTab(player);
-        replacePrivateTextures(tab, fakeBg, fakeSlot);
-
-        Actor root = tab.build(null);
-
-        int emptyImages = countImagesUsingTexture(root, fakeSlot);
-        assertEquals(0, emptyImages, "No empty images when all slots are filled");
-    }
-
-    @Test
-    @DisplayName("Null inventory component, all 16 cells are empty images")
-    void nullInventoryGracefullyShowsEmpties() throws Exception {
-        when(player.getComponent(InventoryComponent.class)).thenReturn(null);
-
-        InventoryTab tab = new InventoryTab(player);
-        replacePrivateTextures(tab, fakeBg, fakeSlot);
-
-        Actor root = tab.build(null);
-
-        int emptyImages = countImagesUsingTexture(root, fakeSlot);
-        assertEquals(TOTAL_SLOTS, emptyImages);
-    }
-
-  // tinyTex(), swapTextures(), countImagesUsing() helpers omitted for brevity
-}
+## See also
+- [Pause Menu](https://github.com/UQcsse3200/2025-studio-2/wiki/Pause-Menu) — host overlay and tab switching
