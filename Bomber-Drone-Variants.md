@@ -76,7 +76,6 @@ Drone animations reflect the current AI behaviour.
 | --- | ---- | ---- | ----|
 | ![idel](https://github.com/user-attachments/assets/5d0fe86d-3961-4982-bde7-c076c82101b6) | ![chase](https://github.com/user-attachments/assets/e95e092e-aeb0-493f-acc0-6c51cb25e8fb) | ![drop_bomb](https://github.com/user-attachments/assets/bfc459bd-4136-49cc-a240-0998b28c7d78) | ![teleport](https://github.com/user-attachments/assets/108b7bd4-2f7e-43b3-a28f-7c3df1e7119f)|
 
-Note: Need to update these with newer bomber animations
 
 ## Example Usage
 ```
