@@ -44,3 +44,9 @@ Tested in `testAnimateDeath` which triggers the player death event and then veri
 `setAnimation`
 
 Tested in `testSetAnimation` where each animation is passed into the method and then it is verified whether the method correctly played the animation.
+
+`revertAnimation`
+
+Tested with dashing in `testDashLeftRevertsLeft`, `testDashLeftRevertsRight`, `testDashRightRevertsLeft`, and `testDashRightRevertsRight`.
+Tested with jumping in `testJumpLeftRevertsLeft`, `testJumpLeftRevertsRight`, `testJumpRightRevertsLeft`, and `testJumpRightRevertsRight`.
+Tests `testAnimateHurtLeft` and `testAnimateHurtRight` were updated accordingly with the addition of this function slightly altering their behaviour. Overall, just tests that the animation to revert to is correctly calculated and executed after dashing/jumping/taking damage.
