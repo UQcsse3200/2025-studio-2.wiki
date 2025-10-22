@@ -16,6 +16,7 @@
 | **`Shell`** | Constant | `Shell.class` | The Java `Class` object for the `Shell` interpreter. |
 | **`Range`** | Constant | `Shell.RangeClass` | The Java `Class` object for creating numerical ranges, for use in `forEach` loops. e.g., `forEach(Range(1, 10), print);` |
 | **`print`** | Function | `(...stuff)` | Prints one or more arguments to the terminal. |
+| **`println`** | Function | `(...stuff)` | Prints one or more arguments to the terminal and a newline character. |
 | **`setGlobal`** | Function | `(name, value)` | Sets a variable in the global scope, making it accessible from anywhere. |
 | **`getGlobal`** | Function | `(name)` | Retrieves a variable from the global scope, bypassing any local variables with the same name. |
 | **`exists`** | Function | `(variableName)` | Returns `true` if a variable with the given name exists in the current scope. |
