@@ -54,6 +54,6 @@ public void spawnDrone() {
 }
 ```
 
-High Level Sequence Diagram:
+## Sequence Diagram: Base Drone Assembly and Creation
 
 <img width="1116" height="942" alt="image" src="https://github.com/user-attachments/assets/ad2916e0-1cb2-4208-96c4-d416eccb7ec8" />
