@@ -8,9 +8,11 @@ Configs used for tests are stored in /core/assets/test/files
 
 ### Saving a config
 
-Confirmed that by saving a valid save `testsave.json` via `GdxGame.saveLevel()` and loading it back via the `FileLoader`, all fields are stored correctly.
+Confirmed that by saving a valid save `testsave.json` via the static method `GdxGame.saveLevel()` and loading it back via the `FileLoader`, all fields are stored correctly.
 
 ## Loading
+
+Tests use the static method `GdxGame.loadSave()`.
 
 ### Loading a valid config
 
