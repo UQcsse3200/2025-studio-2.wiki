@@ -48,6 +48,6 @@ public void spawnPatrollingDrone() {
     spawnEntityAt(drone, new GridPoint2(4, 11), true, true);
 }
 ```
-
+## Sequence Diagram: Base Patrolling Drone Assembly and Creation
 <img width="932" height="944" alt="PatrollingDroneSequence" src="https://github.com/user-attachments/assets/9be90094-775b-446f-a52d-5588161fb206" />
 
