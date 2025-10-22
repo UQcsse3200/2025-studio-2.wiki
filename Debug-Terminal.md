@@ -82,7 +82,7 @@
 ### Cheat Commands
 | Name | Type | Signature | Description |
 | :--- | :--- | :--- | :--- |
-| **`godMode`** | Function | `()` | Grants the player entity 999999 health. |
+| **`godMode`** | Function | `()` | Grants the player immunity to all damage. |
 | **`spawnJetpack`** | Function | `()` | Spawns the jetpack upgrade at the player entity's world position. |
 | **`spawnGlider`** | Function | `()` | Spawns the glider upgrade at the player entity's world position. |
 | **`spawnDash`** | Function | `()` | Spawns the dash upgrade at the player entity's world position. |
