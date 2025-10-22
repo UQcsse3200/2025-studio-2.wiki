@@ -20,7 +20,7 @@ Simple diagram of enemy factory with variant branches
 | [Bomber Drones](Bomber-Drone-Variants) | Equipped with cone light detection; hovers above target and drops bombs. |
 | [Auto-Bomber Drone](Automatic-Bomber-Drone) | Patrols continuously and drops bombs at fixed intervals without activation. |
 | [Self-Destruct Drone](Self-Destruct-Drone) | Chases the player and detonates on proximity. |
-| Boss Chase Drone | Specialised for boss spawning. Permanent chase with no teleportation/cooldown behaviour, self-destructs on player contact |
+| [Boss Drone](Boss) | Larger enemy introduced in the final boss level. Chases the player, fires laser attacks, spawns self destruct drones and causes player death on contact. |
 
 
 ## Shared Behaviour and Activation
