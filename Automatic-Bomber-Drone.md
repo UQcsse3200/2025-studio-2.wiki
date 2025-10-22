@@ -57,3 +57,7 @@ Entity autoBomber = EnemyFactory.createAutoBomberDrone(player, route, "auto1");
 spawnEntityAt(autoBomber, new GridPoint2(2, 12), true, true);
 
 ```
+
+### Sequence Diagram: Auto-Bomber Drone Assembly and Creation
+
+<img width="1247" height="1166" alt="AutoBomberSequence" src="https://github.com/user-attachments/assets/7ae94856-3e73-416f-8d01-012bd22f4f28" />
