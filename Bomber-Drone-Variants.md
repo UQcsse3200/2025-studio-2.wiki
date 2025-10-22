@@ -92,3 +92,6 @@ Vector2[] route = { p(2, 10), p(8, 10) };
 Entity patrolBomber = EnemyFactory.createPatrollingBomberDrone(player, route, "b2");
 spawnEntityAt(patrolBomber, new GridPoint2(2, 10), true, true);
 ```
+
+<img width="1335" height="1355" alt="BomberSequence" src="https://github.com/user-attachments/assets/84565686-fef2-4505-8706-863f24ae0ea2" />
+
