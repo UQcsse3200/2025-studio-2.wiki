@@ -26,9 +26,7 @@ Goals
 ⸻
 
 Out of Scope
-	•	No changes to bat damage or combat values.
-	•	No changes to HUD hearts/half-hearts rendering logic (kept for future pass if needed).
-	•	No new gameplay features; this is stability & UX hardening.
+ •No new gameplay features; this is stability & UX hardening.
 
 ⸻
 
