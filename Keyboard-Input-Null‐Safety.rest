@@ -1,0 +1,82 @@
+
+Player Input – Upgrade Null-Safety
+
+Overview
+
+Hardens the player input pipeline so upgrade-gated actions (Glide, Dash, Jetpack) never throw when InventoryComponent is absent. When upgrades are missing, the input is ignored gracefully (no events fired, no crashes). Behaviour with valid upgrades is unchanged.
+
+Why
+	•	Prevents intermittent NullPointerException in tests and early level loads where the player may not yet have an InventoryComponent.
+	•	Makes input handling fail-safe and consistent across all levels and configs.
+
+Scope
+	•	No keybind changes.
+	•	No gameplay changes when the relevant upgrade exists.
+	•	Only input hardening in KeyboardPlayerInputComponent.
+
+Behaviour (Before vs After)
+
+Before
+	•	Pressing Glide/Dash/Jetpack without InventoryComponent could NPE.
+	•	Pressing Dash without “dash” upgrade could query null and crash.
+
+After
+	•	If InventoryComponent == null → do nothing (no event).
+	•	If upgrade is missing → do nothing (no event).
+	•	If upgrade present → identical to previous behaviour.
+
+Code Touchpoints
+
+File: source/core/src/main/com/csse3200/game/components/player/KeyboardPlayerInputComponent.java
+Updated methods:
+	•	triggerGlideEvent(boolean status)
+	•	triggerDashEvent()
+	•	triggerJetpackEvent()
+
+Each method now follows the same guard pattern:
+
+InventoryComponent inv = entity.getComponent(InventoryComponent.class);
+if (inv != null && inv.hasItem(InventoryComponent.Bag.UPGRADES, "glider")) {
+  entity.getEvents().trigger("glide", status);
+}
+
+(Same pattern with "dash" for Dash, and "jetpack" for Jetpack.)
+
+
+File: source/core/src/test/com/csse3200/game/components/player/KeyboardPlayerInputComponentTest.java
+
+Added/updated:
+	•	glideDoesNotFireWithoutInventory()
+	•	dashDoesNotFireWithoutInventory()
+
+These tests:
+	•	Register a minimal EntityService (so findLadders() is safe).
+	•	Create a player without InventoryComponent.
+	•	Simulate key presses for Glide/Dash.
+	•	Assert no events fired and no NPE.
+
+Run:
+
+cd source
+./gradlew :core:test --tests "*KeyboardPlayerInputComponentTest"
+
+Manual QA (Quick)
+	1.	Start a level where player spawns without glider/dash/jetpack.
+	2.	Press Glide / Dash repeatedly → no crash, no event-driven effects.
+	3.	Give the player the relevant upgrade (e.g., pick up glider) → key now works as before.
+	4.	Repeat on multiple levels (Level 1, Level 2, Boss) to confirm consistency.
+
+Compatibility
+	•	Backward compatible with existing levels and saves.
+	•	No changes to key bindings or event names.
+
+Known Limitations
+	•	This change does not alter UI state (e.g., HUD hints) for missing upgrades. It solely prevents crashes and spurious events.
+
+Related
+	•	Feature: #217 Level/Puzzle Bug Fixes & Refactor
+	•	Task: Keyboard Input Null-Safety (Guard Upgrades & No-Inventory Paths)
+
+Changelog Snippet
+	•	Input: Added null/upgrade guards in KeyboardPlayerInputComponent for Glide/Dash/Jetpack; prevented NPEs when InventoryComponent is absent.
+	•	Tests: Added glideDoesNotFireWithoutInventory, dashDoesNotFireWithoutInventory.## # 
