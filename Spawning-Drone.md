@@ -27,10 +27,12 @@ EnemyFactory.createBossSelfDestructDrone(Entity target, Vector2 spawnPos, DroneV
 
 # BRUTAL drone design (phase 3)
 * float
-<img width="512" height="512" alt="float" src="https://github.com/user-attachments/assets/2da953a2-8b3c-49af-a58c-97228438707f" />
+![float](https://github.com/user-attachments/assets/95292c11-4e5a-48b6-b9bd-142e54d85a6a)
+
 
 * angry_float
-<img width="512" height="512" alt="angry_float" src="https://github.com/user-attachments/assets/fefe0c71-1553-495f-a59a-3ea856deae6b" />
+![angry_float](https://github.com/user-attachments/assets/157f85bb-dfaf-4a72-bb42-11588a18f794)
 
-* float
-<img width="512" height="512" alt="float" src="https://github.com/user-attachments/assets/5ef29ec4-7f69-4fcf-9399-19f192998b46" />
+* Bomb_effect
+![bomb_effect](https://github.com/user-attachments/assets/36985b59-89a8-41e9-9624-66f2e22f624a)
+
