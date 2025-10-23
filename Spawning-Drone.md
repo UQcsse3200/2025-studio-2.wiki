@@ -26,13 +26,17 @@ e.g
 EnemyFactory.createBossSelfDestructDrone(Entity target, Vector2 spawnPos, DroneVariant variant)
 
 # BRUTAL drone design (phase 3)
+
 * float
+
 ![float](https://github.com/user-attachments/assets/95292c11-4e5a-48b6-b9bd-142e54d85a6a)
 
 
 * angry_float
+
 ![angry_float](https://github.com/user-attachments/assets/157f85bb-dfaf-4a72-bb42-11588a18f794)
 
 * Bomb_effect
+
 ![bomb_effect](https://github.com/user-attachments/assets/36985b59-89a8-41e9-9624-66f2e22f624a)
 
