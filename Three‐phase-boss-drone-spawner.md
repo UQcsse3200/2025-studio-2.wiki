@@ -1,16 +1,16 @@
 The boss spawns self-destruct drones in phases that are unlocked by the player crossing X-axis triggers. Each phase defines:
 
-Drone variant (atlas + speed): SCOUT, CHASER, BRUTAL
+* Drone variant (atlas + speed): SCOUT, CHASER, BRUTAL
 
-Spawn interval (seconds)
+* Spawn interval (seconds)
 
-Max concurrent drones on the field
+* Max concurrent drones on the field
 
-Total to spawn in the phase
+* Total to spawn in the phase
 
-Windup time before each spawn (used to play a generate animation on the boss)
+* Windup time before each spawn (used to play a generate animation on the boss)
 
-bombEffect animation's FrameDuration (inside control)
+* bombEffect animation's FrameDuration (inside control)
 
 * **The spawner drives a simple loop**:
 [Phase start] → cooldown (0.5s) → (while needed)
