@@ -75,15 +75,6 @@ Animates a sequential "wave" effect through a group of buttons, perfect for anim
 
 Idles with a pulse until hovered, then scales up for feedback, and resumes pulsing on exit.
 
-## Testing
-
-JUnit tests verify:
-
-- Pulse and fade effects add looping actions.
-- Alpha initializes to zero for fade-in.
-- Subtle pulse functions properly.
-- Hover interruptible pulse attaches listeners and actions.
-
 
 ## Integration Tips
 
@@ -92,3 +83,23 @@ JUnit tests verify:
 - Works with all LibGDX Scene2D UI elements. Extend for custom widgets as needed.
 
 <img width="1312" height="833" alt="image" src="https://github.com/user-attachments/assets/443f0b2e-13ca-4f19-bfb6-b7b34a5082d5" />
+
+----
+
+#Testing
+
+## Testing
+
+JUnit tests verify the following behaviors of HoverEffectHelper:
+
+- **Idle pulse** (`idlePulseAddsAction`)  
+  Ensures that applying an idle pulse attaches a looping action to the button, so it continuously animates between colors.
+
+- **Fade-in** (`fadeInSetsAlpha`)  
+  Confirms that when fade-in is applied, the button’s alpha is initially set to 0, making it invisible until the fade animation runs.
+
+- **Subtle pulse** (`subtlePulseAddsAction`)  
+  Verifies that applying a subtle pulse attaches a looping scale action, causing the button to gently grow and shrink.
+
+- **Hover interruptible pulse** (`hoverInterruptiblePulseAddsListenerAndAction`)  
+  Checks that the helper attaches both a listener and an initial pulse action, so the button idles with a pulse but scales up responsively when hovered.
