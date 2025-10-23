@@ -133,8 +133,9 @@ You can use the navigation bar on the right to find the page you're looking for.
     * [[Bomber AI | Bomber AI & Bombing System]]
     * [[Projectiles & Explosions | Projectiles & Explosions]]
     * [Self Destruction](https://github.com/UQcsse3200/2025-studio-2/wiki/Enemy-Drone-Self-Destruction-System)
-
-
+* Enemy Spawning Behaviour
+    * [[Three-phase boss drone spawner]]
+    * [[Spawning Drone]]
 
 * Test Plans
     * [[Drone Entities Test Plan | Drone Entities Test Plan]]
