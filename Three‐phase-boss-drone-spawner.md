@@ -16,9 +16,11 @@ The boss spawns self-destruct drones in phases that are unlocked by the player c
 
 * **The spawner drives a simple loop**:
 
+
 [Phase start] → cooldown (0.5s) → (while needed)
     → windup (play boss "generate" anim) → spawn one drone → interval cooldown
 → when total spawned AND field is empty → emit "chaseStart" (phase complete)
+
 
 * **BossSpawnerComponent**
 
