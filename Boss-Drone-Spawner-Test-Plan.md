@@ -21,8 +21,21 @@ Unit tests focus on the core spawning logic without requiring complex physics or
 * `doesNotActivateTriggerWhenPlayerNotAtPosition()` - Confirms no activation when player hasn't reached threshold
 
 ### Reset & Cleanup
-* `resetsTriggersAndDrones()` - Tests complete state reset including triggers and drone counters
-* `handlesEmptyEntityService() `- Ensures graceful handling when player entity is unavailable
+`resetTriggers_allowsRetriggeringPhase()` - Verifies reset functionality enables trigger reactivation and phase restart
+`handlesEmptyEntityService_gracefully()` - Ensures safe operation when entity service returns empty entity list
+`duringInitialCooldown_noDroneCreated_withoutAssets()` - Confirms cooldown management prevents drone creation during asset loading
+`testPrivateCleanupDeadDrones()` - Validates internal dead drone cleanup via reflection
+`testPrivateGetActiveDroneCount()` - Tests internal active drone counting logic via reflection
+
+##Internal Method Testing (Reflection)
+`testPrivateGetSpawnPositionAroundBoss() `- Verifies drone spawn position calculation relative to boss
+`testPrivateFindPlayer()` - Tests internal player detection logic
+`testPrivateUpdateSpawning()` - Validates internal spawning state management
+`testPrivateCheckSpawnTriggers()` - Tests internal trigger activation logic
+`testPrivateStartSpawningPhase()` - Verifies internal phase initialization and event triggering
+
+##Configuration & Dynamic Behaviour
+`testPhaseConfigConstructor()` - Validates PhaseConfig inner class constructor and field assignment
 
 ## Event Flow Verification
 Successful drone spawning triggers the following event sequence:
