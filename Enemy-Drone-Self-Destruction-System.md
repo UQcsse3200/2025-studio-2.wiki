@@ -29,3 +29,7 @@ See [Self Destruct Drone](Self-Destruct-Drone) for details on factory integratio
 * `float`: Idle hover.
 * `angry_float`: Aggressive state.
 * `bomb_effect` explosion animation triggered on self-destruction
+
+### Uml Diagram
+<img width="1545" height="819" alt="image" src="https://github.com/user-attachments/assets/dd2b75f1-be58-42ec-9aff-01fd5beed6fa" />
+
