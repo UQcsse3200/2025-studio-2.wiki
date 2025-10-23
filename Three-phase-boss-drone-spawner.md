@@ -28,6 +28,26 @@ Spawns drones via EnemyFactory.createBossSelfDestructDrone(...)
 
 Tracks spawned drones and cleans them up
 
+## trigger
+The spawner watches the player’s world X position. When the player’s x >= trigger.x, the corresponding phase starts.
+
+* Add triggers at level build time (Boss level GameArea):
+var spawner = boss.getComponent(BossSpawnerComponent.class);
+spawner.addSpawnTrigger(new Vector2(20f, 0f)); // phase 0
+spawner.addSpawnTrigger(new Vector2(40f, 0f)); // phase 1
+spawner.addSpawnTrigger(new Vector2(60f, 0f)); // phase 2
+
+* Reset trigger
+spawner.resetTriggers();
+
+## Spawn position (relative to boss)
+Spawn positions are currently computed in:
+private Vector2 getSpawnPositionAroundBoss(Vector2 bossPos) {
+  float offsetX = 4f;
+  float offsetY = 0f;
+  return bossPos.cpy().add(offsetX, offsetY);
+}
+
 ## Conclusion
 Implement a three-phase spawning system for the boss using BossSpawnerComponent, so that different Self-Destruction Drone variants are spawned per phase with increasing intensity. Each phase is entered when the player crosses predefined spawn triggers (position thresholds) in the boss level. The system must
 
