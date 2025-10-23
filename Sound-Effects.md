@@ -1,5 +1,7 @@
 This page documents all custom sound effects added to the game, including where each is implemented and a brief description of what event triggers them. These sound effects enhance player feedback and immersion across various gameplay systems such as movement, interaction, and UI.
 
+The volume of all sound effects can changed using the master volume slider on either the home settings page or the in game settings screen.
+
 
 ## Thud Sound
 
