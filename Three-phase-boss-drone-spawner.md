@@ -30,6 +30,9 @@ Tracks spawned drones and cleans them up
 
 ## Conclusion
 Implement a three-phase spawning system for the boss using BossSpawnerComponent, so that different Self-Destruction Drone variants are spawned per phase with increasing intensity. Each phase is entered when the player crosses predefined spawn triggers (position thresholds) in the boss level. The system must
+
 (1) map each phase to a drone variant and spawn interval
+
 (2) cap concurrent drones per phase
+
 (3) expose telemetry events for level scripting and QA.
