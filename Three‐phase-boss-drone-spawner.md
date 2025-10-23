@@ -1,7 +1,7 @@
 ## intro
 The boss spawns self-destruct drones in phases that are unlocked by the player crossing X-axis triggers. 
 
-* **Each phase defines**:
+###**Each phase defines**:
 
 * Drone variant (atlas + speed): SCOUT, CHASER, BRUTAL
 
