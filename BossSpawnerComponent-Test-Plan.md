@@ -45,3 +45,8 @@ duringInitialCooldown_noDroneCreated_withoutAssets
 Initial cooldown at the start of the simulation: In the second frame, spawnCooldown is deducted to ≤0 and the system returns early.
 
 The third frame will not enter the windup branch and trigger "generateDroneStart";
+
+## duringInitialCooldown_noDroneCreated_withoutAssets
+Setup spawnCooldown = 0.5
+deduct all the cooldown at once, but return early in the if(spawnCooldown>0) branch
+At least one pre-swing animation event has been triggered
