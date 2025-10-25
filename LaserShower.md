@@ -132,5 +132,9 @@ https://github.com/user-attachments/assets/050a1506-6ac8-4ed7-b4ac-4905c9262048
 
 ## Class Diagram
 <img width="1045" height="817" alt="image" src="https://github.com/user-attachments/assets/fa649a52-9082-4513-9dbd-8e057c2f9cab" />
+### Sequence diagram
+<img width="1371" height="844" alt="Screenshot 2025-10-25 125658" src="https://github.com/user-attachments/assets/41e88c04-7f49-463c-b510-c31103d288b7" />
+
+
 
 
