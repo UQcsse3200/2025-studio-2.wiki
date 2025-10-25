@@ -31,5 +31,6 @@ See [Self Destruct Drone](Self-Destruct-Drone) for details on factory integratio
 * `bomb_effect` explosion animation triggered on self-destruction
 
 ### Uml Diagram
-<img width="1545" height="819" alt="image" src="https://github.com/user-attachments/assets/dd2b75f1-be58-42ec-9aff-01fd5beed6fa" />
+<img width="1223" height="790" alt="Screenshot 2025-10-25 123309" src="https://github.com/user-attachments/assets/690ca1a1-7e73-4705-b47b-220f11a5985b" />
+
 
