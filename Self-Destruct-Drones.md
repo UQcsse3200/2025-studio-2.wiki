@@ -1,4 +1,4 @@
-# Self-Desrtruction-System
+# Self-Destruction-System
 
 The chase system lets an enemy drone pursue the player once the player enters the light cone of detection.
 It consists of two key parts:
