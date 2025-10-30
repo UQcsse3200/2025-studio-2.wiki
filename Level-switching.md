@@ -35,11 +35,12 @@ sequenceDiagram
     M->>O: run .dispose()
     O->>OS: for entity in entities:
     OS->>OS: run entity.dispose()
-    M->>N: Assign new area according to switch case.
+    M->>N: Assign new area according to getGameArea().
+    M->>M: Set current gameArea to newArea
     M->>N: run .createWithPlayer(oldPlayer)
     N->>N: run .spawnPlayer(oldPlayer)
     N->>OP: Get old components
     OP->>N: Return copy of old components
     N->>N: Create the rest of the level
-    M->>M: Set current gameArea to newArea
+    M->>M: Create new event using getNextArea() to link the new area to the area after
 ```
